@@ -355,6 +355,15 @@ class StaticSitePublisher:
                 if updated != html:
                     path.write_text(updated, encoding="utf-8")
 
+    def _baked_watchwords(self, day: date, lang: str) -> list[tuple[str, str]]:
+        """Verse text already written into that day's page, in page order."""
+        filename = f"{day.isoformat()}.html"
+        path = self._site_dir / "en" / filename if lang == "en" else self._site_dir / filename
+        if not path.is_file():
+            return []
+        html = path.read_text(encoding="utf-8")
+        return [(text.strip(), ref.strip()) for text, ref in _BAKED_WATCHWORD.findall(html)]
+
     def _build_index(self, days: list[date] | None = None, *, lang: str = "zh") -> str:
         days = days if days is not None else self._list_day_pages()
         if not days:
@@ -364,11 +373,21 @@ class StaticSitePublisher:
             latest_label = ui(lang, format_date_zh(latest), format_date_en(latest))
             recent = days[:3]
             items = "\n".join(_day_list_item(d, lang) for d in recent)
+            verses = self._baked_watchwords(latest, lang)
+            verse_html = ""
+            if verses:
+                verse_html = "\n".join(
+                    f'    <p class="verse">{text}</p>\n    <p class="ref">— {ref}</p>'
+                    for text, ref in verses
+                )
+                verse_html = f"\n{verse_html}\n"
+            more = ui(lang, "禱文與經文選讀", "Prayer and readings")
             body = (
-                f'    <a class="today-card" href="today.html">'
-                f'<span class="today-card__label">{ui(lang, "閱讀今日經文", "Today’s reading")}</span>'
-                f'<span class="today-card__date">{latest_label}</span>'
-                "</a>\n"
+                f'    <section class="today-open">\n'
+                f'    <p class="today-open__date">{latest_label}</p>'
+                f"{verse_html}"
+                f'    <p class="today-open__more"><a href="today.html">{more}</a></p>\n'
+                f"    </section>\n"
                 f'    <h2 class="archive-title">{ui(lang, "最近三天", "Recent days")}</h2>\n'
                 f'    <ul class="archive-list">\n{items}\n    </ul>\n'
                 f'    <p class="archive-more"><a href="archive.html">'
@@ -400,6 +419,12 @@ class StaticSitePublisher:
             extra_class="site-index archive-page",
             top_nav=True,
         )
+
+
+_BAKED_WATCHWORD = re.compile(
+    r'<p class="verse" data-verse="(?:ot|nt)">(.*?)</p>\s*<p class="ref">— (.*?)</p>',
+    re.DOTALL,
+)
 
 
 def _day_list_item(day: date, lang: str) -> str:

@@ -83,6 +83,10 @@
   <link rel="icon" href="icon-32.png?v=5" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5" />
   <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日箴言" />
   <script>
   (function () {
     try {
@@ -101,10 +105,6 @@
     } catch (err) {}
   })();
   </script>
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="每日箴言" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
@@ -125,7 +125,14 @@
     <h1 class="brand">摩拉維亞每日箴言</h1>
     <p class="subtitle">Moravian Daily Texts • 中文版</p>
     <p class="lede">以神的話開始每一天</p>
-    <a class="today-card" href="today.html"><span class="today-card__label">閱讀今日經文</span><span class="today-card__date">2026 年 11 月 30 日（星期一）</span></a>
+    <section class="today-open">
+    <p class="today-open__date">2026 年 11 月 30 日（星期一）</p>
+    <p class="verse">空中的鸛鳥知道自己的季節， 斑鳩、燕子與白鶴也守候當來的時令； 我的百姓卻不知道耶和華的法則。</p>
+    <p class="ref">— 耶利米書 8:7</p>
+    <p class="verse">我們有先知更確實的信息，你們要好好地留意這信息，如同留意照耀在暗處的明燈，直等到天亮，晨星在你們心裏升起的時候。</p>
+    <p class="ref">— 彼得後書 1:19</p>
+    <p class="today-open__more"><a href="today.html">禱文與經文選讀</a></p>
+    </section>
     <h2 class="archive-title">最近三天</h2>
     <ul class="archive-list">
       <li><a href="2026-11-30.html"><span>2026 年 11 月 30 日（星期一）</span><span class="iso">2026-11-30</span></a></li>
