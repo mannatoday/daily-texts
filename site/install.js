@@ -91,7 +91,7 @@
   }
 
   function nextTheme(theme) {
-    if (theme === "system") return systemDark() ? "light" : "dark";
+    if (theme === "system") return "dark";
     if (theme === "dark") return "light";
     return "system";
   }
