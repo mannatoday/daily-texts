@@ -251,32 +251,6 @@ html[data-lang="en"] .prayer-block {
   border-left: 0;
 }
 
-@media (max-width: 40rem) {
-  .reading-controls {
-    flex: 1 0 100%;
-    justify-content: flex-end;
-    border: 0;
-    border-radius: 0;
-    overflow: visible;
-  }
-
-  .reading-controls__btn {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .reading-controls__btn:first-child {
-    border-left: 1px solid var(--rule);
-    border-radius: 0.4rem 0 0 0.4rem;
-  }
-
-  .reading-controls__btn:last-child {
-    border-right: 1px solid var(--rule);
-    border-radius: 0 0.4rem 0.4rem 0;
-  }
-}
-
 .reading-controls__btn:hover:not(:disabled),
 .reading-controls__btn:focus-visible {
   color: var(--link-hover);
@@ -1090,7 +1064,7 @@ a.cal-day:focus-visible {
   color: var(--text-muted);
 }
 
-/* Bottom tab bar — fixed with icons on phones, inline text row on desktop */
+/* Fixed icon bar on the phone. On a wide screen it sits in the page as text. */
 .tabbar {
   position: fixed;
   inset: auto 0 0 0;
