@@ -1165,18 +1165,136 @@ _MANIFEST_JSON = f"""\
 # browser offers one. The about-page note is hidden once the site is already
 # open from the home-screen icon.
 # A fetch handler is what lets Android Chrome install a real app (WebAPK).
-# Without it, "Add to Home Screen" is only a shortcut: Chrome badge on the
-# icon, and the app switcher stays inside Chrome. This worker does not cache.
+# The same handler stores pages the reader has opened, plus the shell
+# (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-self.addEventListener("install", function () {
-  self.skipWaiting();
+var CACHE = "daily-texts-v1";
+var SHELL = [
+  "index.html",
+  "today.html",
+  "about.html",
+  "archive.html",
+  "install.html",
+  "styles.css",
+  "version.js",
+  "install.js",
+  "share.js",
+  "site.webmanifest",
+  "icon-32.png",
+  "icon-192.png",
+  "icon-512.png",
+  "apple-touch-icon.png",
+  "en/index.html",
+  "en/today.html",
+  "en/about.html",
+  "en/archive.html",
+  "en/install.html"
+];
+
+function cacheKey(request) {
+  var url = new URL(request.url);
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+}
+
+function isPage(request, url) {
+  if (request.mode === "navigate") return true;
+  return url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+}
+
+function isAsset(url) {
+  return /\\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp)$/.test(url.pathname);
+}
+
+function offlinePage() {
+  var html = [
+    "<!DOCTYPE html>",
+    '<html lang="zh-Hant"><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    "<title>離線 · 每日箴言</title>",
+    '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f6f2;color:#2a2a27;font-family:Georgia,serif">',
+    '<main style="max-width:28rem;padding:2rem;line-height:1.7">',
+    '<h1 style="font-weight:500;font-size:1.35rem">這一天還沒有下載</h1>',
+    "<p>連線時開過的日子會留在這台裝置上，之後可以離線閱讀。</p>",
+    '<p><a href="today.html">打開今日經文</a></p>',
+    "</main></body></html>"
+  ].join("");
+  return new Response(html, {
+    headers: { "Content-Type": "text/html; charset=utf-8" }
+  });
+}
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return Promise.all(SHELL.map(function (url) {
+        return cache.add(new Request(url, { cache: "reload" })).catch(function () {});
+      }));
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
 });
 
 self.addEventListener("activate", function (event) {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (key) {
+        return key !== CACHE;
+      }).map(function (key) {
+        return caches.delete(key);
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
 });
 
-self.addEventListener("fetch", function () {});
+self.addEventListener("fetch", function (event) {
+  var request = event.request;
+  if (request.method !== "GET") return;
+  var url;
+  try {
+    url = new URL(request.url);
+  } catch (err) {
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
+  var page = isPage(request, url);
+  if (!page && !isAsset(url)) return;
+
+  event.respondWith(
+    caches.open(CACHE).then(function (cache) {
+      var key = cacheKey(request);
+      if (!page) {
+        return cache.match(key).then(function (cached) {
+          var refreshed = fetch(request).then(function (response) {
+            if (response && response.ok) cache.put(key, response.clone());
+            return response;
+          }).catch(function () {
+            return cached;
+          });
+          return cached || refreshed;
+        });
+      }
+      return fetch(request).then(function (response) {
+        if (response && response.ok) cache.put(key, response.clone());
+        return response;
+      }).catch(function () {
+        return cache.match(key).then(function (cached) {
+          if (cached) return cached;
+          if (url.pathname.endsWith("/")) {
+            return cache.match(new URL("index.html", url).toString()).then(function (index) {
+              return index || offlinePage();
+            });
+          }
+          return offlinePage();
+        });
+      });
+    })
+  );
+});
 """
 
 # Opens the system share sheet (LINE, Messages, WhatsApp, Mail, …) with the
@@ -1387,6 +1505,149 @@ _INSTALL_JS = """\
     navigator.serviceWorker.register(swUrl).catch(function () {});
   }
 
+  var THEME_KEY = "dailyTexts.theme";
+  var SIZE_KEY = "dailyTexts.textSize";
+  var SIZES = ["sm", "md", "lg", "xl"];
+  var THEME_LIGHT = "#f7f6f2";
+  var THEME_DARK = "#121211";
+
+  function readPref(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writePref(key, value) {
+    try {
+      if (value == null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, value);
+    } catch (err) {}
+  }
+
+  function systemDark() {
+    try {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function savedTheme() {
+    var theme = readPref(THEME_KEY);
+    return theme === "light" || theme === "dark" ? theme : "system";
+  }
+
+  function savedSize() {
+    var size = readPref(SIZE_KEY);
+    return SIZES.indexOf(size) >= 0 ? size : "md";
+  }
+
+  function appearanceIsDark(theme) {
+    if (theme === "dark") return true;
+    if (theme === "light") return false;
+    return systemDark();
+  }
+
+  function applyReadingPrefs() {
+    var root = document.documentElement;
+    var theme = savedTheme();
+    var size = savedSize();
+    if (theme === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    if (size === "md") root.removeAttribute("data-text-size");
+    else root.setAttribute("data-text-size", size);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", appearanceIsDark(theme) ? THEME_DARK : THEME_LIGHT);
+    var apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (apple) apple.setAttribute("content", appearanceIsDark(theme) ? "black" : "default");
+    return { theme: theme, size: size };
+  }
+
+  applyReadingPrefs();
+
+  function englishPage() {
+    return document.documentElement.getAttribute("data-page-lang") === "en";
+  }
+
+  function themeLabel(theme, english) {
+    if (theme === "dark") return english ? "Dark" : "深色";
+    if (theme === "light") return english ? "Light" : "淺色";
+    return english ? "Auto" : "自動";
+  }
+
+  function nextTheme(theme) {
+    if (theme === "system") return systemDark() ? "light" : "dark";
+    if (theme === "dark") return "light";
+    return "system";
+  }
+
+  function mountReadingControls() {
+    var picker = document.querySelector(".version-picker");
+    if (!picker || picker.querySelector(".reading-controls")) return;
+    var english = englishPage();
+    var group = document.createElement("div");
+    group.className = "reading-controls";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", english ? "Reading settings" : "閱讀設定");
+
+    function makeBtn(label, aria) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reading-controls__btn";
+      btn.textContent = label;
+      btn.setAttribute("aria-label", aria);
+      return btn;
+    }
+
+    var smaller = makeBtn("A−", english ? "Smaller text" : "縮小文字");
+    var larger = makeBtn("A+", english ? "Larger text" : "放大文字");
+    var themeBtn = makeBtn("", english ? "Color scheme" : "外觀");
+    themeBtn.classList.add("reading-controls__theme");
+
+    function paint() {
+      var current = applyReadingPrefs();
+      var index = SIZES.indexOf(current.size);
+      smaller.disabled = index <= 0;
+      larger.disabled = index >= SIZES.length - 1;
+      themeBtn.textContent = themeLabel(current.theme, english);
+      var actionName = themeLabel(nextTheme(current.theme), english);
+      themeBtn.setAttribute("aria-label", (english ? "Switch to " : "改為") + actionName);
+    }
+
+    smaller.addEventListener("click", function () {
+      var index = SIZES.indexOf(savedSize());
+      if (index <= 0) return;
+      writePref(SIZE_KEY, SIZES[index - 1]);
+      paint();
+    });
+    larger.addEventListener("click", function () {
+      var index = SIZES.indexOf(savedSize());
+      if (index >= SIZES.length - 1) return;
+      writePref(SIZE_KEY, SIZES[index + 1]);
+      paint();
+    });
+    themeBtn.addEventListener("click", function () {
+      var theme = nextTheme(savedTheme());
+      if (theme === "system") writePref(THEME_KEY, null);
+      else writePref(THEME_KEY, theme);
+      paint();
+    });
+
+    group.appendChild(smaller);
+    group.appendChild(larger);
+    group.appendChild(themeBtn);
+    picker.appendChild(group);
+    paint();
+
+    try {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+        if (savedTheme() === "system") paint();
+      });
+    } catch (err) {}
+  }
+
   function isStandalone() {
     try {
       return (
@@ -1399,6 +1660,7 @@ _INSTALL_JS = """\
   }
 
   function start() {
+    mountReadingControls();
     var done = document.getElementById("install-done");
     var note = document.querySelector(".home-screen-note");
     if (isStandalone()) {

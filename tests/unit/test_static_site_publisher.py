@@ -84,6 +84,16 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "bible_version" in version_js
     install_js = (tmp_path / "install.js").read_text(encoding="utf-8")
     assert "install_prompt" in install_js
+    assert "reading-controls" in install_js
+    assert "dailyTexts.textSize" in install_js
+    assert "dailyTexts.theme" in html
+    sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert "caches.open" in sw
+    assert "today.html" in sw
+    assert "這一天還沒有下載" in sw
+    css = (tmp_path / "styles.css").read_text(encoding="utf-8")
+    assert 'data-theme="dark"' in css
+    assert "data-text-size" in css
     assert 'property="og:image"' in html
     assert "icon-32.png" in html
     assert "traffic_type" in html

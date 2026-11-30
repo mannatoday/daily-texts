@@ -18,6 +18,149 @@
     navigator.serviceWorker.register(swUrl).catch(function () {});
   }
 
+  var THEME_KEY = "dailyTexts.theme";
+  var SIZE_KEY = "dailyTexts.textSize";
+  var SIZES = ["sm", "md", "lg", "xl"];
+  var THEME_LIGHT = "#f7f6f2";
+  var THEME_DARK = "#121211";
+
+  function readPref(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writePref(key, value) {
+    try {
+      if (value == null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, value);
+    } catch (err) {}
+  }
+
+  function systemDark() {
+    try {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function savedTheme() {
+    var theme = readPref(THEME_KEY);
+    return theme === "light" || theme === "dark" ? theme : "system";
+  }
+
+  function savedSize() {
+    var size = readPref(SIZE_KEY);
+    return SIZES.indexOf(size) >= 0 ? size : "md";
+  }
+
+  function appearanceIsDark(theme) {
+    if (theme === "dark") return true;
+    if (theme === "light") return false;
+    return systemDark();
+  }
+
+  function applyReadingPrefs() {
+    var root = document.documentElement;
+    var theme = savedTheme();
+    var size = savedSize();
+    if (theme === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    if (size === "md") root.removeAttribute("data-text-size");
+    else root.setAttribute("data-text-size", size);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", appearanceIsDark(theme) ? THEME_DARK : THEME_LIGHT);
+    var apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (apple) apple.setAttribute("content", appearanceIsDark(theme) ? "black" : "default");
+    return { theme: theme, size: size };
+  }
+
+  applyReadingPrefs();
+
+  function englishPage() {
+    return document.documentElement.getAttribute("data-page-lang") === "en";
+  }
+
+  function themeLabel(theme, english) {
+    if (theme === "dark") return english ? "Dark" : "深色";
+    if (theme === "light") return english ? "Light" : "淺色";
+    return english ? "Auto" : "自動";
+  }
+
+  function nextTheme(theme) {
+    if (theme === "system") return systemDark() ? "light" : "dark";
+    if (theme === "dark") return "light";
+    return "system";
+  }
+
+  function mountReadingControls() {
+    var picker = document.querySelector(".version-picker");
+    if (!picker || picker.querySelector(".reading-controls")) return;
+    var english = englishPage();
+    var group = document.createElement("div");
+    group.className = "reading-controls";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", english ? "Reading settings" : "閱讀設定");
+
+    function makeBtn(label, aria) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reading-controls__btn";
+      btn.textContent = label;
+      btn.setAttribute("aria-label", aria);
+      return btn;
+    }
+
+    var smaller = makeBtn("A−", english ? "Smaller text" : "縮小文字");
+    var larger = makeBtn("A+", english ? "Larger text" : "放大文字");
+    var themeBtn = makeBtn("", english ? "Color scheme" : "外觀");
+    themeBtn.classList.add("reading-controls__theme");
+
+    function paint() {
+      var current = applyReadingPrefs();
+      var index = SIZES.indexOf(current.size);
+      smaller.disabled = index <= 0;
+      larger.disabled = index >= SIZES.length - 1;
+      themeBtn.textContent = themeLabel(current.theme, english);
+      var actionName = themeLabel(nextTheme(current.theme), english);
+      themeBtn.setAttribute("aria-label", (english ? "Switch to " : "改為") + actionName);
+    }
+
+    smaller.addEventListener("click", function () {
+      var index = SIZES.indexOf(savedSize());
+      if (index <= 0) return;
+      writePref(SIZE_KEY, SIZES[index - 1]);
+      paint();
+    });
+    larger.addEventListener("click", function () {
+      var index = SIZES.indexOf(savedSize());
+      if (index >= SIZES.length - 1) return;
+      writePref(SIZE_KEY, SIZES[index + 1]);
+      paint();
+    });
+    themeBtn.addEventListener("click", function () {
+      var theme = nextTheme(savedTheme());
+      if (theme === "system") writePref(THEME_KEY, null);
+      else writePref(THEME_KEY, theme);
+      paint();
+    });
+
+    group.appendChild(smaller);
+    group.appendChild(larger);
+    group.appendChild(themeBtn);
+    picker.appendChild(group);
+    paint();
+
+    try {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+        if (savedTheme() === "system") paint();
+      });
+    } catch (err) {}
+  }
+
   function isStandalone() {
     try {
       return (
@@ -30,6 +173,7 @@
   }
 
   function start() {
+    mountReadingControls();
     var done = document.getElementById("install-done");
     var note = document.querySelector(".home-screen-note");
     if (isStandalone()) {

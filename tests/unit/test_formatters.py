@@ -90,6 +90,8 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
         stylesheet_href="styles.css",
     )
     assert 'id="bible-version"' in out.content
+    assert "dailyTexts.theme" in out.content
+    assert "dailyTexts.textSize" in out.content
     assert 'value="RCUV" selected' in out.content
     assert "version.js" in out.content
     assert 'id="day-data"' in out.content

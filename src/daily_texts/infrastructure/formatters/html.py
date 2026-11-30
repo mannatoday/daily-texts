@@ -80,6 +80,30 @@ def social_meta(*, title: str, description: str, url: str, lang: str) -> str:
     )
 
 
+# Runs before first paint. install.js draws the buttons; this only applies the
+# saved choice so the page does not flash the wrong size or color.
+READING_BOOT_SCRIPT = """\
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+"""
+
+
 # "Add to Home Screen" (PWA) support. Paths are relative so they work under the
 # GitHub Pages subpath (…/daily-texts/). English pages live in /en/ and pass
 # prefix="../". The manifest stays at the site root, so start_url remains today.html.
@@ -92,7 +116,7 @@ def pwa_head_tags(prefix: str = "", *, lang: str = "zh") -> str:
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="{title}" />
-"""
+{READING_BOOT_SCRIPT}"""
 
 
 def deferred_script(prefix: str, name: str) -> str:
