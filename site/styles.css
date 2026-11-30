@@ -394,14 +394,13 @@ article > h1 {
   text-align: center;
 }
 
-/* The date stays the page heading, but it reads as an eyebrow.
-   The two watchwords below are what the eye meets first. */
+/* The date stays the page heading, set like the other small labels. */
 .day-nav--date > h1 {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   line-height: 1.45;
   color: var(--text-soft);
   text-align: center;
@@ -431,14 +430,14 @@ article > h1 + .day-share > h2:first-of-type,
    A light panel groups the three texts so the button is not read as
    belonging only to the prayer. 經文選讀 stays outside as the next chapter. */
 .day-share {
-  margin-top: 0;
-  padding: 0;
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.15rem 0.4rem;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
 }
 
 article > h1 + .day-share,
@@ -447,10 +446,9 @@ article > h1 + .day-share,
 }
 
 .day-share h2 {
-  margin: 2.15rem 0 0.85rem;
+  margin: 1.65rem 0 0.7rem;
   padding-top: 0;
   border-top: none;
-  text-align: center;
 }
 
 .day-share > h2:first-of-type {
@@ -465,21 +463,18 @@ article > h1 + .day-share,
 p.verse {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 4.8vw, 2.05rem);
-  line-height: 1.7;
+  font-size: clamp(1.22rem, 3.1vw, 1.38rem);
+  line-height: 1.85;
   color: var(--scripture);
-  font-weight: 500;
-  text-align: center;
-  text-wrap: balance;
+  font-weight: 400;
 }
 
 p.ref {
-  margin: 0.85rem 0 0;
+  margin: 0.75rem 0 0;
   font-family: var(--font-sans);
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--text-muted);
-  text-align: center;
 }
 
 p.prayer {
@@ -617,13 +612,13 @@ h2 + p.reading {
 
 /* Index / archive */
 .site-index .brand {
-  margin: 0 0 0.35rem;
-  font-size: 0.78rem;
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.2rem, 3.2vw, 1.5rem);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--text-soft);
+  letter-spacing: 0.08em;
+  color: var(--text);
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .site-index .subtitle {
@@ -636,7 +631,7 @@ h2 + p.reading {
 }
 
 .site-index .lede {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.6rem;
   text-align: center;
   color: var(--text-muted);
   font-family: var(--font-serif);
@@ -645,16 +640,20 @@ h2 + p.reading {
 }
 
 .site-index .today-open {
-  margin: 0 0 2.75rem;
-  text-align: center;
+  margin: 0 0 2.5rem;
+  padding: 1.15rem 1.15rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
 }
 
 .site-index .today-open__date {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.15rem;
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--text-soft);
+  text-align: center;
 }
 
 .site-index .today-open .verse + .ref {
@@ -662,9 +661,12 @@ h2 + p.reading {
 }
 
 .site-index .today-open__more {
-  margin: 0.4rem 0 0;
+  margin: 1.15rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
   font-size: 0.9rem;
   letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .site-index .today-open__more a {
