@@ -23,6 +23,7 @@ from daily_texts.infrastructure.formatters.html import (
     pick,
     pwa_head_tags,
     seo_links,
+    social_meta,
     tabbar_html,
     ui,
 )
@@ -32,8 +33,15 @@ logger = logging.getLogger(__name__)
 _DAY_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
 # Public GitHub Pages base (project site). Used for sitemap.xml and robots.txt.
 _SITE_BASE_URL = "https://mannatoday.github.io/daily-texts"
-# App icon shipped with the package (src/daily_texts/inputs/icon.png).
-_ICON_SOURCE = Path(__file__).resolve().parents[2] / "inputs" / "icon.png"
+# Sized icons and the share card, generated from inputs/icon.png.
+_BRAND_DIR = Path(__file__).resolve().parents[2] / "inputs" / "brand"
+_BRAND_FILES = (
+    "icon-32.png",
+    "icon-192.png",
+    "icon-512.png",
+    "apple-touch-icon.png",
+    "og.png",
+)
 # Phone screenshots for the add-to-home guide (repo install/*.jpg).
 _INSTALL_SHOTS = Path(__file__).resolve().parents[4] / "install"
 _INSTALL_SHOT_NAMES = (
@@ -182,13 +190,16 @@ class StaticSitePublisher:
         (self._site_dir / "version.js").write_text(_VERSION_JS, encoding="utf-8")
 
     def _write_icons(self) -> None:
-        """Copy the app icon used by the manifest and iOS home-screen shortcut."""
-        if not _ICON_SOURCE.is_file():
-            logger.warning("App icon not found at %s; skipping icon copy.", _ICON_SOURCE)
+        """Copy the small icons and the share image. The source master stays out of site/."""
+        if not _BRAND_DIR.is_dir():
+            logger.warning("Brand assets not found at %s; skipping.", _BRAND_DIR)
             return
-        data = _ICON_SOURCE.read_bytes()
-        (self._site_dir / "icon.png").write_bytes(data)
-        (self._site_dir / "apple-touch-icon.png").write_bytes(data)
+        for name in _BRAND_FILES:
+            source = _BRAND_DIR / name
+            if not source.is_file():
+                logger.warning("Brand asset missing: %s", source)
+                continue
+            (self._site_dir / name).write_bytes(source.read_bytes())
 
     def _write_manifest(self) -> None:
         (self._site_dir / "site.webmanifest").write_text(_MANIFEST_JSON, encoding="utf-8")
@@ -724,6 +735,12 @@ def _shell_page(
         alternate_zh=targets["alternate_zh"],
         alternate_en=targets["alternate_en"],
     )
+    social = social_meta(
+        title=title,
+        description=description,
+        url=targets["canonical_href"],
+        lang=lang,
+    )
     toggle = lang_toggle_html(lang, targets["href_zh"], targets["href_en"])
     return f"""<!DOCTYPE html>
 {html_root_tag(lang, targets["href_zh"], targets["href_en"])}
@@ -733,7 +750,7 @@ def _shell_page(
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="{escape(description, quote=True)}" />
   <title>{escape(title)}</title>
-{LANG_BOOT_SCRIPT}{seo}{pwa_head_tags(prefix, lang=lang)}{_FONT_LINKS}  <link rel="stylesheet" href="{prefix}styles.css" />
+{social}{LANG_BOOT_SCRIPT}{seo}{pwa_head_tags(prefix, lang=lang)}{_FONT_LINKS}  <link rel="stylesheet" href="{prefix}styles.css" />
 {deferred_script(prefix, "version.js")}{deferred_script(prefix, "install.js")}</head>
 <body>
   <a class="skip-link" href="#main">{ui(lang, "跳至內容", "Skip to content")}</a>
@@ -844,6 +861,13 @@ _VERSION_JS = """\
 // Version: ?version= when it belongs to this page → per-language localStorage → default.
 (function () {
   "use strict";
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
+
   var LANG_KEY = "dailyTexts.lang";
   var VERSION_KEY = "dailyTexts.bibleVersion";
   var ENGLISH = [
@@ -1094,6 +1118,7 @@ _VERSION_JS = """\
       select.addEventListener("change", function () {
         version = select.value;
         apply(lang, version);
+        track("bible_version", { version: version, language: lang });
       });
     }
   }
@@ -1102,7 +1127,11 @@ _VERSION_JS = """\
   Array.prototype.forEach.call(buttons, function (btn) {
     btn.addEventListener("click", function () {
       var next = btn.getAttribute("data-set-lang");
-      if (next === "en" || next === "zh") remember(LANG_KEY, next);
+      if (next !== "en" && next !== "zh") return;
+      if (next !== resolveLang()) {
+        track("language_switch", { language: next, transport_type: "beacon" });
+      }
+      remember(LANG_KEY, next);
     });
   });
 })();
@@ -1124,9 +1153,9 @@ _MANIFEST_JSON = f"""\
   "background_color": "#f7f6f2",
   "theme_color": "#f7f6f2",
   "icons": [
-    {{ "src": "icon.png?v={ICON_VERSION}", "sizes": "192x192", "type": "image/png", "purpose": "any" }},
-    {{ "src": "icon.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "any" }},
-    {{ "src": "icon.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }}
+    {{ "src": "icon-192.png?v={ICON_VERSION}", "sizes": "192x192", "type": "image/png", "purpose": "any" }},
+    {{ "src": "icon-512.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "any" }},
+    {{ "src": "icon-512.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }}
   ]
 }}
 """
@@ -1156,6 +1185,12 @@ self.addEventListener("fetch", function () {});
 _SHARE_JS = """\
 (function () {
   "use strict";
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
 
   function dayData() {
     var el = document.getElementById("day-data");
@@ -1259,12 +1294,23 @@ _SHARE_JS = """\
     }, 2200);
   }
 
+  function trackShare(method, english) {
+    track("share", {
+      method: method,
+      content_type: "daily_text",
+      language: english ? "en" : "zh"
+    });
+  }
+
   function copyFallback(text, english) {
     var done = english ? "Copied" : "已複製";
     var fail = english ? "Could not copy" : "無法複製";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        function () { showStatus(done); },
+        function () {
+          showStatus(done);
+          trackShare("copy", english);
+        },
         function () { showStatus(fail); }
       );
       return;
@@ -1280,6 +1326,7 @@ _SHARE_JS = """\
       document.execCommand("copy");
       document.body.removeChild(area);
       showStatus(done);
+      trackShare("copy", english);
     } catch (err) {
       showStatus(fail);
     }
@@ -1299,7 +1346,9 @@ _SHARE_JS = """\
       var payload = { title: title, text: body, url: url };
 
       if (typeof navigator.share === "function") {
-        navigator.share(payload).catch(function (err) {
+        navigator.share(payload).then(function () {
+          trackShare("system", english);
+        }).catch(function (err) {
           if (err && err.name === "AbortError") return;
           copyFallback(text, english);
         });
@@ -1320,6 +1369,12 @@ _SHARE_JS = """\
 _INSTALL_JS = """\
 (function () {
   "use strict";
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
 
   if ("serviceWorker" in navigator) {
     var swUrl = "sw.js";
@@ -1353,6 +1408,7 @@ _INSTALL_JS = """\
     }
 
     var deferredPrompt = null;
+    var installReported = false;
     var nowWrap = document.getElementById("install-now-wrap");
     var now = document.getElementById("install-now");
 
@@ -1360,6 +1416,7 @@ _INSTALL_JS = """\
       e.preventDefault();
       deferredPrompt = e;
       if (nowWrap) nowWrap.hidden = false;
+      track("install_prompt", { method: "browser" });
     });
 
     if (now) {
@@ -1368,8 +1425,13 @@ _INSTALL_JS = """\
         var prompt = deferredPrompt;
         deferredPrompt = null;
         prompt.prompt();
-        prompt.userChoice.then(function () {
+        prompt.userChoice.then(function (choice) {
           if (nowWrap) nowWrap.hidden = true;
+          installReported = true;
+          track("install", {
+            method: "prompt",
+            outcome: choice && choice.outcome ? choice.outcome : "dismissed"
+          });
         });
       });
     }
@@ -1379,6 +1441,9 @@ _INSTALL_JS = """\
       if (nowWrap) nowWrap.hidden = true;
       if (done) done.hidden = false;
       if (note) note.hidden = true;
+      if (installReported) return;
+      installReported = true;
+      track("install", { method: "home_screen", outcome: "accepted" });
     });
   }
 

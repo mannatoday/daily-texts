@@ -3,6 +3,13 @@
 // Version: ?version= when it belongs to this page → per-language localStorage → default.
 (function () {
   "use strict";
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
+
   var LANG_KEY = "dailyTexts.lang";
   var VERSION_KEY = "dailyTexts.bibleVersion";
   var ENGLISH = [
@@ -253,6 +260,7 @@
       select.addEventListener("change", function () {
         version = select.value;
         apply(lang, version);
+        track("bible_version", { version: version, language: lang });
       });
     }
   }
@@ -261,7 +269,11 @@
   Array.prototype.forEach.call(buttons, function (btn) {
     btn.addEventListener("click", function () {
       var next = btn.getAttribute("data-set-lang");
-      if (next === "en" || next === "zh") remember(LANG_KEY, next);
+      if (next !== "en" && next !== "zh") return;
+      if (next !== resolveLang()) {
+        track("language_switch", { language: next, transport_type: "beacon" });
+      }
+      remember(LANG_KEY, next);
     });
   });
 })();

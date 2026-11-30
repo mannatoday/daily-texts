@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
+
   if ("serviceWorker" in navigator) {
     var swUrl = "sw.js";
     var manifest = document.querySelector('link[rel="manifest"]');
@@ -33,6 +39,7 @@
     }
 
     var deferredPrompt = null;
+    var installReported = false;
     var nowWrap = document.getElementById("install-now-wrap");
     var now = document.getElementById("install-now");
 
@@ -40,6 +47,7 @@
       e.preventDefault();
       deferredPrompt = e;
       if (nowWrap) nowWrap.hidden = false;
+      track("install_prompt", { method: "browser" });
     });
 
     if (now) {
@@ -48,8 +56,13 @@
         var prompt = deferredPrompt;
         deferredPrompt = null;
         prompt.prompt();
-        prompt.userChoice.then(function () {
+        prompt.userChoice.then(function (choice) {
           if (nowWrap) nowWrap.hidden = true;
+          installReported = true;
+          track("install", {
+            method: "prompt",
+            outcome: choice && choice.outcome ? choice.outcome : "dismissed"
+          });
         });
       });
     }
@@ -59,6 +72,9 @@
       if (nowWrap) nowWrap.hidden = true;
       if (done) done.hidden = false;
       if (note) note.hidden = true;
+      if (installReported) return;
+      installReported = true;
+      track("install", { method: "home_screen", outcome: "accepted" });
     });
   }
 

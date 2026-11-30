@@ -7,14 +7,37 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  gtag('config', 'G-KK8K4PQW21');
+  (function () {
+    var config = {};
+    try {
+      var key = "dailyTexts.internal";
+      var flag = new URLSearchParams(window.location.search).get("internal");
+      if (flag === "1") window.localStorage.setItem(key, "1");
+      if (flag === "0") window.localStorage.removeItem(key);
+      if (window.localStorage.getItem(key) === "1") config.traffic_type = "internal";
+    } catch (err) {}
+    gtag('config', 'G-KK8K4PQW21', config);
+  })();
 </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="November 8 daily reading. Old Testament Genesis 13:8, New Testament Ephesians 4:3." />
   <title>Sunday, November 8, 2026 (Third Last Sunday of the Church Year) · Moravian Daily Texts</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moravian Daily Texts" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Sunday, November 8, 2026 (Third Last Sunday of the Church Year) · Moravian Daily Texts" />
+  <meta property="og:description" content="November 8 daily reading. Old Testament Genesis 13:8, New Testament Ephesians 4:3." />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/en/2026-11-08.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Moravian Daily Texts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sunday, November 8, 2026 (Third Last Sunday of the Church Year) · Moravian Daily Texts" />
+  <meta name="twitter:description" content="November 8 daily reading. Old Testament Genesis 13:8, New Testament Ephesians 4:3." />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og.png" />
   <script>
   (function () {
     try {
@@ -57,8 +80,8 @@
   <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/2026-11-08.html" />
   <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2026-11-08.html" />
   <link rel="manifest" href="../site.webmanifest" />
-  <link rel="icon" href="../icon.png?v=4" sizes="any" />
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=4" />
+  <link rel="icon" href="../icon-32.png?v=5" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5" />
   <meta name="theme-color" content="#f7f6f2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />

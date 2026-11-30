@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
+
   function dayData() {
     var el = document.getElementById("day-data");
     if (!el) return null;
@@ -103,12 +109,23 @@
     }, 2200);
   }
 
+  function trackShare(method, english) {
+    track("share", {
+      method: method,
+      content_type: "daily_text",
+      language: english ? "en" : "zh"
+    });
+  }
+
   function copyFallback(text, english) {
     var done = english ? "Copied" : "已複製";
     var fail = english ? "Could not copy" : "無法複製";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        function () { showStatus(done); },
+        function () {
+          showStatus(done);
+          trackShare("copy", english);
+        },
         function () { showStatus(fail); }
       );
       return;
@@ -124,6 +141,7 @@
       document.execCommand("copy");
       document.body.removeChild(area);
       showStatus(done);
+      trackShare("copy", english);
     } catch (err) {
       showStatus(fail);
     }
@@ -143,7 +161,9 @@
       var payload = { title: title, text: body, url: url };
 
       if (typeof navigator.share === "function") {
-        navigator.share(payload).catch(function (err) {
+        navigator.share(payload).then(function () {
+          trackShare("system", english);
+        }).catch(function (err) {
           if (err && err.name === "AbortError") return;
           copyFallback(text, english);
         });

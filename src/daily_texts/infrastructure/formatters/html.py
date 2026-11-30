@@ -32,8 +32,53 @@ _FONT_LINKS = """\
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
 """
 
-# Bump when icon.png changes so browsers refetch the favicon / app icon.
-ICON_VERSION = "4"
+# Bump when the favicon or app icon changes so browsers refetch them.
+ICON_VERSION = "5"
+
+_SITE_ORIGIN = "https://mannatoday.github.io/daily-texts"
+_OG_IMAGE = f"{_SITE_ORIGIN}/og.png"
+_OG_IMAGE_WIDTH = "1200"
+_OG_IMAGE_HEIGHT = "630"
+
+
+def icon_link_tags(prefix: str = "") -> str:
+    """Small tab icon plus the iOS home-screen icon. Sized files live at the site root."""
+    v = ICON_VERSION
+    return (
+        f'  <link rel="icon" href="{prefix}icon-32.png?v={v}" type="image/png" sizes="32x32" />\n'
+        f'  <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v={v}" />\n'
+    )
+
+
+def social_meta(*, title: str, description: str, url: str, lang: str) -> str:
+    """Open Graph and Twitter card so a pasted link shows a title, line, and image.
+
+    LINE and Facebook fetch these tags. The image is one site-wide card.
+    """
+    locale = "en_US" if lang == "en" else "zh_TW"
+    site_name = "Moravian Daily Texts" if lang == "en" else "摩拉維亞每日箴言"
+    alt = "Moravian Daily Texts" if lang == "en" else "摩拉維亞每日箴言"
+
+    def q(value: str) -> str:
+        return escape(value, quote=True)
+
+    return (
+        f'  <meta property="og:type" content="website" />\n'
+        f'  <meta property="og:site_name" content="{q(site_name)}" />\n'
+        f'  <meta property="og:locale" content="{locale}" />\n'
+        f'  <meta property="og:title" content="{q(title)}" />\n'
+        f'  <meta property="og:description" content="{q(description)}" />\n'
+        f'  <meta property="og:url" content="{q(url)}" />\n'
+        f'  <meta property="og:image" content="{_OG_IMAGE}" />\n'
+        f'  <meta property="og:image:width" content="{_OG_IMAGE_WIDTH}" />\n'
+        f'  <meta property="og:image:height" content="{_OG_IMAGE_HEIGHT}" />\n'
+        f'  <meta property="og:image:alt" content="{q(alt)}" />\n'
+        f'  <meta name="twitter:card" content="summary_large_image" />\n'
+        f'  <meta name="twitter:title" content="{q(title)}" />\n'
+        f'  <meta name="twitter:description" content="{q(description)}" />\n'
+        f'  <meta name="twitter:image" content="{_OG_IMAGE}" />\n'
+    )
+
 
 # "Add to Home Screen" (PWA) support. Paths are relative so they work under the
 # GitHub Pages subpath (…/daily-texts/). English pages live in /en/ and pass
@@ -42,9 +87,7 @@ def pwa_head_tags(prefix: str = "", *, lang: str = "zh") -> str:
     title = "Daily Texts" if lang == "en" else "每日箴言"
     return f"""\
   <link rel="manifest" href="{prefix}site.webmanifest" />
-  <link rel="icon" href="{prefix}icon.png?v={ICON_VERSION}" sizes="any" />
-  <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v={ICON_VERSION}" />
-  <meta name="theme-color" content="#f7f6f2" />
+{icon_link_tags(prefix)}  <meta name="theme-color" content="#f7f6f2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -62,6 +105,8 @@ SHARE_SCRIPT_TAG = deferred_script("", "share.js")
 VERSION_SCRIPT_TAG = deferred_script("", "version.js")
 
 # GA4. One tag per page, immediately after <head>.
+# ?internal=1 marks this browser so later hits send traffic_type=internal.
+# Exclude that value with a GA4 internal-traffic data filter.
 GOOGLE_TAG = """\
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21"></script>
@@ -69,8 +114,17 @@ GOOGLE_TAG = """\
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  gtag('config', 'G-KK8K4PQW21');
+  (function () {
+    var config = {};
+    try {
+      var key = "dailyTexts.internal";
+      var flag = new URLSearchParams(window.location.search).get("internal");
+      if (flag === "1") window.localStorage.setItem(key, "1");
+      if (flag === "0") window.localStorage.removeItem(key);
+      if (window.localStorage.getItem(key) === "1") config.traffic_type = "internal";
+    } catch (err) {}
+    gtag('config', 'G-KK8K4PQW21', config);
+  })();
 </script>
 """
 
@@ -293,7 +347,8 @@ class HtmlFormatter:
             lang = "zh"
         title_zh = date_title_zh(content)
         title_en = date_title_en(content)
-        description = escape(day_meta_description(content, lang=lang), quote=True)
+        raw_description = day_meta_description(content, lang=lang)
+        description = escape(raw_description, quote=True)
         entries = lectionary_entries(content)
         site_mode = stylesheet_href is not None
         page_lang = lang if site_mode else "zh"
@@ -328,25 +383,34 @@ class HtmlFormatter:
             )
             boot = LANG_BOOT_SCRIPT
             if page_lang == "en":
-                title_tag = f"<title>{escape(title_en)} · Moravian Daily Texts</title>"
+                page_title = f"{title_en} · Moravian Daily Texts"
                 heading_html = escape(title_en)
             else:
-                title_tag = f"<title>{escape(title_zh)} · 摩拉維亞每日箴言</title>"
+                page_title = f"{title_zh} · 摩拉維亞每日箴言"
                 heading_html = escape(title_zh)
+            title_tag = f"<title>{escape(page_title)}</title>"
             skip = ui(page_lang, "跳至內容", "Skip to content")
             root = html_root_tag(page_lang, href_zh, href_en)
             seo = ""
+            social = ""
             if canonical_href and alternate_zh and alternate_en:
                 seo = seo_links(
                     canonical=canonical_href,
                     alternate_zh=alternate_zh,
                     alternate_en=alternate_en,
                 )
+                social = social_meta(
+                    title=page_title,
+                    description=raw_description,
+                    url=canonical_href,
+                    lang=page_lang,
+                )
         else:
             css = load_devotional_css()
             style_block = f"  <style>\n{css}\n  </style>\n"
             boot = ""
             seo = ""
+            social = ""
             title_tag = f"<title>{escape(title_zh)} · 摩拉維亞每日箴言</title>"
             heading_html = escape(title_zh)
             skip = "跳至內容"
@@ -431,7 +495,7 @@ class HtmlFormatter:
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="{description}" />
   {title_tag}
-{boot}{seo}{pwa_head}{_FONT_LINKS}{style_block}{install_script}{share_script}</head>
+{social}{boot}{seo}{pwa_head}{_FONT_LINKS}{style_block}{install_script}{share_script}</head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
   <div class="site-shell">

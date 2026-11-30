@@ -76,7 +76,23 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'id="share-day"' in html
     assert 'id="day-data"' in html
     assert 'data-verse="ot"' in html
-    assert "navigator.share" in (tmp_path / "share.js").read_text(encoding="utf-8")
+    share_js = (tmp_path / "share.js").read_text(encoding="utf-8")
+    assert "navigator.share" in share_js
+    assert "trackShare" in share_js
+    version_js = (tmp_path / "version.js").read_text(encoding="utf-8")
+    assert "language_switch" in version_js
+    assert "bible_version" in version_js
+    install_js = (tmp_path / "install.js").read_text(encoding="utf-8")
+    assert "install_prompt" in install_js
+    assert 'property="og:image"' in html
+    assert "icon-32.png" in html
+    assert "traffic_type" in html
+    assert (tmp_path / "og.png").is_file()
+    assert (tmp_path / "icon-32.png").stat().st_size < 5_000
+    assert (tmp_path / "icon-512.png").stat().st_size < 80_000
+    manifest = (tmp_path / "site.webmanifest").read_text(encoding="utf-8")
+    assert "icon-192.png" in manifest
+    assert "icon.png" not in manifest
     assert "[閱讀 ·" not in html
     assert "[閱讀]" in html
     assert 'data-ref=' in html
