@@ -315,7 +315,7 @@ html[data-lang="en"] .prayer-block {
 
 .day-nav--date {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.35rem;
   padding-bottom: 0;
   border-bottom: none;
 }
@@ -377,20 +377,13 @@ html[data-lang="en"] .day-nav .i18n-en {
     font-size: 0.75rem;
     gap: 0.35rem;
   }
-
-  .day-nav--date > h1 {
-    font-size: 0.92rem;
-    letter-spacing: 0.02em;
-    line-height: 1.35;
-  }
 }
 
 main {
   display: block;
 }
 
-article > h1,
-.day-nav--date > h1 {
+article > h1 {
   margin: 0 0 2.5rem;
   font-family: var(--font-sans);
   font-size: clamp(1.05rem, 3.2vw, 1.25rem);
@@ -401,8 +394,17 @@ article > h1,
   text-align: center;
 }
 
+/* The date stays the page heading, but it reads as an eyebrow.
+   The two watchwords below are what the eye meets first. */
 .day-nav--date > h1 {
   margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  color: var(--text-soft);
+  text-align: center;
 }
 
 article h2 {
@@ -429,14 +431,14 @@ article > h1 + .day-share > h2:first-of-type,
    A light panel groups the three texts so the button is not read as
    belonging only to the prayer. 經文選讀 stays outside as the next chapter. */
 .day-share {
-  margin-top: 2.1rem;
-  padding: 1.2rem 1.1rem 0.45rem;
+  margin-top: 0;
+  padding: 0;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 article > h1 + .day-share,
@@ -445,9 +447,10 @@ article > h1 + .day-share,
 }
 
 .day-share h2 {
-  margin: 1.7rem 0 0.7rem;
+  margin: 2.15rem 0 0.85rem;
   padding-top: 0;
   border-top: none;
+  text-align: center;
 }
 
 .day-share > h2:first-of-type {
@@ -462,18 +465,21 @@ article > h1 + .day-share,
 p.verse {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 3.4vw, 1.4rem);
-  line-height: 1.9;
+  font-size: clamp(1.55rem, 4.8vw, 2.05rem);
+  line-height: 1.7;
   color: var(--scripture);
-  font-weight: 400;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
 }
 
 p.ref {
-  margin: 0.9rem 0 0;
+  margin: 0.85rem 0 0;
   font-family: var(--font-sans);
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--text-muted);
+  text-align: center;
 }
 
 p.prayer {
@@ -611,13 +617,13 @@ h2 + p.reading {
 
 /* Index / archive */
 .site-index .brand {
-  margin: 0 0 0.45rem;
-  font-size: clamp(1.45rem, 4.2vw, 1.85rem);
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--text);
+  letter-spacing: 0.14em;
+  color: var(--text-soft);
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .site-index .subtitle {
@@ -630,7 +636,7 @@ h2 + p.reading {
 }
 
 .site-index .lede {
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.75rem;
   text-align: center;
   color: var(--text-muted);
   font-family: var(--font-serif);
@@ -638,36 +644,36 @@ h2 + p.reading {
   line-height: 1.7;
 }
 
-.site-index .today-card {
-  display: block;
-  margin: 0 0 2.5rem;
-  padding: 1.4rem 1.35rem;
-  background: var(--surface);
-  border-radius: 0.55rem;
-  box-shadow: 0 0 0 1px var(--rule);
+.site-index .today-open {
+  margin: 0 0 2.75rem;
   text-align: center;
-  text-decoration: none;
-  color: inherit;
 }
 
-.site-index .today-card:hover {
-  box-shadow: 0 0 0 1px var(--text-soft);
-}
-
-.site-index .today-card__label {
-  display: block;
-  margin-bottom: 0.45rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+.site-index .today-open__date {
+  margin: 0 0 1.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   color: var(--text-soft);
 }
 
-.site-index .today-card__date {
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--scripture);
-  line-height: 1.5;
+.site-index .today-open .verse + .ref {
+  margin-bottom: 1.85rem;
+}
+
+.site-index .today-open__more {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.site-index .today-open__more a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-index .today-open__more a:hover {
+  color: var(--link-hover);
 }
 
 .site-index .archive-title {

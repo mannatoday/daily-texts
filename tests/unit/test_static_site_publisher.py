@@ -145,7 +145,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "跳至內容" in html
     assert "首頁" in html
     assert "歷日檔案" not in html
-    assert "today-card" in index or "閱讀今日經文" in index
+    assert 'class="today-open"' in index
+    assert "我要熬煉他們。" in index
+    assert "禱文與經文選讀" in index
     assert 'href="today.html"' in index
     assert "最近三天" in index
     assert 'href="archive.html"' in index
@@ -236,9 +238,13 @@ def test_static_site_publisher_index_lists_newest_first(tmp_path: Path) -> None:
     pos_aug = index.index("2026-08-01.html")
     pos_jul = index.index("2026-07-31.html")
     assert pos_aug < pos_jul
-    assert "閱讀今日經文" in index
+    assert "我要熬煉他們。" in index
+    assert "你們要禱告。" in index
     assert "最近三天" in index
-    assert 'class="today-card"' in index
+    assert 'class="today-open"' in index
+    en_index = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    assert "I will refine them." in en_index
+    assert "Pray." in en_index
     assert 'href="archive.html"' in index
     # Index only lists up to 3 recent days in the main list section title
     assert index.count("2026-08-01.html") >= 1
