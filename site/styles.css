@@ -100,13 +100,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-@media (min-width: 48rem) {
-  body {
-    font-size: 1.0625rem;
-    line-height: 1.75;
-  }
-}
-
 a {
   color: var(--link);
   text-decoration-thickness: 1px;
@@ -249,32 +242,6 @@ html[data-lang="en"] .prayer-block {
 
 .reading-controls__btn:first-child {
   border-left: 0;
-}
-
-@media (max-width: 40rem) {
-  .reading-controls {
-    flex: 1 0 100%;
-    justify-content: flex-end;
-    border: 0;
-    border-radius: 0;
-    overflow: visible;
-  }
-
-  .reading-controls__btn {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .reading-controls__btn:first-child {
-    border-left: 1px solid var(--rule);
-    border-radius: 0.4rem 0 0 0.4rem;
-  }
-
-  .reading-controls__btn:last-child {
-    border-right: 1px solid var(--rule);
-    border-radius: 0 0.4rem 0.4rem 0;
-  }
 }
 
 .reading-controls__btn:hover:not(:disabled),
@@ -1090,13 +1057,16 @@ a.cal-day:focus-visible {
   color: var(--text-muted);
 }
 
-/* Bottom tab bar — fixed with icons on phones, inline text row on desktop */
+/* Same bar on the phone and on the website: icons, under the reading column. */
 .tabbar {
   position: fixed;
-  inset: auto 0 0 0;
+  left: 50%;
+  bottom: 0;
   z-index: 20;
   display: flex;
   align-items: stretch;
+  width: min(100%, var(--measure));
+  transform: translateX(-50%);
   background: var(--surface);
   border-top: 1px solid var(--rule);
   padding-bottom: env(safe-area-inset-bottom, 0);
@@ -1152,37 +1122,8 @@ a.cal-day:focus-visible {
   text-align: center;
 }
 
-@media (max-width: 47.99rem) {
-  .site-shell {
-    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0) + 1.5rem);
-  }
-}
-
-@media (min-width: 48rem) {
-  .tabbar {
-    position: static;
-    justify-content: center;
-    gap: 1.25rem;
-    margin: 1.75rem 0 0.85rem;
-    padding: 0;
-    background: none;
-    border-top: none;
-  }
-
-  .tab {
-    flex: 0 0 auto;
-    flex-direction: row;
-    gap: 0.4rem;
-    min-height: 2.25rem;
-    padding: 0;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
-
-  .tab__icon {
-    display: none;
-  }
+.site-shell {
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0) + 1.5rem);
 }
 
 /* Footer */

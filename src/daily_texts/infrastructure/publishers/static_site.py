@@ -1193,7 +1193,7 @@ _MANIFEST_JSON = f"""\
 # The same handler stores pages the reader has opened, plus the shell
 # (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-var CACHE = "daily-texts-v1";
+var CACHE = "daily-texts-v2";
 var SHELL = [
   "index.html",
   "today.html",
@@ -1230,6 +1230,10 @@ function isPage(request, url) {
 
 function isAsset(url) {
   return /\\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp)$/.test(url.pathname);
+}
+
+function isFreshAsset(url) {
+  return /\\.(?:css|js)$/.test(url.pathname);
 }
 
 function offlinePage() {
@@ -1292,7 +1296,7 @@ self.addEventListener("fetch", function (event) {
   event.respondWith(
     caches.open(CACHE).then(function (cache) {
       var key = cacheKey(request);
-      if (!page) {
+      if (!page && !isFreshAsset(url)) {
         return cache.match(key).then(function (cached) {
           var refreshed = fetch(request).then(function (response) {
             if (response && response.ok) cache.put(key, response.clone());
