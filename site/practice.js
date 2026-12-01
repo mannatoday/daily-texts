@@ -105,7 +105,7 @@
     area.setAttribute(
       "placeholder",
       en
-        ? "A note on your conversation with God, your day, and how you feel. It stays on this device. Only you can read it."
+        ? "A note on your conversation with God, your day, and how you feel. It stays on your device. Only you can read it."
         : "記錄每日與神對話、生活與心情筆記。只會存在你的裝置，只有你看到。"
     );
     area.setAttribute("aria-label", en ? "A note" : "默想");
