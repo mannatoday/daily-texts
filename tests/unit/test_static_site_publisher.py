@@ -209,16 +209,11 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "如何用於家庭靈修" in about
     assert "1731" in about
     assert "不是官方出版物" in sources
-    assert "Google Analytics" in sources
-    assert "完成當天、存下默想、匯出備份、打開日曆" in sources
-    assert "默想內容不會離開這台裝置" in sources
-    assert "?notrack=1" in sources
+    assert "<h2>使用次數</h2>" not in sources
+    assert "完成當天、存下默想、匯出備份、打開日曆" not in sources
     en_sources = (tmp_path / "en" / "sources.html").read_text(encoding="utf-8")
-    assert "Anonymous usage counts are measured with Google Analytics" in en_sources
-    assert "saving a note" in en_sources
-    assert "Note contents never leave this device" in en_sources
-    assert "?notrack=1" in en_sources
-    assert "dailyTexts.notrack" in en_sources
+    assert "<h2>Usage counts</h2>" not in en_sources
+    assert "Anonymous usage counts are measured with Google Analytics" not in en_sources
     assert "大約兩年可以讀完聖經一遍" in about
     assert "目前不是翻譯版" not in about
     assert "全世界使用授權" in sources
@@ -227,7 +222,12 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "了解更多" not in html
     assert "more.html" in html
     assert "跳至內容" in html
-    assert "首頁" in about
+    assert 'href="more.html"' in about
+    assert "← 更多" in about
+    assert "← 首頁" not in about
+    install = (tmp_path / "install.html").read_text(encoding="utf-8")
+    assert "← 更多" in install
+    assert "← 更多" in sources
     assert "歷日檔案" not in html
     assert 'class="today-open"' in index
     assert '<p class="verse-kicker">舊約</p>' in html

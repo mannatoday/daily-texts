@@ -2123,10 +2123,21 @@ _ABOUT_BODY_EN = """\
 """
 
 
-def _page_nav(lang: str, current_zh: str, current_en: str) -> str:
+def _page_nav(
+    lang: str,
+    current_zh: str,
+    current_en: str,
+    *,
+    back: str = "more",
+) -> str:
+    """Back link for a static page. More's children return to 更多; the notebook returns home."""
     label = ui(lang, "網站導覽", "Site")
+    if back == "home":
+        href, back_zh, back_en = "index.html", "首頁", "Home"
+    else:
+        href, back_zh, back_en = "more.html", "更多", "More"
     return f"""    <nav class="day-nav" aria-label="{label}">
-      <a class="day-nav__prev" href="index.html">← {ui(lang, "首頁", "Home")}</a>
+      <a class="day-nav__prev" href="{href}">← {ui(lang, back_zh, back_en)}</a>
       <span class="day-nav__home" aria-current="page">{ui(lang, current_zh, current_en)}</span>
       <span class="day-nav__next" aria-disabled="true">{ui(lang, "後一日", "Next")} →</span>
     </nav>
@@ -2278,10 +2289,6 @@ _SOURCES_BODY_ZH = """\
       <h2>這個網站</h2>
       <p>本站是個人整理，供個人與家庭靈修，不是官方出版物。中文的「中文整理」和英文的 “Unofficial English edition” 都是這個意思。經文正文引自已獲全世界使用授權的中文譯本，可在頁首切換。今日禱文依當天兩節挑選，並加入華人文化中的聖詩與禱文。部分聖詩附 YouTube 聆聽連結，錄音版權屬各上傳者。</p>
 
-      <h2>使用次數</h2>
-      <p>本站用 Google Analytics 計算匿名的使用次數：頁面瀏覽，以及完成當天、存下默想、匯出備份、打開日曆、切換語言或譯本、分享這類簡單動作。默想內容不會離開這台裝置，也不會送進這些次數裡。</p>
-      <p>在任一頁的網址加上 ?notrack=1，這台裝置就不再送出使用次數；加上 ?notrack=0 會恢復。這個選擇存在這台瀏覽器裡。</p>
-
       <h2>經文章節</h2>
       <p>每日舊約守望經文與新約經文的章節，出自官方德文《Die Losungen》，由 <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> 出版。更多資訊見 <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>。</p>
       <p>英文版每日內容見 <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America — The Daily Texts</a>。讀經進度依北美摩拉維亞教會的讀經安排，說明見 <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>。</p>
@@ -2302,10 +2309,6 @@ _SOURCES_BODY_EN = """\
 
       <h2>This site</h2>
       <p>This is a personal arrangement for private and family devotion, not an official publication. “中文整理” and “Unofficial English edition” both say that. Chinese scripture is quoted from versions licensed for worldwide use, and the version can be changed at the top of the page. The prayer is chosen for the day’s two texts and draws on Chinese hymns and prayers. Some hymns include a YouTube link; the recordings belong to their uploaders.</p>
-
-      <h2>Usage counts</h2>
-      <p>Anonymous usage counts are measured with Google Analytics: page views, and simple actions such as completing the day, saving a note, exporting a backup, opening the calendar, switching language or version, and sharing. Note contents never leave this device, and are not included in those counts.</p>
-      <p>Add ?notrack=1 to any page to stop sending counts from this device. ?notrack=0 turns them back on. The choice stays in this browser.</p>
 
       <h2>The daily verses</h2>
       <p>The Old Testament watchword and the New Testament text are taken from the official German <em>Die Losungen</em>, published by the <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a>. More information is at <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>.</p>
@@ -2403,7 +2406,7 @@ def _notes_html(lang: str) -> str:
         body=body,
         extra_class="site-index notebook-page",
         footer_blurb=False,
-        nav_html=_page_nav(lang, "默想本", "Notes"),
+        nav_html=_page_nav(lang, "默想本", "Notes", back="home"),
     )
 
 
