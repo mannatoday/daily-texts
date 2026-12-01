@@ -484,9 +484,16 @@ class StaticSitePublisher:
             verses = self._baked_watchwords(latest, lang)
             verse_html = ""
             if verses:
+                names = (
+                    ("舊約", "新約") if lang != "en" else ("Old Testament", "New Testament")
+                )
                 verse_html = "\n".join(
-                    f'    <p class="verse">{text}</p>\n    <p class="ref">— {ref}</p>'
-                    for text, ref in verses
+                    '    <div class="verse-block">\n'
+                    f'      <p class="verse-kicker">{names[index]}</p>\n'
+                    f'      <p class="verse">{text}</p>\n'
+                    f'      <p class="ref">— {ref}</p>\n'
+                    "    </div>"
+                    for index, (text, ref) in enumerate(verses)
                 )
                 verse_html = f"\n{verse_html}\n"
             more = ui(lang, "開始今日靈修", "Begin today's devotion")

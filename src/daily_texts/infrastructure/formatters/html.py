@@ -609,11 +609,9 @@ class HtmlFormatter:
             )
         texts = (
             f"{labels[0]}"
-            f"    {_verse_line(content.ot, 'ot', lang=page_lang)}\n"
-            f"    {_ref_line(content.ot, lang=page_lang, site_mode=site_mode)}\n"
+            f"{_testament_block(content.ot, 'ot', lang=page_lang, site_mode=site_mode)}"
             f"{labels[1]}"
-            f"    {_verse_line(content.nt, 'nt', lang=page_lang)}\n"
-            f"    {_ref_line(content.nt, lang=page_lang, site_mode=site_mode)}\n"
+            f"{_testament_block(content.nt, 'nt', lang=page_lang, site_mode=site_mode)}"
             f"{prayer_block}"
         )
         if site_mode:
@@ -670,6 +668,32 @@ def _verse_line(watchword: LocalizedWatchword, role: str, *, lang: str = "zh") -
     return (
         f'<p class="verse" data-verse="{escape(role, quote=True)}">'
         f"{escape(baked_verse(watchword, lang))}</p>"
+    )
+
+
+def _testament_block(
+    watchword: LocalizedWatchword,
+    role: str,
+    *,
+    lang: str,
+    site_mode: bool,
+) -> str:
+    """One watchword. Site pages name Old and New Testament above the verse."""
+    verse = _verse_line(watchword, role, lang=lang)
+    ref = _ref_line(watchword, lang=lang, site_mode=site_mode)
+    if not site_mode:
+        return f"    {verse}\n    {ref}\n"
+    label = ui(
+        lang,
+        "舊約" if role == "ot" else "新約",
+        "Old Testament" if role == "ot" else "New Testament",
+    )
+    return (
+        '    <div class="verse-block">\n'
+        f'      <p class="verse-kicker">{label}</p>\n'
+        f"      {verse}\n"
+        f"      {ref}\n"
+        "    </div>\n"
     )
 
 

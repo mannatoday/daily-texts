@@ -676,8 +676,8 @@ html[lang="en"] .day-steps {
   border-top: none;
 }
 
-.day-share p.ref + p.verse {
-  margin-top: 1.15rem;
+.day-share .verse-block + .verse-block {
+  margin-top: 1.35rem;
 }
 
 .day-share > h2:first-of-type {
@@ -1004,20 +1004,38 @@ a.cal-day--read {
   cursor: pointer;
 }
 
+.verse-block {
+  margin: 0;
+}
+
+.verse-kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
 p.verse {
   margin: 0;
+  padding: 0.05rem 0 0.05rem 0.9rem;
+  border-left: 2px solid color-mix(in srgb, var(--text-soft) 45%, transparent);
   font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 3.1vw, 1.38rem);
+  font-size: clamp(1.35rem, 3.6vw, 1.62rem);
   line-height: 1.85;
   color: var(--scripture);
   font-weight: 400;
 }
 
 p.ref {
-  margin: 0.75rem 0 0;
-  font-family: var(--font-sans);
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
   font-size: 0.875rem;
+  font-style: italic;
   line-height: 1.6;
+  text-align: right;
   color: var(--text-muted);
 }
 
@@ -1215,8 +1233,12 @@ h2 + p.reading {
   text-align: center;
 }
 
-.site-index .today-open .verse + .ref {
-  margin-bottom: 1.85rem;
+.site-index .today-open .verse-block + .verse-block {
+  margin-top: 1.35rem;
+}
+
+.site-index .today-open .verse-block:last-of-type {
+  margin-bottom: 1.5rem;
 }
 
 .site-index .today-open__more {
@@ -2153,4 +2175,3 @@ footer.site-foot {
     color: #444;
   }
 }
-
