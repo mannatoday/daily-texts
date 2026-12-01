@@ -723,14 +723,23 @@ a.cal-day--read {
 }
 
 .notebook-tools .day-flow-btn {
-  margin-top: 0;
-  padding: 0.15rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 2.4rem;
+  margin: 0;
+  padding: 0 0.7rem;
   font-size: 0.78rem;
+  line-height: 1;
   letter-spacing: 0.02em;
+  text-indent: 0.02em;
   white-space: nowrap;
+  vertical-align: middle;
 }
 
-.notebook-tools[hidden] {
+.notebook-tools[hidden],
+.notebook-tools .day-flow-btn[hidden] {
   display: none;
 }
 
@@ -747,13 +756,13 @@ a.cal-day--read {
 
 .notebook-file {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 p.verse {
