@@ -496,6 +496,7 @@ class HtmlFormatter:
         data_block = _day_data_script(content) if site_mode else ""
         pwa_head = pwa_head_tags(asset_prefix, lang=page_lang) if site_mode else ""
         google_tag = GOOGLE_TAG if site_mode else ""
+        practice_script = deferred_script(asset_prefix, "practice.js") if site_mode else ""
         install_script = deferred_script(asset_prefix, "install.js") if site_mode else ""
         share_script = deferred_script(asset_prefix, "share.js") if site_mode else ""
         share_bar = share_bar_html(page_lang) if site_mode else ""
@@ -588,7 +589,7 @@ class HtmlFormatter:
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="{description}" />
   {title_tag}
-{social}{boot}{seo}{pwa_head}{_FONT_LINKS}{style_block}{install_script}{share_script}</head>
+{social}{boot}{seo}{pwa_head}{_FONT_LINKS}{style_block}{practice_script}{install_script}{share_script}</head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
   <div class="site-shell">

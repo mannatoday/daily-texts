@@ -871,7 +871,7 @@ def _shell_page(
   <meta name="description" content="{escape(description, quote=True)}" />
   <title>{escape(title)}</title>
 {social}{LANG_BOOT_SCRIPT}{seo}{pwa_head_tags(prefix, lang=lang)}{_FONT_LINKS}  <link rel="stylesheet" href="{prefix}styles.css" />
-{deferred_script(prefix, "version.js")}{deferred_script(prefix, "install.js")}</head>
+{deferred_script(prefix, "version.js")}{deferred_script(prefix, "practice.js")}{deferred_script(prefix, "install.js")}</head>
 <body>
   <a class="skip-link" href="#main">{ui(lang, "跳至內容", "Skip to content")}</a>
   <div class="site-shell {extra_class}">

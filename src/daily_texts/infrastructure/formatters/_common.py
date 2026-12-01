@@ -48,10 +48,13 @@ _SHORT_MONTH_EN = (
 
 
 def short_date(day: date, lang: str) -> str:
-    """Compact date for the day-nav pill."""
+    """Compact date for the day-nav pill. The year stays visible across archives."""
     if lang == "en":
-        return f"{_SHORT_WEEK_EN[day.weekday()]}, {_SHORT_MONTH_EN[day.month - 1]} {day.day}"
-    return f"{day.month}月{day.day}日 週{_SHORT_WEEK_ZH[day.weekday()]}"
+        return (
+            f"{_SHORT_WEEK_EN[day.weekday()]}, "
+            f"{_SHORT_MONTH_EN[day.month - 1]} {day.day}, {day.year}"
+        )
+    return f"{day.year}年{day.month}月{day.day}日 週{_SHORT_WEEK_ZH[day.weekday()]}"
 
 
 def format_date_en(day: date) -> str:

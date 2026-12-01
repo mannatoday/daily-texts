@@ -78,6 +78,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'id="bible-version"' in html
     assert "version.js" in html
     assert "share.js" in html
+    assert 'src="practice.js"' in html
+    assert html.index('src="practice.js"') < html.index('src="install.js"')
+    assert "2026年8月1日 週六" in html
     assert 'id="share-day"' in html
     assert 'id="day-data"' in html
     assert 'data-verse="ot"' in html
@@ -94,7 +97,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert (tmp_path / "practice.js").is_file()
     practice = (tmp_path / "practice.js").read_text(encoding="utf-8")
     assert "dailyTexts.notes" in practice
+    assert "dailyTexts.noteUpdated" in practice
     assert "dailyTexts.daysRead" in practice
+    assert "沒存成，儲存空間可能滿了" in practice
     assert "阿們" in practice
     assert "dailyTexts.textSize" in install_js
     assert "dailyTexts.theme" in html
