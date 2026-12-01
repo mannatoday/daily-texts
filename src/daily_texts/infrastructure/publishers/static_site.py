@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import calendar
+import hashlib
+import json
 import logging
 import re
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
@@ -51,11 +53,63 @@ _INSTALL_SHOT_NAMES = (
     "almostdone.jpg",
     "installed.jpg",
 )
-_FONT_LINKS = """\
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
-"""
+# Serif is self-hosted from styles.css. Sans falls through to the system stack.
+_FONT_LINKS = ""
+_FONT_DIR = Path(__file__).resolve().parents[1] / "fonts"
+_FONT_FILES = (
+    "noto-serif-tc-400.woff2",
+    "noto-serif-tc-500.woff2",
+)
+# Pages and assets installed with the app. The next week of dated pages is
+# added when the worker is written, from whatever is already on disk.
+_SHELL_PAGES = [
+    "index.html",
+    "today.html",
+    "about.html",
+    "archive.html",
+    "notes.html",
+    "install.html",
+    "styles.css",
+    "version.js",
+    "install.js",
+    "practice.js",
+    "share.js",
+    "site.webmanifest",
+    "icon-32.png",
+    "icon-192.png",
+    "icon-512.png",
+    "apple-touch-icon.png",
+    "fonts/noto-serif-tc-400.woff2",
+    "fonts/noto-serif-tc-500.woff2",
+    "en/index.html",
+    "en/today.html",
+    "en/about.html",
+    "en/archive.html",
+    "en/notes.html",
+    "en/install.html",
+]
+
+
+def _precached_days(site_dir: Path, today: date) -> list[str]:
+    """Dated pages for today and the six days after it, when those files exist."""
+    urls: list[str] = []
+    for offset in range(7):
+        name = f"{(today + timedelta(days=offset)).isoformat()}.html"
+        if (site_dir / name).is_file():
+            urls.append(name)
+        if (site_dir / "en" / name).is_file():
+            urls.append(f"en/{name}")
+    return urls
+
+
+def _cache_token(site_dir: Path, urls: list[str]) -> str:
+    """Hash of the precached files, so a changed page gets a new cache name."""
+    digest = hashlib.sha256()
+    for url in urls:
+        digest.update(url.encode())
+        path = site_dir / url
+        digest.update(path.read_bytes() if path.is_file() else b"-")
+    return digest.hexdigest()[:12]
 
 
 def _public_urls(filename: str) -> tuple[str, str]:
@@ -136,7 +190,7 @@ class StaticSitePublisher:
         self._write_install_js()
         self._write_practice_js()
         self._write_share_js()
-        self._write_service_worker()
+        self._write_fonts()
         self._write_about_page()
         self._write_notes_page()
         self._write_install_page()
@@ -153,6 +207,7 @@ class StaticSitePublisher:
                 f"Skipped {content.date.isoformat()} (before "
                 f"{self._earliest_date.isoformat()}); updated {index_path}"
             )
+            self._write_service_worker()
             logger.info(message)
             return PublishResult(channel=self.channel, success=True, message=message)
 
@@ -181,6 +236,7 @@ class StaticSitePublisher:
             f"Wrote {day_path}, en/{filename}, about.html, install.html, today.html, "
             f"archive.html, sitemap.xml, and updated {index_path}"
         )
+        self._write_service_worker()
         logger.info(message)
         return PublishResult(channel=self.channel, success=True, message=message)
 
@@ -219,8 +275,26 @@ class StaticSitePublisher:
     def _write_share_js(self) -> None:
         (self._site_dir / "share.js").write_text(_SHARE_JS, encoding="utf-8")
 
-    def _write_service_worker(self) -> None:
-        (self._site_dir / "sw.js").write_text(_SW_JS, encoding="utf-8")
+    def _write_fonts(self) -> None:
+        dest = self._site_dir / "fonts"
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in _FONT_FILES:
+            source = _FONT_DIR / name
+            if not source.is_file():
+                logger.warning("Self-hosted font missing: %s", source)
+                continue
+            (dest / name).write_bytes(source.read_bytes())
+
+    def _write_service_worker(self, today: date | None = None) -> None:
+        today = date.today() if today is None else today
+        shell = list(_SHELL_PAGES) + _precached_days(self._site_dir, today)
+        token = _cache_token(self._site_dir, shell)
+        script = _SW_JS.replace("__CACHE__", f"daily-texts-{token}", 1).replace(
+            "__SHELL__",
+            json.dumps(shell, indent=2),
+            1,
+        )
+        (self._site_dir / "sw.js").write_text(script, encoding="utf-8")
 
     def _write_about_page(self) -> None:
         self._write_pair("about.html", _about_html("zh"), _about_html("en"))
@@ -1213,31 +1287,8 @@ _MANIFEST_JSON = f"""\
 # The same handler stores pages the reader has opened, plus the shell
 # (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-var CACHE = "daily-texts-v5";
-var SHELL = [
-  "index.html",
-  "today.html",
-  "about.html",
-  "archive.html",
-  "notes.html",
-  "install.html",
-  "styles.css",
-  "version.js",
-  "install.js",
-  "practice.js",
-  "share.js",
-  "site.webmanifest",
-  "icon-32.png",
-  "icon-192.png",
-  "icon-512.png",
-  "apple-touch-icon.png",
-  "en/index.html",
-  "en/today.html",
-  "en/about.html",
-  "en/archive.html",
-  "en/notes.html",
-  "en/install.html"
-];
+var CACHE = "__CACHE__";
+var SHELL = __SHELL__;
 
 function cacheKey(request) {
   var url = new URL(request.url);
@@ -1252,7 +1303,7 @@ function isPage(request, url) {
 }
 
 function isAsset(url) {
-  return /\\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp)$/.test(url.pathname);
+  return /\\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp|woff2)$/.test(url.pathname);
 }
 
 function isFreshAsset(url) {
