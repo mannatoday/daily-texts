@@ -1213,7 +1213,7 @@ _MANIFEST_JSON = f"""\
 # The same handler stores pages the reader has opened, plus the shell
 # (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-var CACHE = "daily-texts-v4";
+var CACHE = "daily-texts-v5";
 var SHELL = [
   "index.html",
   "today.html",
@@ -1910,11 +1910,10 @@ def _notes_html(lang: str) -> str:
         '    <p class="notebook-privacy">'
         + ui(
             lang,
-            "這些默想只存在這台裝置的瀏覽器裡，只有你看得到。換手機或清除瀏覽器資料後就看不到了，"
-            "建議偶爾按「複製全部默想」，貼到自己的備忘錄保存。",
-            "These notes live only in this browser, on this device. Only you can read them. "
-            "They are lost if you change phones or clear browser data, so copy them "
-            "now and then into your own notes.",
+            "這些默想和讀經紀錄只存在這台裝置的瀏覽器裡，只有你看得到。"
+            "換手機或清除資料後就沒了，按「匯出備份」存成檔案，以後可以匯入。",
+            "These notes and the days you have read live only in this browser. "
+            "Export a backup file so you can bring them back after a new phone or a cleared browser.",
         )
         + "</p>\n"
         '    <section class="notebook" aria-live="polite">\n'
@@ -1926,9 +1925,21 @@ def _notes_html(lang: str) -> str:
         )
         + "</p>\n"
         "    </section>\n"
-        '    <div class="notebook-tools" hidden>\n'
-        '      <button type="button" class="day-flow-btn notebook-copy">'
+        '    <p class="notebook-keep" hidden>'
+        + pick(
+            lang,
+            '加到主畫面，默想才比較不會被 Safari 清掉。<a href="install.html">怎麼加</a>',
+            'Add this to the Home Screen so Safari is less likely to clear your notes. <a href="install.html">How</a>',
+        )
+        + "</p>\n"
+        '    <div class="notebook-tools">\n'
+        '      <button type="button" class="day-flow-btn notebook-copy" hidden>'
         f'{ui(lang, "複製全部默想", "Copy all notes")}</button>\n'
+        '      <button type="button" class="day-flow-btn notebook-export">'
+        f'{ui(lang, "匯出備份", "Export backup")}</button>\n'
+        '      <label class="day-flow-btn notebook-import">'
+        f'{ui(lang, "匯入備份", "Import backup")}'
+        '<input class="notebook-file" type="file" accept="application/json,.json"></label>\n'
         '      <span class="notebook-status" role="status"></span>\n'
         "    </div>\n"
     )
