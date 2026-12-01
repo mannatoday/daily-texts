@@ -55,7 +55,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "archive.html#2026-08-01" in html
     assert "day-nav--end" in html
     assert 'aria-live="polite"' in html
-    assert 'class="tab" href="about.html"' in html
+    assert 'class="tab" href="more.html"' in html
     assert 'class="tab" href="index.html"' not in html
     assert "原文連結" not in html
     assert "Moravian Daily Texts</a>" not in html
@@ -172,18 +172,23 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'class="tab install-trigger"' not in html
     assert 'href="install.html"' not in html
     about = (tmp_path / "about.html").read_text(encoding="utf-8")
-    assert 'href="install.html"' in about
-    assert "加到主畫面" in about
+    more = (tmp_path / "more.html").read_text(encoding="utf-8")
+    sources = (tmp_path / "sources.html").read_text(encoding="utf-8")
+    assert 'href="install.html"' in more
+    assert "加到主畫面" in more
+    assert "匯出備份" in more
+    assert "同一天留較新的" in more
+    assert "回饋" not in more
     assert "如何用於家庭靈修" in about
     assert "1731" in about
-    assert "非官方出版物" in about
+    assert "不是官方出版物" in sources
     assert "大約兩年可以讀完聖經一遍" in about
     assert "目前不是翻譯版" not in about
-    assert "全世界使用授權" in about
-    assert "losungen.de" in about
-    assert "herrnhuter.de" in about
+    assert "全世界使用授權" in sources
+    assert "losungen.de" in sources
+    assert "herrnhuter.de" in sources
     assert "了解更多" not in html
-    assert "about.html" in html
+    assert "more.html" in html
     assert "跳至內容" in html
     assert "首頁" in about
     assert "歷日檔案" not in html
@@ -248,6 +253,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "https://mannatoday.github.io/daily-texts/" in sitemap
     assert "https://mannatoday.github.io/daily-texts/en/" in sitemap
     assert "https://mannatoday.github.io/daily-texts/about.html" in sitemap
+    assert "https://mannatoday.github.io/daily-texts/more.html" in sitemap
+    assert "https://mannatoday.github.io/daily-texts/sources.html" in sitemap
     assert "https://mannatoday.github.io/daily-texts/en/about.html" in sitemap
     assert "https://mannatoday.github.io/daily-texts/archive.html" in sitemap
     assert "https://mannatoday.github.io/daily-texts/en/archive.html" in sitemap

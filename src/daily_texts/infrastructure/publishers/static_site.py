@@ -66,6 +66,8 @@ _SHELL_PAGES = [
     "index.html",
     "today.html",
     "about.html",
+    "more.html",
+    "sources.html",
     "archive.html",
     "notes.html",
     "install.html",
@@ -85,6 +87,8 @@ _SHELL_PAGES = [
     "en/index.html",
     "en/today.html",
     "en/about.html",
+    "en/more.html",
+    "en/sources.html",
     "en/archive.html",
     "en/notes.html",
     "en/install.html",
@@ -193,6 +197,8 @@ class StaticSitePublisher:
         self._write_share_js()
         self._write_fonts()
         self._write_about_page()
+        self._write_more_page()
+        self._write_sources_page()
         self._write_notes_page()
         self._write_install_page()
 
@@ -308,6 +314,12 @@ class StaticSitePublisher:
 
     def _write_about_page(self) -> None:
         self._write_pair("about.html", _about_html("zh"), _about_html("en"))
+
+    def _write_more_page(self) -> None:
+        self._write_pair("more.html", _more_html("zh"), _more_html("en"))
+
+    def _write_sources_page(self) -> None:
+        self._write_pair("sources.html", _sources_html("zh"), _sources_html("en"))
 
     def _write_notes_page(self) -> None:
         self._write_pair("notes.html", _notes_html("zh"), _notes_html("en"))
@@ -570,6 +582,8 @@ def _build_sitemap(days: list[date]) -> str:
     entries: list[str] = []
     entries.extend(_sitemap_pair("index.html", newest))
     entries.extend(_sitemap_pair("about.html", newest))
+    entries.extend(_sitemap_pair("more.html", newest))
+    entries.extend(_sitemap_pair("sources.html", newest))
     entries.extend(_sitemap_pair("archive.html", newest))
     for day in days:
         entries.extend(_sitemap_pair(f"{day.isoformat()}.html", day))
@@ -1950,15 +1964,7 @@ _ABOUT_BODY_ZH = """\
       <p>頁面上稱為「經文選讀」。詩篇、舊約、新約各自按順序往下讀。</p>
       <p>照這進度，詩篇大約一年讀完一遍；詩篇以外的舊約與新約大約兩年讀完。一年大約讀完整本聖經的一半。跟著每天的選讀走，大約兩年可以讀完聖經一遍。</p>
 
-      <h2>關於本站中文版</h2>
-      <p class="meta">本站中文版依官方每日經文章節編排。經文正文引自已獲全世界使用授權的中文譯本，可在頁首切換。今日禱文依當天兩節挑選，並加入華人文化中的聖詩與禱文。部分聖詩第三段附 YouTube 聆聽連結，錄音版權屬各上傳者。本站供個人與家庭靈修使用，非官方出版物。</p>
-
-      <h2>版權與來源</h2>
-      <p class="meta">每日舊約守望經文與新約經文的章節，出自官方德文《Die Losungen》，由 <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> 出版。更多資訊見 <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>。</p>
-      <p class="meta">英文版每日內容見 <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America — The Daily Texts</a>。讀經進度依北美摩拉維亞教會的讀經安排，說明見 <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>。</p>
-      <p class="meta">中文經文正文引自已獲全世界使用授權的譯本：和合本、和合本修訂版、新譯本、中文標準譯本、環球聖經譯本。英文可在頁首切換 NIV 與 KJV。NIV 版權屬於 Biblica；KJV 為公有領域。各譯本版權仍屬原出版機構。選用《環球聖經譯本》或 NIV 時，頁腳另標版權。</p>
-      <p class="meta">今日禱文的出處是當天頁面句末的署名（作者與作品）。聖詩與禱文的版權依各作品而定。</p>
-      <p class="meta">若需正式出版、轉載或商業用途，請另洽各原文出版單位，並遵守各譯本與作品的版權規定。</p>
+      <p class="meta">筆記只存在你的裝置上，經文的授權與出處見<a href="sources.html">隱私與版權來源</a>。</p>
 """
 
 _ABOUT_BODY_EN = """\
@@ -1993,15 +1999,7 @@ _ABOUT_BODY_EN = """\
       <p>On the page these are the Readings. The Psalms, the Old Testament, and the New Testament each continue in their own order.</p>
       <p>At this pace the Psalms are read through about once a year, and the rest of the Bible about once in two years. One year covers about half of the Bible. Following the daily readings, the Bible is read through in about two years.</p>
 
-      <h2>This site</h2>
-      <p class="meta">The Chinese edition follows the official daily verses. Scripture is quoted from Chinese versions licensed for worldwide use, and the version can be changed at the top of the page. The prayer is chosen for the day’s two texts and draws on Chinese hymns and prayers. Some hymn third texts include a YouTube link to listen; the recordings belong to their uploaders. The site is for personal and family devotion and is not an official publication.</p>
-
-      <h2>Copyright and sources</h2>
-      <p class="meta">The daily Old Testament watchword and New Testament text are taken from the official German <em>Die Losungen</em>, published by the <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a>. More information is at <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>.</p>
-      <p class="meta">The English Daily Texts are published by the <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America</a>. The reading plan follows the North American Moravian arrangement, described in <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>.</p>
-      <p class="meta">Chinese scripture is quoted from the Chinese Union Version, its revised edition, the New Chinese Version, the Chinese Standard Bible, and the Worldwide Chinese Bible. English scripture can be switched at the top of the page between the NIV and the KJV. The NIV is copyright Biblica; the KJV is in the public domain. Copyright for each version remains with its publisher. When the Worldwide Chinese Bible or the NIV is selected, a copyright line appears in the footer.</p>
-      <p class="meta">The source of the prayer is the name printed at the end of that day’s prayer. Copyright in the hymns and prayers depends on each work.</p>
-      <p class="meta">For formal publication, reprinting, or commercial use, contact each original publisher and follow the terms of each Bible version and each quoted work.</p>
+      <p class="meta">Notes stay on your device. Where the texts come from is on <a href="sources.html">Privacy and sources</a>.</p>
 """
 
 
@@ -2015,24 +2013,208 @@ def _page_nav(lang: str, current_zh: str, current_en: str) -> str:
 """
 
 
+# Leave empty until a feedback form URL is ready. The row is omitted while this is blank.
+_FEEDBACK_URL = ""
+
+_MORE_ICON_HOME = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M4 11.2 12 4.5l8 6.7"/><path d="M7 10.2V19.5h10V10.2"/></svg>'
+)
+_MORE_ICON_INSTALL = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="7" y="2.5" width="10" height="19" rx="2"/>'
+    '<path d="M11 18.5h2"/></svg>'
+)
+_MORE_ICON_BACKUP = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 4v10"/><path d="m8.5 11 3.5 3.5L15.5 11"/>'
+    '<path d="M5 19.5h14"/></svg>'
+)
+_MORE_ICON_ABOUT = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'
+    '<path d="M12 11v5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>'
+)
+_MORE_ICON_SOURCES = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M7 4.5h8.5L19 8v11.5H7z"/><path d="M15 4.5V8h4"/></svg>'
+)
+_MORE_ICON_FEEDBACK = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M5 6.5h14v9H8l-3 3z"/></svg>'
+)
+
+
+def _more_row(href: str, icon: str, title: str, desc: str, extra: str = "") -> str:
+    return (
+        "      <li>\n"
+        f'        <a class="more-row" href="{href}"{extra}>\n'
+        f'          <span class="more-row__icon" aria-hidden="true">{icon}</span>\n'
+        '          <span class="more-row__text">\n'
+        f'            <span class="more-row__title">{title}</span>\n'
+        f'            <span class="more-row__desc">{desc}</span>\n'
+        "          </span>\n"
+        "        </a>\n"
+        "      </li>\n"
+    )
+
+
+def _more_html(lang: str) -> str:
+    rows = [
+        _more_row(
+            "index.html",
+            _MORE_ICON_HOME,
+            ui(lang, "首頁", "Home"),
+            ui(lang, "介紹和最近三天", "Introduction and the last three days"),
+        ),
+        _more_row(
+            "install.html",
+            _MORE_ICON_INSTALL,
+            ui(lang, "加到主畫面", "Add to Home Screen"),
+            ui(lang, "從手機主畫面打開", "Open it from the phone’s home screen"),
+            extra=" data-more-install",
+        ),
+        _more_row(
+            "#backup",
+            _MORE_ICON_BACKUP,
+            ui(lang, "備份與還原筆記", "Back up notes"),
+            ui(lang, "匯出、匯入。同一天留較新的", "Export and import. A newer note is kept"),
+        ),
+        _more_row(
+            "about.html",
+            _MORE_ICON_ABOUT,
+            ui(lang, "關於", "About"),
+            ui(lang, "起源、守望經文與每日內容", "Beginnings, the watchword, and each day"),
+        ),
+        _more_row(
+            "sources.html",
+            _MORE_ICON_SOURCES,
+            ui(lang, "隱私與版權來源", "Privacy and sources"),
+            ui(lang, "筆記只在這台裝置，以及經文從哪來", "Notes stay on this device, and where the texts come from"),
+        ),
+    ]
+    if _FEEDBACK_URL:
+        rows.append(
+            _more_row(
+                _FEEDBACK_URL,
+                _MORE_ICON_FEEDBACK,
+                ui(lang, "回饋或聯絡", "Feedback"),
+                ui(lang, "告訴我們一聲", "Send a note"),
+            )
+        )
+    reminder = ui(
+        lang,
+        "匯出成一個檔案，換手機後可以匯回來。匯入時，同一天留較新的筆記；"
+        "空白不會清掉已寫的內容。寫入前會先告訴你新增幾則、更新幾則。",
+        "Export a file, then import it on another phone. "
+        "For the same day the newer note is kept, and an empty note does not clear one you have written. "
+        "You are told how many would be added or updated before anything is saved.",
+    )
+    body = (
+        f'    <h1 class="archive-page-title">{ui(lang, "更多", "More")}</h1>\n'
+        f'    <ul class="more-list">\n{"".join(rows)}    </ul>\n'
+        '    <section id="backup" class="more-backup">\n'
+        f'      <h2>{ui(lang, "備份與還原", "Backup")}</h2>\n'
+        f'      <p>{reminder}</p>\n'
+        '      <div class="notebook-tools">\n'
+        '        <button type="button" class="day-flow-btn notebook-export">'
+        f'{ui(lang, "匯出備份", "Export backup")}</button>\n'
+        '        <label class="day-flow-btn notebook-import">'
+        f'{ui(lang, "匯入備份", "Import backup")}'
+        '<input class="notebook-file" type="file" accept="application/json,.json"></label>\n'
+        '        <span class="notebook-status" role="status"></span>\n'
+        "      </div>\n"
+        "    </section>\n"
+    )
+    return _shell_page(
+        lang=lang,
+        filename="more.html",
+        title=pick(lang, "更多 · 摩拉維亞每日箴言", "More · Moravian Daily Texts"),
+        description=pick(
+            lang,
+            "首頁、加到主畫面、備份筆記、關於，以及隱私與版權來源。",
+            "Home, install, note backup, about, and privacy and sources.",
+        ),
+        body=body,
+        extra_class="site-index more-page",
+        footer_blurb=False,
+    )
+
+
+_SOURCES_BODY_ZH = """\
+      <h1>隱私與版權來源</h1>
+
+      <h2>你的筆記</h2>
+      <p>默想和讀經紀錄只存在這台裝置的瀏覽器裡，不會上傳，只有你看得到。換手機或清除資料後就沒了。可以在<a href="more.html#backup">更多</a>裡匯出備份，再匯入到另一台裝置。</p>
+      <p>匯入時，同一天留較新的筆記。空白不會清掉已寫的內容。寫入前會先告訴你新增幾則、更新幾則。</p>
+
+      <h2>這個網站</h2>
+      <p>本站是個人整理，供個人與家庭靈修，不是官方出版物。中文的「中文整理」和英文的 “Unofficial English edition” 都是這個意思。經文正文引自已獲全世界使用授權的中文譯本，可在頁首切換。今日禱文依當天兩節挑選，並加入華人文化中的聖詩與禱文。部分聖詩附 YouTube 聆聽連結，錄音版權屬各上傳者。</p>
+
+      <h2>經文章節</h2>
+      <p>每日舊約守望經文與新約經文的章節，出自官方德文《Die Losungen》，由 <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> 出版。更多資訊見 <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>。</p>
+      <p>英文版每日內容見 <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America — The Daily Texts</a>。讀經進度依北美摩拉維亞教會的讀經安排，說明見 <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>。</p>
+
+      <h2>經文譯本</h2>
+      <p>中文經文正文引自已獲全世界使用授權的譯本：和合本、和合本修訂版、新譯本、中文標準譯本、環球聖經譯本。英文可在頁首切換 NIV 與 KJV。NIV 版權屬於 Biblica；KJV 為公有領域。各譯本版權仍屬原出版機構。選用《環球聖經譯本》或 NIV 時，頁腳另標版權。</p>
+
+      <h2>今日禱文</h2>
+      <p>出處是當天頁面句末的署名（作者與作品）。聖詩與禱文的版權依各作品而定。若需正式出版、轉載或商業用途，請另洽各原文出版單位，並遵守各譯本與作品的版權規定。</p>
+"""
+
+_SOURCES_BODY_EN = """\
+      <h1>Privacy and sources</h1>
+
+      <h2>Your notes</h2>
+      <p>Notes and the days you have read stay in this browser. They are not uploaded, and only you can read them. They are gone after a new phone or a cleared browser. Export a backup from <a href="more.html#backup">More</a>, then import it on the other device.</p>
+      <p>For the same day, import keeps the newer note. An empty note does not clear one you have written. You are told how many would be added or updated before anything is saved.</p>
+
+      <h2>This site</h2>
+      <p>This is a personal arrangement for private and family devotion, not an official publication. “中文整理” and “Unofficial English edition” both say that. Chinese scripture is quoted from versions licensed for worldwide use, and the version can be changed at the top of the page. The prayer is chosen for the day’s two texts and draws on Chinese hymns and prayers. Some hymns include a YouTube link; the recordings belong to their uploaders.</p>
+
+      <h2>The daily verses</h2>
+      <p>The Old Testament watchword and the New Testament text are taken from the official German <em>Die Losungen</em>, published by the <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a>. More information is at <a href="https://www.losungen.de/" rel="noopener noreferrer">www.losungen.de</a>.</p>
+      <p>The English Daily Texts are published by the <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America</a>. The reading plan follows the North American Moravian arrangement, described in <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>.</p>
+
+      <h2>Bible versions</h2>
+      <p>Chinese scripture is quoted from the Chinese Union Version, its revised edition, the New Chinese Version, the Chinese Standard Bible, and the Worldwide Chinese Bible. English scripture can be switched between the NIV and the KJV. The NIV is copyright Biblica; the KJV is in the public domain. Copyright for each version remains with its publisher. When the Worldwide Chinese Bible or the NIV is selected, a copyright line appears in the footer.</p>
+
+      <h2>The prayer</h2>
+      <p>The source is the name printed at the end of that day’s prayer. Copyright in the hymns and prayers depends on each work. For formal publication, reprinting, or commercial use, contact each original publisher and follow the terms of each Bible version and each quoted work.</p>
+"""
+
+
+def _sources_html(lang: str) -> str:
+    body = _SOURCES_BODY_EN if lang == "en" else _SOURCES_BODY_ZH
+    return _shell_page(
+        lang=lang,
+        filename="sources.html",
+        title=pick(lang, "隱私與版權來源 · 摩拉維亞每日箴言", "Privacy and sources · Moravian Daily Texts"),
+        description=pick(
+            lang,
+            "筆記只存在這台裝置。經文章節出自赫恩胡特的《Die Losungen》。",
+            "Notes stay on this device. The daily verses come from the Herrnhut Losungen.",
+        ),
+        body=body,
+        extra_class="about-page",
+        footer_blurb=False,
+        nav_html=_page_nav(lang, "隱私與版權來源", "Privacy and sources"),
+    )
+
+
 def _about_html(lang: str) -> str:
     body = _ABOUT_BODY_EN if lang == "en" else _ABOUT_BODY_ZH
-    if lang == "en":
-        note = (
-            '      <p class="home-screen-note">To open this from the phone’s home screen, '
-            'see <a href="install.html">how to add it</a>.</p>\n'
-        )
-    else:
-        note = (
-            '      <p class="home-screen-note">想從手機主頁打開，見'
-            '<a href="install.html">加到主畫面</a>。</p>\n'
-        )
     return _shell_page(
         lang=lang,
         filename="about.html",
         title=pick(lang, "關於 · 摩拉維亞每日箴言", "About · Moravian Daily Texts"),
         description=pick(lang, _ABOUT_DESCRIPTION, _ABOUT_DESCRIPTION_EN),
-        body=body + note,
+        body=body,
         extra_class="about-page",
         footer_blurb=False,
         nav_html=_page_nav(lang, "關於", "About"),

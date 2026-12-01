@@ -692,9 +692,8 @@
 
   function mountNotebook() {
     var book = document.querySelector(".notebook");
-    if (!book) return;
     var en = english();
-    renderNotebook();
+    if (book) renderNotebook();
     var keep = document.querySelector(".notebook-keep");
     if (keep && iosBrowser()) keep.hidden = false;
     var tools = document.querySelector(".notebook-tools");
@@ -777,8 +776,13 @@
     var active = file;
     if (date && file !== "today.html") {
       active = date === iso(new Date()) ? "today.html" : "archive.html";
-    } else if (file === "index.html" || file === "install.html") {
-      active = "about.html";
+    } else if (
+      file === "index.html" ||
+      file === "install.html" ||
+      file === "about.html" ||
+      file === "sources.html"
+    ) {
+      active = "more.html";
     }
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar .tab"), function (tab) {
       if (tab.getAttribute("href") === active) tab.setAttribute("aria-current", "page");
@@ -1028,6 +1032,24 @@
     mountNotebook();
     markTab();
     mountDatePicker();
+    markInstalled();
+  }
+
+  function markInstalled() {
+    if (!installedApp()) return;
+    var row = document.querySelector("[data-more-install]");
+    if (!row) return;
+    var en = english();
+    row.removeAttribute("href");
+    row.setAttribute("aria-disabled", "true");
+    var title = row.querySelector(".more-row__title");
+    var desc = row.querySelector(".more-row__desc");
+    if (title) title.textContent = en ? "Installed ✓" : "已安裝 ✓";
+    if (desc) {
+      desc.textContent = en
+        ? "You opened this from the home-screen icon."
+        : "你已從主畫面的圖示打開。";
+    }
   }
 
   if (document.readyState === "loading") {

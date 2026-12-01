@@ -320,7 +320,7 @@ def tabbar_html(lang: str) -> str:
         + _tab("today.html", lang, "今日", "Today", _ICON_TODAY)
         + _tab("archive.html", lang, "日曆", "Calendar", _ICON_CALENDAR)
         + _tab("notes.html", lang, "默想本", "Notes", _ICON_NOTEBOOK)
-        + _tab("about.html", lang, "更多", "More", _ICON_MORE)
+        + _tab("more.html", lang, "更多", "More", _ICON_MORE)
         + "  </nav>\n"
     )
 
