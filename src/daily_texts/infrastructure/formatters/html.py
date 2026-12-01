@@ -642,11 +642,15 @@ def _version_picker(lang: str, href_zh: str, href_en: str) -> str:
         for code, option_label in versions
     )
     toggle = lang_toggle_html(lang, href_zh, href_en)
+    settings = ui(lang, "閱讀設定", "Reading settings")
     return f"""  <div class="version-picker">
-{toggle}    <label class="version-picker__label" for="bible-version">{escape(label)}</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+{toggle}    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="{settings}">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">{escape(label)}</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
 {options}
-    </select>
+      </select>
+    </div>
   </div>
 """
 
@@ -669,22 +673,27 @@ def _reading_row(zh_label: str, english_ref: str, *, with_link: bool, lang: str 
     url = biblegateway_url(cleaned, version=gw)
     ref = escape(cleaned if lang == "en" else zh_label)
     if lang == "en":
-        link_label = "[Read]"
         title = "Read on Bible Gateway"
         aria = f"Read {cleaned}"
     else:
-        link_label = "[閱讀]"
         title = "在 Bible Gateway 閱讀"
         aria = f"閱讀 {zh_label}"
+    icon = (
+        '<svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M14 5h5v5"/><path d="M19 5 10 14"/>'
+        '<path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/>'
+        "</svg>"
+    )
     return (
         f'    <p class="reading">'
-        f'<span class="reading__ref">{ref}</span>'
         f'<a class="reading__open" href="{escape(url, quote=True)}" '
         f'data-ref="{escape(cleaned, quote=True)}" '
         f'data-label-zh="{escape(zh_label, quote=True)}" '
         f'target="_blank" rel="noopener noreferrer" '
         f'title="{escape(title, quote=True)}" '
-        f'aria-label="{escape(aria, quote=True)}">{escape(link_label)}</a></p>'
+        f'aria-label="{escape(aria, quote=True)}">'
+        f'<span class="reading__ref">{ref}</span>{icon}</a></p>'
     )
 
 

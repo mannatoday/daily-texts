@@ -119,7 +119,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "icon-192.png" in manifest
     assert "icon.png" not in manifest
     assert "[閱讀 ·" not in html
-    assert "[閱讀]" in html
+    assert "reading__icon" in html
+    assert 'class="aa-btn"' in html
+    assert "[閱讀]" not in html
     assert 'data-ref=' in html
     assert "首頁" in html
     assert 'href="archive.html"' in html
