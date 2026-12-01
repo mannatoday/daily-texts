@@ -6,6 +6,7 @@
 
 ### Added
 
+- 靜態站使用次數：完成當天、存下默想、匯出備份、打開日曆會送出不含內容的計數。網址加上 `?notrack=1` 後，這台裝置不再載入 Google Analytics；`?notrack=0` 恢復。
 - 靜態站中英分頁：中文留在既有網址，英文在 `/en/`。每頁有該語言的 `<html lang>`、標題、描述與經文正文，以及 canonical 與 hreflang（`zh-Hant`、`en`、`x-default`）。`today.html` 的 canonical 指向當日日期頁，不進 sitemap。
 
 ### Planned

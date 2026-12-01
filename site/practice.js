@@ -16,6 +16,16 @@
     return document.documentElement.getAttribute("data-page-lang") === "en";
   }
 
+  function pageLang() {
+    return english() ? "en" : "zh";
+  }
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params || {});
+    } catch (err) {}
+  }
+
   function readMap(key) {
     try {
       var value = JSON.parse(window.localStorage.getItem(key) || "{}");
@@ -333,9 +343,11 @@
         delete refs[date];
         delete times[date];
       }
+      var savingText = hasText(area.value);
       var ok = writeMap(NOTE_KEY, all) && writeMap(REF_KEY, refs) && writeMap(UPDATED_KEY, times);
       noteDirty = !ok;
       setSaveStatus(ok);
+      if (ok && savingText) track("note_saved", { language: pageLang() });
     }
 
     area.addEventListener("input", function () {
@@ -349,12 +361,14 @@
     window.addEventListener("pagehide", persistNote);
     amenBtn.addEventListener("click", function () {
       var days = readMap(READ_KEY);
+      var completing = !days[date];
       if (days[date]) delete days[date];
       else days[date] = date;
       var ok = writeMap(READ_KEY, days);
       refresh();
       markCalendar();
       if (!ok) setSaveStatus(false);
+      else if (completing) track("practice_complete", { language: pageLang() });
     });
     refresh();
     mountTodayChip(date);
@@ -630,6 +644,7 @@
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    track("backup_export", { language: pageLang() });
   }
 
   function copyText(text, done) {
@@ -999,9 +1014,11 @@
     }
 
     function open(trigger) {
+      if (dialog.open) return;
       setExpanded(true);
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
+      track("calendar_open", { language: pageLang() });
       loadDates().then(function (dates) {
         fill(dates);
         var current = dialog.querySelector(".cal-day--mark, .cal-day--today");

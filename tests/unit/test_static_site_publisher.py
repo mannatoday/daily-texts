@@ -106,6 +106,11 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "dailyTexts.daysRead" in practice
     assert "沒存成，儲存空間可能滿了" in practice
     assert "阿們" in practice
+    assert 'track("practice_complete", { language: pageLang() })' in practice
+    assert 'track("note_saved", { language: pageLang() })' in practice
+    assert 'track("backup_export", { language: pageLang() })' in practice
+    assert 'track("calendar_open", { language: pageLang() })' in practice
+    assert "area.value" not in practice.split('track("note_saved"', 1)[1][:120]
     assert "showModal" in practice
     assert "dailyTextsLink" in practice
     assert "dailyTexts.textSize" in install_js
@@ -125,6 +130,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'property="og:image"' in html
     assert "icon-32.png" in html
     assert "traffic_type" in html
+    assert "dailyTexts.notrack" in html
+    assert "if (optedOut) return;" in html
+    assert html.index("dailyTexts.notrack") < html.index("gtag/js?id=G-KK8K4PQW21")
+    assert 'src="https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21"' not in html
     assert (tmp_path / "og.png").is_file()
     assert (tmp_path / "icon-32.png").stat().st_size < 5_000
     assert (tmp_path / "icon-512.png").stat().st_size < 80_000
@@ -187,6 +196,16 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "如何用於家庭靈修" in about
     assert "1731" in about
     assert "不是官方出版物" in sources
+    assert "Google Analytics" in sources
+    assert "完成當天、存下默想、匯出備份、打開日曆" in sources
+    assert "默想內容不會離開這台裝置" in sources
+    assert "?notrack=1" in sources
+    en_sources = (tmp_path / "en" / "sources.html").read_text(encoding="utf-8")
+    assert "Anonymous usage counts are measured with Google Analytics" in en_sources
+    assert "saving a note" in en_sources
+    assert "Note contents never leave this device" in en_sources
+    assert "?notrack=1" in en_sources
+    assert "dailyTexts.notrack" in en_sources
     assert "大約兩年可以讀完聖經一遍" in about
     assert "目前不是翻譯版" not in about
     assert "全世界使用授權" in sources
