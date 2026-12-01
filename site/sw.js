@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-4fb247cf570d";
+var CACHE = "daily-texts-02f00bb4732f";
 var SHELL = [
   "index.html",
   "today.html",
@@ -18,14 +18,13 @@ var SHELL = [
   "apple-touch-icon.png",
   "fonts/noto-serif-tc-400.woff2",
   "fonts/noto-serif-tc-500.woff2",
+  "dates.json",
   "en/index.html",
   "en/today.html",
   "en/about.html",
   "en/archive.html",
   "en/notes.html",
   "en/install.html",
-  "2026-11-30.html",
-  "en/2026-11-30.html",
   "2026-12-01.html",
   "en/2026-12-01.html"
 ];

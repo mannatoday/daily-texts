@@ -81,6 +81,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'src="practice.js"' in html
     assert html.index('src="practice.js"') < html.index('src="install.js"')
     assert "2026年8月1日 週六" in html
+    assert 'aria-haspopup="dialog"' in html
+    assert "2026-08-01" in (tmp_path / "dates.json").read_text(encoding="utf-8")
     assert 'id="share-day"' in html
     assert 'id="day-data"' in html
     assert 'data-verse="ot"' in html
@@ -91,6 +93,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     version_js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "language_switch" in version_js
     assert "bible_version" in version_js
+    assert "function linkWithVersion" in version_js
+    assert "dailyTextsLink" in version_js
     install_js = (tmp_path / "install.js").read_text(encoding="utf-8")
     assert "install_prompt" in install_js
     assert "reading-controls" in install_js
@@ -102,6 +106,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "dailyTexts.daysRead" in practice
     assert "沒存成，儲存空間可能滿了" in practice
     assert "阿們" in practice
+    assert "showModal" in practice
+    assert "dailyTextsLink" in practice
     assert "dailyTexts.textSize" in install_js
     assert "dailyTexts.theme" in html
     sw = (tmp_path / "sw.js").read_text(encoding="utf-8")

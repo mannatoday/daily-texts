@@ -417,7 +417,10 @@
       if (date && days[date]) link.classList.add("cal-day--read");
       else link.classList.remove("cal-day--read");
     });
-    var cal = document.querySelector(".cal");
+    var cal = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".cal"), function (node) {
+      if (!cal && !node.closest(".cal-pop")) cal = node;
+    });
     if (!cal) return;
     var line = cal.previousElementSibling;
     if (!line || !line.classList.contains("practice-streak")) {
@@ -783,6 +786,238 @@
     });
   }
 
+  function pad(n) {
+    n = String(n);
+    return n.length < 2 ? "0" + n : n;
+  }
+
+  function assetUrl(name) {
+    var manifest = document.querySelector('link[rel="manifest"]');
+    if (manifest && manifest.href) {
+      try { return new URL(name, manifest.href).href; } catch (err) {}
+    }
+    return name;
+  }
+
+  function dayHref(iso) {
+    var href = iso + ".html";
+    if (typeof window.dailyTextsLink === "function") return window.dailyTextsLink(href);
+    return href;
+  }
+
+  function mountDatePicker() {
+    var triggers = document.querySelectorAll('.day-nav__title a[href*="archive.html"]');
+    if (!triggers.length || document.querySelector(".cal-pop")) return;
+    var en = english();
+    var pageIso = pageDate();
+    Array.prototype.forEach.call(triggers, function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-expanded", "false");
+    });
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "cal-pop";
+    dialog.setAttribute("aria-labelledby", "cal-pop-title");
+    var panel = document.createElement("div");
+    panel.className = "cal-pop__panel";
+    var grab = document.createElement("span");
+    grab.className = "cal-pop__grab";
+    grab.setAttribute("aria-hidden", "true");
+    var head = document.createElement("div");
+    head.className = "cal-pop__head";
+    var title = document.createElement("p");
+    title.id = "cal-pop-title";
+    title.className = "cal-pop__title";
+    title.textContent = en ? "Choose a date" : "選擇日期";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "cal-pop__close";
+    closeBtn.setAttribute("aria-label", en ? "Close" : "關閉");
+    closeBtn.textContent = "×";
+    head.appendChild(title);
+    head.appendChild(closeBtn);
+    var cal = document.createElement("div");
+    cal.className = "cal";
+    var more = document.createElement("p");
+    more.className = "cal-pop__more";
+    var archive = document.createElement("a");
+    var archiveHref = "archive.html" + (pageIso ? "#" + pageIso : "");
+    archive.href = typeof window.dailyTextsLink === "function"
+      ? window.dailyTextsLink(archiveHref)
+      : archiveHref;
+    archive.textContent = en ? "Full calendar" : "完整日曆";
+    more.appendChild(archive);
+    panel.appendChild(grab);
+    panel.appendChild(head);
+    panel.appendChild(cal);
+    panel.appendChild(more);
+    dialog.appendChild(panel);
+    document.body.appendChild(dialog);
+
+    function setExpanded(open) {
+      Array.prototype.forEach.call(triggers, function (link) {
+        link.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    dialog.addEventListener("close", function () { setExpanded(false); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+
+    var built = false;
+    var loading = null;
+
+    function loadDates() {
+      if (!loading) {
+        loading = fetch(assetUrl("dates.json")).then(function (response) {
+          if (!response.ok) throw new Error("dates");
+          return response.json();
+        }).then(function (data) {
+          return (data && data.dates || []).filter(function (day) {
+            return /^\d{4}-\d{2}-\d{2}$/.test(day);
+          }).sort();
+        });
+      }
+      return loading;
+    }
+
+    function fill(dates) {
+      if (built) return;
+      built = true;
+      var known = {};
+      dates.forEach(function (day) { known[day] = true; });
+      if (!dates.length) return;
+      var start = dates[0].split("-");
+      var end = dates[dates.length - 1].split("-");
+      var year = Number(start[0]);
+      var month = Number(start[1]);
+      var last = Number(end[0]) * 12 + Number(end[1]);
+      var months = [];
+      while (year * 12 + month <= last) {
+        months.push([year, month]);
+        month += 1;
+        if (month === 13) { month = 1; year += 1; }
+      }
+      var focus = pageIso ? pageIso.slice(0, 7) : "";
+      var todayIso = iso(new Date());
+      var names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      months.forEach(function (pair, index) {
+        var y = pair[0];
+        var m = pair[1];
+        var id = "cal-pop-" + y + "-" + pad(m);
+        var block = document.createElement("div");
+        block.className = "cal-month";
+        var pick = document.createElement("input");
+        pick.className = "cal-pick";
+        pick.type = "radio";
+        pick.name = "cal-pop-month";
+        pick.id = id;
+        if ((focus && focus === y + "-" + pad(m)) || (!focus && index === months.length - 1)) {
+          pick.checked = true;
+        }
+        var sheet = document.createElement("div");
+        sheet.className = "cal-sheet";
+        var nav = document.createElement("div");
+        nav.className = "cal-nav";
+        nav.appendChild(monthEdge(months[index - 1], y, "prev", en, names));
+        var heading = document.createElement("p");
+        heading.className = "cal-nav__title";
+        heading.textContent = en ? names[m - 1] + " " + y : y + " 年 " + m + " 月";
+        nav.appendChild(heading);
+        nav.appendChild(monthEdge(months[index + 1], y, "next", en, names));
+        var grid = document.createElement("div");
+        grid.className = "cal-grid";
+        ["日", "一", "二", "三", "四", "五", "六"].forEach(function (zh, i) {
+          var dow = document.createElement("span");
+          dow.className = "cal-dow";
+          dow.textContent = en ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i] : zh;
+          grid.appendChild(dow);
+        });
+        var first = new Date(y, m - 1, 1);
+        var lead = first.getDay();
+        var count = new Date(y, m, 0).getDate();
+        var cell;
+        for (var blank = 0; blank < lead; blank++) {
+          cell = document.createElement("span");
+          cell.className = "cal-day cal-day--pad";
+          grid.appendChild(cell);
+        }
+        for (var dayNum = 1; dayNum <= count; dayNum++) {
+          var isoDay = y + "-" + pad(m) + "-" + pad(dayNum);
+          if (!known[isoDay]) {
+            cell = document.createElement("span");
+            cell.className = "cal-day cal-day--empty";
+            cell.textContent = String(dayNum);
+            cell.title = en ? "Not published yet" : "尚未出版";
+            cell.setAttribute("aria-disabled", "true");
+            grid.appendChild(cell);
+            continue;
+          }
+          cell = document.createElement("a");
+          cell.className = "cal-day";
+          cell.href = dayHref(isoDay);
+          cell.setAttribute("data-date", isoDay);
+          cell.textContent = String(dayNum);
+          if (isoDay === todayIso) {
+            cell.className += " cal-day--today";
+            cell.setAttribute("aria-current", "date");
+          }
+          if (isoDay === pageIso) cell.className += " cal-day--mark";
+          grid.appendChild(cell);
+        }
+        sheet.appendChild(nav);
+        sheet.appendChild(grid);
+        block.appendChild(pick);
+        block.appendChild(sheet);
+        cal.appendChild(block);
+      });
+      if (!cal.querySelector(".cal-pick:checked")) {
+        var picks = cal.querySelectorAll(".cal-pick");
+        if (picks.length) picks[picks.length - 1].checked = true;
+      }
+      markCalendar();
+    }
+
+    function monthEdge(pair, currentYear, side, en, names) {
+      if (!pair) {
+        var gap = document.createElement("span");
+        gap.className = side === "prev" ? "cal-nav__prev" : "cal-nav__next";
+        return gap;
+      }
+      var label = document.createElement("label");
+      label.className = side === "prev" ? "cal-nav__prev" : "cal-nav__next";
+      label.htmlFor = "cal-pop-" + pair[0] + "-" + pad(pair[1]);
+      var text = en ? names[pair[1] - 1] : pair[1] + " 月";
+      if (pair[0] !== currentYear) text = en ? text + " " + pair[0] : pair[0] + " 年 " + text;
+      label.textContent = side === "prev" ? "‹ " + text : text + " ›";
+      return label;
+    }
+
+    function open(trigger) {
+      setExpanded(true);
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+      loadDates().then(function (dates) {
+        fill(dates);
+        var current = dialog.querySelector(".cal-day--mark, .cal-day--today");
+        if (current && current.focus) current.focus();
+      }, function () {
+        dialog.close();
+        window.location.href = trigger.href;
+      });
+    }
+
+    Array.prototype.forEach.call(triggers, function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        open(link);
+      });
+    });
+    loadDates();
+  }
+
   function start() {
     var date = pageDate();
     if (date) mountDay(date);
@@ -792,6 +1027,7 @@
     markHome();
     mountNotebook();
     markTab();
+    mountDatePicker();
   }
 
   if (document.readyState === "loading") {

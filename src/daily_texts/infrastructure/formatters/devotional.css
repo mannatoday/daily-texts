@@ -1404,6 +1404,116 @@ a.cal-day--mark {
   visibility: hidden;
 }
 
+.cal-day--empty {
+  cursor: default;
+}
+
+/* Date popup. A bottom sheet on a phone, centered once there is room. */
+.cal-pop {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.cal-pop[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cal-pop::backdrop {
+  background: color-mix(in srgb, #000 42%, transparent);
+}
+
+.cal-pop__panel {
+  width: 100%;
+  max-height: min(86vh, 40rem);
+  overflow: auto;
+  padding: 0.2rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--bg);
+  box-shadow: 0 -10px 32px color-mix(in srgb, #000 28%, transparent);
+}
+
+.cal-pop__grab {
+  display: block;
+  width: 2.25rem;
+  height: 0.22rem;
+  margin: 0.45rem auto 0.35rem;
+  border-radius: 999px;
+  background: var(--rule);
+}
+
+.cal-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cal-pop__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.cal-pop__close {
+  appearance: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal-pop .cal {
+  margin: 0.2rem auto 0.75rem;
+}
+
+.cal-pop__more {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.cal-pop__more a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.cal-pop__more a:hover,
+.cal-pop__more a:focus-visible {
+  color: var(--link-hover);
+}
+
+@media (min-width: 48rem) {
+  .cal-pop[open] {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cal-pop__panel {
+    width: min(22rem, calc(100% - 2rem));
+    border-radius: 1rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .cal-pop__grab {
+    display: none;
+  }
+}
+
 .archive-months-title {
   margin: 0 0 0.35rem;
   font-size: 0.72rem;
@@ -1891,6 +2001,7 @@ footer.site-foot {
   }
 
   .skip-link,
+  .cal-pop,
   .day-nav:not(.day-nav--date),
   .day-nav--date,
   .day-today,

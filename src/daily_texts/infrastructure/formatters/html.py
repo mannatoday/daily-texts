@@ -802,6 +802,7 @@ def _date_nav(
     center = (
         f'    <{tag} class="day-nav__title">\n'
         f'      <a href="archive.html#{day.isoformat()}" '
+        f'aria-haspopup="dialog" aria-expanded="false" '
         f'aria-label="{escape(open_cal, quote=True)}">\n'
         f"        {_CAL_ICON}\n"
         f"        <span>{escape(short_date(day, lang))}</span>\n"

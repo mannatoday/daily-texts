@@ -81,6 +81,7 @@ _SHELL_PAGES = [
     "apple-touch-icon.png",
     "fonts/noto-serif-tc-400.woff2",
     "fonts/noto-serif-tc-500.woff2",
+    "dates.json",
     "en/index.html",
     "en/today.html",
     "en/about.html",
@@ -285,7 +286,16 @@ class StaticSitePublisher:
                 continue
             (dest / name).write_bytes(source.read_bytes())
 
+    def _write_dates(self) -> None:
+        """Published days for the date popup. Unpublished days are the gaps."""
+        days = sorted(day.isoformat() for day in self._list_day_pages())
+        (self._site_dir / "dates.json").write_text(
+            json.dumps({"dates": days}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
     def _write_service_worker(self, today: date | None = None) -> None:
+        self._write_dates()
         today = date.today() if today is None else today
         shell = list(_SHELL_PAGES) + _precached_days(self._site_dir, today)
         token = _cache_token(self._site_dir, shell)
@@ -1219,21 +1229,35 @@ _VERSION_JS = """\
     keepVersion(version);
   }
 
+  function linkWithVersion(href, version) {
+    if (!href || href.charAt(0) === "#" || !version) return href;
+    try {
+      var url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      url.searchParams.set("version", version);
+      var file = url.pathname.split("/").pop() || href;
+      return file + url.search + url.hash;
+    } catch (err) {
+      return href;
+    }
+  }
+
   function keepVersion(version) {
     if (!version) return;
-    var links = document.querySelectorAll(".day-nav--date a[href], a.day-today");
+    window.__dailyTextsVersion = version;
+    var links = document.querySelectorAll(
+      ".day-nav--date a[href], a.day-today, .cal-pop a[href]"
+    );
     Array.prototype.forEach.call(links, function (link) {
       var href = link.getAttribute("href") || "";
-      if (!href || href.charAt(0) === "#") return;
-      try {
-        var url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-        url.searchParams.set("version", version);
-        var file = url.pathname.split("/").pop() || href;
-        link.setAttribute("href", file + url.search + url.hash);
-      } catch (err) {}
+      var next = linkWithVersion(href, version);
+      if (next && next !== href) link.setAttribute("href", next);
     });
   }
+
+  window.dailyTextsLink = function (href) {
+    return linkWithVersion(href, window.__dailyTextsVersion || "");
+  };
 
   if (window.__dailyTextsRedirect) {
     /* Head script is leaving this URL for the other language. */
