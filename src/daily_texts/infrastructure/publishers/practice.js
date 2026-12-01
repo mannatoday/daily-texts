@@ -21,7 +21,25 @@
   function writeMap(key, value) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
-    } catch (err) {}
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function installedApp() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function iosBrowser() {
+    var ua = window.navigator.userAgent || "";
+    var apple =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return apple && !installedApp();
   }
 
   function pageDate() {
@@ -119,6 +137,9 @@
       dot.setAttribute("aria-hidden", "true");
       item.appendChild(dot);
       item.appendChild(document.createTextNode(step.label));
+      var state = document.createElement("span");
+      state.className = "day-steps__state";
+      item.appendChild(state);
       stepList.appendChild(item);
       stepEls[step.key] = item;
     });
@@ -141,8 +162,20 @@
         : "記錄每日與神對話、生活與心情筆記。只會存在你的裝置，只有你看到。"
     );
     area.setAttribute("aria-label", en ? "A note" : "默想");
+    var saveStatus = document.createElement("p");
+    saveStatus.className = "day-note__status";
+    saveStatus.setAttribute("role", "status");
     note.appendChild(noteLabel);
     note.appendChild(area);
+    note.appendChild(saveStatus);
+    if (iosBrowser()) {
+      var keep = document.createElement("p");
+      keep.className = "day-note__keep";
+      keep.innerHTML = en
+        ? 'Add this to the Home Screen so Safari is less likely to clear your notes. <a href="install.html">How</a>'
+        : '加到主畫面，默想才比較不會被 Safari 清掉。<a href="install.html">怎麼加</a>';
+      note.appendChild(keep);
+    }
 
     var prayer = share.querySelector(".prayer-block");
     var shareBar = share.querySelector(".share-bar");
@@ -193,47 +226,93 @@
       return (ref.textContent || "").replace(/^[\s—-]+|\s+$/g, "");
     }).join(" · ");
 
+    var noteDirty = false;
+    var saveTimer = 0;
+
     function paint(el, on) {
       if (!el) return;
       el.classList.toggle("is-lit", on);
       var dot = el.querySelector(".practice-lamp");
       if (dot) dot.classList.toggle("is-lit", on);
+      var state = el.querySelector(".day-steps__state");
+      if (state) state.textContent = on ? (en ? "done" : "已完成") : "";
+    }
+
+    function markCurrent(noted, done) {
+      var order = [
+        { key: "read", on: true },
+        { key: "note", on: noted },
+        { key: "pray", on: done },
+      ];
+      var current = "";
+      order.forEach(function (step) {
+        if (stepEls[step.key] && !step.on && !current) current = step.key;
+      });
+      order.forEach(function (step) {
+        var el = stepEls[step.key];
+        if (!el) return;
+        if (step.key === current) el.setAttribute("aria-current", "step");
+        else el.removeAttribute("aria-current");
+      });
     }
 
     function refresh() {
       var done = !!readMap(READ_KEY)[date];
-      var noted = hasText(area.value) || done;
+      var noted = hasText(area.value);
       paint(stepEls.read, true);
       paint(stepEls.note, noted);
       paint(stepEls.pray, done);
+      markCurrent(noted, done);
       if (wordLamp) wordLamp.classList.add("is-lit");
       if (noteLamp) noteLamp.classList.toggle("is-lit", noted);
       if (prayLamp) prayLamp.classList.toggle("is-lit", done);
       amenBtn.setAttribute("aria-pressed", done ? "true" : "false");
-      var count = done ? streak(readMap(READ_KEY)) : 0;
+      var count = streak(readMap(READ_KEY));
+      var showStreak = date === iso(new Date()) && count;
       streakLine.textContent = streakLabel(count);
-      streakLine.hidden = !count;
+      streakLine.hidden = !showStreak;
+    }
+
+    function setSaveStatus(ok) {
+      saveStatus.textContent = ok ? (en ? "Saved" : "已存") : (en ? "Couldn't save" : "沒存成");
+      saveStatus.classList.toggle("is-error", !ok);
+    }
+
+    function persistNote() {
+      clearTimeout(saveTimer);
+      saveTimer = 0;
+      if (!noteDirty) return;
+      var all = readMap(NOTE_KEY);
+      var refs = readMap(REF_KEY);
+      if (hasText(area.value)) {
+        all[date] = area.value;
+        if (refText) refs[date] = refText;
+      } else {
+        delete all[date];
+        delete refs[date];
+      }
+      var ok = writeMap(NOTE_KEY, all) && writeMap(REF_KEY, refs);
+      noteDirty = !ok;
+      setSaveStatus(ok);
     }
 
     area.addEventListener("input", function () {
-      var all = readMap(NOTE_KEY);
-      if (hasText(area.value)) all[date] = area.value;
-      else delete all[date];
-      writeMap(NOTE_KEY, all);
-      if (refText) {
-        var saved = readMap(REF_KEY);
-        saved[date] = refText;
-        writeMap(REF_KEY, saved);
-      }
+      noteDirty = true;
+      saveStatus.textContent = "";
+      saveStatus.classList.remove("is-error");
       refresh();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persistNote, 300);
     });
+    window.addEventListener("pagehide", persistNote);
     amenBtn.addEventListener("click", function () {
       var days = readMap(READ_KEY);
       if (days[date]) delete days[date];
       else days[date] = date;
-      writeMap(READ_KEY, days);
+      var ok = writeMap(READ_KEY, days);
       refresh();
       markCalendar();
+      if (!ok) setSaveStatus(false);
     });
     refresh();
   }
@@ -319,6 +398,50 @@
       });
   }
 
+  var BACKUP_KIND = "daily-texts-practice";
+
+  function dateMap(value) {
+    var out = {};
+    if (!value || typeof value !== "object") return out;
+    Object.keys(value).forEach(function (key) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(key) && typeof value[key] === "string") out[key] = value[key];
+    });
+    return out;
+  }
+
+  function backupObject() {
+    return {
+      kind: BACKUP_KIND,
+      version: 1,
+      notes: readMap(NOTE_KEY),
+      noteRefs: readMap(REF_KEY),
+      daysRead: readMap(READ_KEY),
+    };
+  }
+
+  function importBackup(data) {
+    if (!data || data.kind !== BACKUP_KIND) return false;
+    var notes = readMap(NOTE_KEY);
+    var refs = readMap(REF_KEY);
+    var days = readMap(READ_KEY);
+    Object.keys(dateMap(data.notes)).forEach(function (key) { notes[key] = data.notes[key]; });
+    Object.keys(dateMap(data.noteRefs)).forEach(function (key) { refs[key] = data.noteRefs[key]; });
+    Object.keys(dateMap(data.daysRead)).forEach(function (key) { days[key] = data.daysRead[key]; });
+    return writeMap(NOTE_KEY, notes) && writeMap(REF_KEY, refs) && writeMap(READ_KEY, days);
+  }
+
+  function downloadBackup() {
+    var blob = new Blob([JSON.stringify(backupObject(), null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "daily-texts-notes.json";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
   function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
@@ -337,13 +460,18 @@
     done(ok);
   }
 
-  function mountNotebook() {
+  function renderNotebook() {
     var book = document.querySelector(".notebook");
     if (!book) return;
     var entries = savedNotes();
-    if (!entries.length) return;
-    var en = english();
-
+    var copyBtn = document.querySelector(".notebook-copy");
+    if (copyBtn) copyBtn.hidden = !entries.length;
+    if (!entries.length) {
+      if (!book.querySelector(".notebook-empty")) {
+        book.innerHTML = "";
+      }
+      return;
+    }
     var list = document.createElement("ol");
     list.className = "notebook-list";
     entries.forEach(function (entry) {
@@ -370,22 +498,56 @@
     });
     book.innerHTML = "";
     book.appendChild(list);
+  }
 
+  function mountNotebook() {
+    var book = document.querySelector(".notebook");
+    if (!book) return;
+    var en = english();
+    renderNotebook();
+    var keep = document.querySelector(".notebook-keep");
+    if (keep && iosBrowser()) keep.hidden = false;
     var tools = document.querySelector(".notebook-tools");
-    if (!tools) return;
+    if (!tools || tools.getAttribute("data-ready")) return;
+    tools.setAttribute("data-ready", "1");
     tools.hidden = false;
-    var copyBtn = tools.querySelector(".notebook-copy");
     var status = tools.querySelector(".notebook-status");
-    copyBtn.addEventListener("click", function () {
-      var text = entries.map(function (entry) {
-        var head = entry.date + (entry.refs ? "  " + entry.refs : "");
-        return head + "\n" + entry.text;
-      }).join("\n\n");
-      copyText(text, function (ok) {
-        status.textContent = ok
-          ? (en ? "Copied. Paste it into your notes." : "已複製，可以貼到備忘錄。")
-          : (en ? "Could not copy." : "無法複製。");
+    var copyBtn = tools.querySelector(".notebook-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = savedNotes().map(function (entry) {
+          var head = entry.date + (entry.refs ? "  " + entry.refs : "");
+          return head + "\n" + entry.text;
+        }).join("\n\n");
+        copyText(text, function (ok) {
+          status.textContent = ok
+            ? (en ? "Copied. Paste it into your notes." : "已複製，可以貼到備忘錄。")
+            : (en ? "Could not copy." : "無法複製。");
+        });
       });
+    }
+    var exportBtn = tools.querySelector(".notebook-export");
+    if (exportBtn) exportBtn.addEventListener("click", downloadBackup);
+    var file = tools.querySelector(".notebook-file");
+    if (!file) return;
+    file.addEventListener("change", function () {
+      var chosen = file.files && file.files[0];
+      file.value = "";
+      if (!chosen) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = null;
+        try { data = JSON.parse(String(reader.result || "")); } catch (err) {}
+        if (!importBackup(data)) {
+          status.textContent = en ? "This isn't a backup file." : "這不是備份檔。";
+          return;
+        }
+        status.textContent = en ? "Imported." : "已匯入。";
+        renderNotebook();
+        markCalendar();
+        markHome();
+      };
+      reader.readAsText(chosen);
     });
   }
 
