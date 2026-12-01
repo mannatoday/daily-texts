@@ -55,7 +55,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "archive.html#2026-08-01" in html
     assert "day-nav--end" in html
     assert 'aria-live="polite"' in html
-    assert "index.html" in html
+    assert 'class="tab" href="about.html"' in html
+    assert 'class="tab" href="index.html"' not in html
     assert "原文連結" not in html
     assert "Moravian Daily Texts</a>" not in html
 
@@ -123,7 +124,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'class="aa-btn"' in html
     assert "[閱讀]" not in html
     assert 'data-ref=' in html
-    assert "首頁" in html
+    assert "更多" in html
     assert 'href="archive.html"' in html
     assert 'href="notes.html"' in html
     assert "默想本" in html
@@ -172,7 +173,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "了解更多" not in html
     assert "about.html" in html
     assert "跳至內容" in html
-    assert "首頁" in html
+    assert "首頁" in about
     assert "歷日檔案" not in html
     assert 'class="today-open"' in index
     assert "我要熬煉他們。" in index

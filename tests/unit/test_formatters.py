@@ -109,7 +109,8 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert "<h2>每日經文</h2>" in out.content
     assert "<h2>舊約</h2>" not in out.content
     assert "<h2>Verses of the Day</h2>" not in out.content
-    assert "首頁" in out.content
+    assert ">更多</span>" in out.content
+    assert ">首頁</span>" not in out.content
     assert 'id="share-day"' in out.content
     assert "share.js" in out.content
     assert 'class="day-share"' in out.content

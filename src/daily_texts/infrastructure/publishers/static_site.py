@@ -16,12 +16,12 @@ from daily_texts.infrastructure.formatters.html import (
     GOOGLE_TAG,
     ICON_VERSION,
     LANG_BOOT_SCRIPT,
-    LOSUNGEN_ATTRIBUTION_HTML,
     HtmlFormatter,
     deferred_script,
     html_root_tag,
     lang_toggle_html,
     load_devotional_css,
+    losungen_attribution_html,
     pick,
     pwa_head_tags,
     seo_links,
@@ -881,7 +881,7 @@ def _shell_page(
 {brand}{body}    </main>
     <footer class="site-foot">
 {blurb}      <p class="foot-credit">{ui(lang, "摩拉維亞每日箴言 · 中文整理", "Moravian Daily Texts")}</p>
-      {LOSUNGEN_ATTRIBUTION_HTML}
+      {losungen_attribution_html(lang)}
     </footer>
 {tabbar_html(lang)}  </div>
 </body>
@@ -2025,7 +2025,7 @@ def _notes_html(lang: str) -> str:
         + ui(
             lang,
             "還沒有寫下的默想。在每日頁的「默想」寫一句，就會收在這裡。",
-            "No notes yet. Write a line under “A note” on any day, and it is kept here.",
+            "No notes yet. Write a line under “Reflect” on any day, and it is kept here.",
         )
         + "</p>\n"
         "    </section>\n"
