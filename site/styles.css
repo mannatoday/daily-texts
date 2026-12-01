@@ -428,6 +428,10 @@ article > h1 + .day-share,
   border-top: none;
 }
 
+.day-share p.ref + p.verse {
+  margin-top: 1.15rem;
+}
+
 .day-share > h2:first-of-type {
   margin-top: 0;
 }

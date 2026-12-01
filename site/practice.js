@@ -104,17 +104,13 @@
     area.value = readMap(NOTE_KEY)[date] || "";
     area.setAttribute(
       "placeholder",
-      en ? "A sentence is enough." : "寫一句就好。"
+      en
+        ? "A note on your conversation with God, your day, and how you feel. It stays on this device. Only you can read it."
+        : "記錄每日與神對話、生活與心情筆記。只會存在你的裝置，只有你看到。"
     );
     area.setAttribute("aria-label", en ? "A note" : "默想");
-    var hint = document.createElement("p");
-    hint.className = "day-note__hint";
-    hint.textContent = en
-      ? "Saved as you type, on this device only. Only you can read it."
-      : "寫下就自動存好，只留在這台裝置，只有你看得到。";
     note.appendChild(noteLabel);
     note.appendChild(area);
-    note.appendChild(hint);
 
     var prayer = share.querySelector(".prayer-block");
     var shareBar = share.querySelector(".share-bar");
@@ -124,6 +120,7 @@
 
     var noteLamp = lamp(noteLabel);
     var prayLamp = lamp(prayer ? prayer.querySelector("h2") : null);
+    var wordLamp = lamp(share.querySelector("h2"));
 
     var amenBtn = button("amen-btn", en ? "Amen" : "阿們");
     var streakLine = document.createElement("span");
@@ -170,6 +167,7 @@
       var done = !!readMap(READ_KEY)[date];
       if (noteLamp) noteLamp.classList.toggle("is-lit", hasText(area.value));
       if (prayLamp) prayLamp.classList.toggle("is-lit", done);
+      if (wordLamp) wordLamp.classList.toggle("is-lit", done);
       amenBtn.setAttribute("aria-pressed", done ? "true" : "false");
       var count = done ? streak(readMap(READ_KEY)) : 0;
       streakLine.textContent = streakLabel(count);

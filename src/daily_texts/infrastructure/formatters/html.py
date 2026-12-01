@@ -511,11 +511,21 @@ class HtmlFormatter:
             else:
                 prayer_block = prayer_inner
 
+        if site_mode:
+            labels = (
+                _heading("神的話語", "The Word", lang=page_lang, site_mode=site_mode),
+                "",
+            )
+        else:
+            labels = (
+                _heading("舊約", "Old Testament", lang=page_lang, site_mode=site_mode),
+                _heading("新約", "New Testament", lang=page_lang, site_mode=site_mode),
+            )
         texts = (
-            f"{_heading('舊約', 'Old Testament', lang=page_lang, site_mode=site_mode)}"
+            f"{labels[0]}"
             f"    {_verse_line(content.ot, 'ot', lang=page_lang)}\n"
             f"    {_ref_line(content.ot, lang=page_lang, site_mode=site_mode)}\n"
-            f"{_heading('新約', 'New Testament', lang=page_lang, site_mode=site_mode)}"
+            f"{labels[1]}"
             f"    {_verse_line(content.nt, 'nt', lang=page_lang)}\n"
             f"    {_ref_line(content.nt, lang=page_lang, site_mode=site_mode)}\n"
             f"{prayer_block}"

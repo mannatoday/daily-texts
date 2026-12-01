@@ -180,7 +180,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     en_page = (tmp_path / "en" / "2026-08-01.html").read_text(encoding="utf-8")
     assert '<html lang="en"' in en_page
     assert "I will refine them." in en_page
-    assert "<h2>Old Testament</h2>" in en_page
+    assert "<h2>The Word</h2>" in en_page
     assert 'class="prayer"' not in en_page
     assert (
         "August 1 daily reading. Old Testament Jeremiah 9:7, New Testament Luke 22:40."
