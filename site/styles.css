@@ -373,6 +373,10 @@ html[data-lang="en"] .prayer-block {
 
 .day-nav__btn {
   width: 100%;
+  padding-bottom: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  line-height: 1;
 }
 
 .day-nav__btn,
@@ -578,6 +582,26 @@ article > h1 + .day-share,
 .day-steps__arrow {
   letter-spacing: 0;
   color: var(--text-soft);
+}
+
+html[lang="en"] article h2 {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+html[lang="en"] .day-steps {
+  letter-spacing: 0.03em;
+}
+
+.day-share .day-pray h2 {
+  margin-top: 1.1rem;
+}
+
+.day-pray__hint {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .day-share h2 {
@@ -1815,4 +1839,3 @@ footer.site-foot {
     color: #444;
   }
 }
-

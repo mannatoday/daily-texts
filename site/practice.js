@@ -113,7 +113,11 @@
     var refs = share.querySelectorAll("p.ref");
 
     var stepNames = en
-      ? [{ key: "read", label: "Read" }, { key: "note", label: "Reflect" }]
+      ? [
+          { key: "read", label: "Read" },
+          { key: "note", label: "Reflect" },
+          { key: "pray", label: "Pray" },
+        ]
       : [
           { key: "read", label: "讀經" },
           { key: "note", label: "默想" },
@@ -150,7 +154,7 @@
     var note = document.createElement("section");
     note.className = "day-note";
     var noteLabel = document.createElement("h2");
-    noteLabel.textContent = en ? "A note" : "默想";
+    noteLabel.textContent = en ? "Reflect" : "默想";
     var area = document.createElement("textarea");
     area.rows = 4;
     area.maxLength = 800;
@@ -161,7 +165,7 @@
         ? "A note on your conversation with God, your day, and how you feel. It stays on your device. Only you can read it."
         : "記錄每日與神對話、生活與心情筆記。只會存在你的裝置，只有你看到。"
     );
-    area.setAttribute("aria-label", en ? "A note" : "默想");
+    area.setAttribute("aria-label", en ? "Reflect" : "默想");
     var saveStatus = document.createElement("p");
     saveStatus.className = "day-note__status";
     saveStatus.setAttribute("role", "status");
@@ -183,8 +187,24 @@
     else if (shareBar) shareBar.parentNode.insertBefore(note, shareBar);
     else share.appendChild(note);
 
+    var prayHead = prayer ? prayer.querySelector("h2") : null;
+    if (!prayer) {
+      var pray = document.createElement("section");
+      pray.className = "day-pray";
+      prayHead = document.createElement("h2");
+      prayHead.textContent = en ? "Pray" : "禱告";
+      var prayHint = document.createElement("p");
+      prayHint.className = "day-pray__hint";
+      prayHint.textContent = en
+        ? "Pray with today’s verses in your own words, then tap Amen."
+        : "用自己的話，帶著今天的經文禱告，再按阿們。";
+      pray.appendChild(prayHead);
+      pray.appendChild(prayHint);
+      note.insertAdjacentElement("afterend", pray);
+    }
+
     var noteLamp = lamp(noteLabel);
-    var prayLamp = lamp(prayer ? prayer.querySelector("h2") : null);
+    var prayLamp = lamp(prayHead);
     var wordLamp = lamp(share.querySelector("h2"));
 
     var amenBtn = document.createElement("button");
