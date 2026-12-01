@@ -26,11 +26,8 @@ from daily_texts.infrastructure.formatters._common import (
 )
 from daily_texts.infrastructure.formatters.day_payload import day_payload
 
-_FONT_LINKS = """\
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
-"""
+# Serif is self-hosted from styles.css. Sans falls through to the system stack.
+_FONT_LINKS = ""
 
 # Bump when the favicon or app icon changes so browsers refetch them.
 ICON_VERSION = "5"

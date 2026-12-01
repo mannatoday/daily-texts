@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from daily_texts.domain.models import LocalizedDailyText, LocalizedWatchword
@@ -97,7 +97,12 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "caches.open" in sw
     assert "today.html" in sw
     assert "這一天還沒有下載" in sw
+    assert "daily-texts-v" not in sw
+    assert 'var CACHE = "daily-texts-' in sw
+    assert "fonts.googleapis" not in html
+    assert "fonts/noto-serif-tc-400.woff2" in sw
     css = (tmp_path / "styles.css").read_text(encoding="utf-8")
+    assert "noto-serif-tc-400.woff2" in css
     assert 'data-theme="dark"' in css
     assert "data-text-size" in css
     assert 'property="og:image"' in html
@@ -296,3 +301,26 @@ def test_static_site_publisher_overwrites_same_day(tmp_path: Path) -> None:
     day_pages = list(tmp_path.glob("????-??-??.html"))
     assert len(day_pages) == 1
     assert len(list((tmp_path / "en").glob("????-??-??.html"))) == 1
+
+
+def test_service_worker_precaches_the_coming_week(tmp_path: Path) -> None:
+    publisher = StaticSitePublisher(tmp_path)
+    today = date(2026, 11, 30)
+    for offset in range(-1, 9):
+        day = today + timedelta(days=offset)
+        (tmp_path / f"{day.isoformat()}.html").write_text(day.isoformat(), encoding="utf-8")
+        english = tmp_path / "en"
+        english.mkdir(exist_ok=True)
+        (english / f"{day.isoformat()}.html").write_text(day.isoformat(), encoding="utf-8")
+    publisher._write_service_worker(today)
+    sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    for offset in range(7):
+        name = (today + timedelta(days=offset)).isoformat()
+        assert f'"{name}.html"' in sw
+        assert f'"en/{name}.html"' in sw
+    assert (today + timedelta(days=7)).isoformat() not in sw
+    assert (today - timedelta(days=1)).isoformat() not in sw
+    first = sw
+    (tmp_path / f"{today.isoformat()}.html").write_text("changed", encoding="utf-8")
+    publisher._write_service_worker(today)
+    assert (tmp_path / "sw.js").read_text(encoding="utf-8") != first

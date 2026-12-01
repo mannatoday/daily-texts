@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-v4";
+var CACHE = "daily-texts-2d5ff23a5dd1";
 var SHELL = [
   "index.html",
   "today.html",
@@ -16,12 +16,18 @@ var SHELL = [
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
+  "fonts/noto-serif-tc-400.woff2",
+  "fonts/noto-serif-tc-500.woff2",
   "en/index.html",
   "en/today.html",
   "en/about.html",
   "en/archive.html",
   "en/notes.html",
-  "en/install.html"
+  "en/install.html",
+  "2026-11-30.html",
+  "en/2026-11-30.html",
+  "2026-12-01.html",
+  "en/2026-12-01.html"
 ];
 
 function cacheKey(request) {
@@ -37,7 +43,7 @@ function isPage(request, url) {
 }
 
 function isAsset(url) {
-  return /\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp)$/.test(url.pathname);
+  return /\.(?:css|js|png|webmanifest|svg|ico|jpg|jpeg|webp|woff2)$/.test(url.pathname);
 }
 
 function isFreshAsset(url) {
