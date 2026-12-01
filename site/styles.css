@@ -586,16 +586,6 @@ article > h1 + .day-share,
   margin-top: 2.2rem;
 }
 
-.day-readings__optional {
-  margin-left: 0.6rem;
-  padding: 0.05rem 0.45rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  color: var(--text-soft);
-}
-
 .practice-streak {
   margin: 0 0 1rem;
   text-align: center;
@@ -1529,7 +1519,6 @@ footer.site-foot {
   .day-note,
   .practice-streak,
   .notebook-tools,
-  .day-readings__optional,
   .about-blurb .more,
   footer.site-foot {
     display: none !important;

@@ -185,10 +185,6 @@
       }
       var block = document.createElement("section");
       block.className = "day-readings";
-      var optional = document.createElement("span");
-      optional.className = "day-readings__optional";
-      optional.textContent = en ? "Optional" : "選做";
-      readingsHead.appendChild(optional);
       share.insertAdjacentElement("afterend", block);
       nodes.forEach(function (node) { block.appendChild(node); });
     }
