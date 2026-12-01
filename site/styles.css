@@ -507,7 +507,7 @@ article > h1 + .day-share,
 .day-note textarea {
   display: block;
   width: 100%;
-  min-height: 5.5rem;
+  min-height: 7.5rem;
   margin-top: 0.35rem;
   padding: 0.7rem 0.75rem;
   border: 1px solid var(--rule);

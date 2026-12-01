@@ -99,7 +99,7 @@
     var noteLabel = document.createElement("h2");
     noteLabel.textContent = en ? "A note" : "默想";
     var area = document.createElement("textarea");
-    area.rows = 3;
+    area.rows = 4;
     area.maxLength = 800;
     area.value = readMap(NOTE_KEY)[date] || "";
     area.setAttribute(
