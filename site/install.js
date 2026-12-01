@@ -172,7 +172,22 @@
     }
   }
 
+  function loadPractice() {
+    if (window.__dailyTextsPractice) return;
+    window.__dailyTextsPractice = true;
+    var src = "practice.js";
+    var manifest = document.querySelector('link[rel="manifest"]');
+    if (manifest && manifest.href) {
+      try { src = new URL("practice.js", manifest.href).href; } catch (err) {}
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   function start() {
+    loadPractice();
     mountReadingControls();
     var done = document.getElementById("install-done");
     var note = document.querySelector(".home-screen-note");

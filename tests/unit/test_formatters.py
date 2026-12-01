@@ -61,6 +61,7 @@ def test_html_formatter() -> None:
     )
     assert "<h1>2026 年 8 月 1 日（星期六）</h1>" in out.content
     assert "<h2>舊約</h2>" in out.content
+    assert "<h2>新約</h2>" in out.content
     assert "<h2>經文選讀</h2>" in out.content
     assert 'class="verse"' in out.content
     assert "詩篇 91:1–8" in out.content
@@ -104,13 +105,15 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert "[閱讀]" in out.content
     assert "today.html" in out.content
     assert 'class="tab__label"' in out.content
-    assert "<h2>舊約</h2>" in out.content
-    assert "<h2>Old Testament</h2>" not in out.content
+    assert "<h2>每日經文</h2>" in out.content
+    assert "<h2>舊約</h2>" not in out.content
+    assert "<h2>Verses of the Day</h2>" not in out.content
     assert "首頁" in out.content
     assert 'id="share-day"' in out.content
     assert "share.js" in out.content
     assert 'class="day-share"' in out.content
-    assert "分享今日經文" in out.content
+    assert 'aria-label="分享今日經文"' in out.content
+    assert ">分享</span>" in out.content
     prayer_idx = out.content.index('class="prayer-block"')
     share_idx = out.content.index('id="share-day"')
     readings_idx = out.content.index("經文選讀")
@@ -118,9 +121,9 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     group_open = out.content.index('class="day-share"')
     group_close = out.content.index("</div>", share_idx)
     assert group_open < prayer_idx < share_idx < group_close < readings_idx
-    assert "archive.html" not in out.content
-    assert "<h2>舊約</h2>" in out.content
-    assert "<h2>Old Testament</h2>" not in out.content
+    assert 'class="tab" href="archive.html"' in out.content
+    assert "<h2>每日經文</h2>" in out.content
+    assert "<h2>Verses of the Day</h2>" not in out.content
     assert "prayer-block" in out.content
     assert "data-set-lang=\"en\"" in out.content
     assert "english_versions" in out.content
@@ -159,8 +162,8 @@ def test_html_formatter_english_site_page_bakes_english_verse() -> None:
     )
     assert '<p class="verse" data-verse="ot">I will refine them, NIV.</p>' in html
     assert '<p class="verse" data-verse="nt">Pray, NIV.</p>' in html
-    assert "<h2>Old Testament</h2>" in html
-    assert "<h2>New Testament</h2>" in html
+    assert "<h2>Verses of the Day</h2>" in html
+    assert "<h2>New Testament</h2>" not in html
     assert 'class="prayer"' not in html
     assert 'rel="canonical" href="https://mannatoday.github.io/daily-texts/en/2026-08-01.html"' in html
     assert 'hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/2026-08-01.html"' in html

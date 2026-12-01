@@ -11,6 +11,7 @@
   --link: #3f4d5a;
   --link-hover: #161613;
   --focus: #4f6578;
+  --lamp: #c9973c;
   --font-sans: "Noto Sans TC", "PingFang TC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Georgia", serif;
   --measure: 38rem;
@@ -34,6 +35,7 @@
     --link: #b7c4cf;
     --link-hover: #f4f2ec;
     --focus: #8eacbf;
+    --lamp: #d8ad5a;
     color-scheme: dark;
   }
 }
@@ -49,6 +51,7 @@
   --link: #b7c4cf;
   --link-hover: #f4f2ec;
   --focus: #8eacbf;
+  --lamp: #d8ad5a;
   color-scheme: dark;
 }
 
@@ -394,7 +397,8 @@ article h2 {
 article > h1 + h2,
 article > h1 + .day-share > h2:first-of-type,
 .day-nav--date + h2,
-.day-nav--date + .day-share > h2:first-of-type {
+.day-nav--date + .day-share > h2:first-of-type,
+.day-steps + .day-share > h2:first-of-type {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
@@ -415,14 +419,52 @@ article > h1 + .day-share > h2:first-of-type,
 }
 
 article > h1 + .day-share,
-.day-nav--date + .day-share {
+.day-nav--date + .day-share,
+.day-steps + .day-share {
   margin-top: 0;
+}
+
+.day-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.day-steps__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.day-steps__item .practice-lamp {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.35rem;
+}
+
+.day-steps__item.is-lit {
+  color: var(--text);
+}
+
+.day-steps__arrow {
+  letter-spacing: 0;
+  color: var(--text-soft);
 }
 
 .day-share h2 {
   margin: 1.65rem 0 0.7rem;
   padding-top: 0;
   border-top: none;
+}
+
+.day-share p.ref + p.verse {
+  margin-top: 1.15rem;
 }
 
 .day-share > h2:first-of-type {
@@ -432,6 +474,218 @@ article > h1 + .day-share,
 .day-share .share-bar {
   margin-top: 1.35rem;
   padding-top: 0.95rem;
+}
+
+.day-flow-btn,
+.amen-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.share-bar .amen-btn,
+.share-bar .share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  min-width: 6.5rem;
+  margin: 0;
+  padding: 0.15rem 1.15rem;
+  border: 1px solid var(--text-soft);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--text);
+}
+
+.share-bar .share-btn__icon {
+  display: none;
+}
+
+.share-bar .amen-btn:hover,
+.share-bar .amen-btn:focus-visible,
+.share-bar .share-btn:hover,
+.share-bar .share-btn:focus-visible {
+  border-color: var(--lamp);
+  color: var(--text);
+}
+
+.amen-btn[aria-pressed="true"] {
+  border-color: var(--lamp);
+  background: color-mix(in srgb, var(--lamp) 20%, transparent);
+}
+
+.practice-lamp {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.12em;
+  border: 1px solid var(--text-soft);
+  border-radius: 50%;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.practice-lamp.is-lit {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--lamp) 70%, transparent);
+}
+
+.day-flow-btn {
+  min-height: 2.5rem;
+  margin-top: 0.85rem;
+  padding: 0.15rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.day-flow-btn[aria-pressed="true"] {
+  background: var(--rule);
+  color: var(--text);
+}
+
+.day-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.day-note__hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.share-bar .practice-streak {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.day-readings {
+  margin-top: 2.2rem;
+}
+
+.practice-streak {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+a.cal-day--read {
+  font-weight: 500;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--lamp) 28%, transparent) 92%,
+    transparent 95%
+  );
+}
+
+.cal-hint {
+  margin: -0.75rem auto 1.25rem;
+  max-width: 22rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.notebook-privacy {
+  margin: -0.75rem auto 1.75rem;
+  max-width: 30rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.notebook-empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.notebook-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notebook-list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.notebook-entry {
+  display: block;
+  padding: 1rem 0.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.notebook-entry:hover .notebook-entry__date,
+.notebook-entry:focus-visible .notebook-entry__date {
+  color: var(--link-hover);
+}
+
+.notebook-entry__date {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.notebook-entry__refs {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+.notebook-entry__text {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: calc(1rem * var(--reading-scale, 1));
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.notebook-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.notebook-tools[hidden] {
+  display: none;
+}
+
+.notebook-status {
+  font-size: 0.78rem;
+  color: var(--text-soft);
 }
 
 p.verse {
@@ -677,7 +931,8 @@ h2 + p.reading {
   text-decoration: underline;
 }
 
-.archive-page .archive-page-title {
+.archive-page .archive-page-title,
+.notebook-page .archive-page-title {
   margin: 0 0 1.5rem;
   font-size: clamp(1.25rem, 3.5vw, 1.55rem);
   font-weight: 500;
@@ -1100,6 +1355,10 @@ a.cal-day:focus-visible {
   color: var(--link-hover);
 }
 
+.tab[aria-current="page"] {
+  color: var(--text);
+}
+
 .tab__icon {
   width: 1.5rem;
   height: 1.5rem;
@@ -1255,6 +1514,11 @@ footer.site-foot {
   .home-screen-note,
   .tabbar,
   .reading__open,
+  .practice-lamp,
+  .day-steps,
+  .day-note,
+  .practice-streak,
+  .notebook-tools,
   .about-blurb .more,
   footer.site-foot {
     display: none !important;

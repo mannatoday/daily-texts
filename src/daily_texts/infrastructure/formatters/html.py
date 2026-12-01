@@ -265,10 +265,11 @@ _SHARE_ICON = (
 
 def share_bar_html(lang: str) -> str:
     """Day-level share control under the reading, not part of the prayer."""
-    label = ui(lang, "分享今日經文", "Share today’s reading")
+    label = ui(lang, "分享", "Share")
+    named = ui(lang, "分享今日經文", "Share today’s reading")
     return (
         '    <div class="share-bar">\n'
-        '      <button type="button" class="share-btn" id="share-day">\n'
+        f'      <button type="button" class="share-btn" id="share-day" aria-label="{named}">\n'
         f'        <span class="share-btn__icon">{_SHARE_ICON}</span>\n'
         f'        <span class="share-btn__label">{label}</span>\n'
         "      </button>\n"
@@ -277,7 +278,7 @@ def share_bar_html(lang: str) -> str:
     )
 
 # Bottom tab bar shared by every site page. Fixed on phones (icon over label),
-# a plain centered row on desktop. Three equal items: today, home, about.
+# a plain centered row on desktop.
 _ICON_TODAY = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
     'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/>'
@@ -289,6 +290,18 @@ _ICON_HOME = (
     'stroke-linecap="round" stroke-linejoin="round">'
     '<path d="M4 11.2 12 4.5l8 6.7"/>'
     '<path d="M7 10.2V19.5h10V10.2"/></svg>'
+)
+_ICON_CALENDAR = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/>'
+    '<path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>'
+)
+_ICON_NOTEBOOK = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/>'
+    '<path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg>'
 )
 _ICON_ABOUT = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
@@ -309,6 +322,8 @@ def tabbar_html(lang: str) -> str:
     return (
         f'  <nav class="tabbar" aria-label="{label}">\n'
         + _tab("today.html", lang, "今日", "Today", _ICON_TODAY)
+        + _tab("archive.html", lang, "日曆", "Calendar", _ICON_CALENDAR)
+        + _tab("notes.html", lang, "默想本", "Notes", _ICON_NOTEBOOK)
         + _tab("index.html", lang, "首頁", "Home", _ICON_HOME)
         + _tab("about.html", lang, "關於", "About", _ICON_ABOUT)
         + "  </nav>\n"
@@ -497,11 +512,21 @@ class HtmlFormatter:
             else:
                 prayer_block = prayer_inner
 
+        if site_mode:
+            labels = (
+                _heading("每日經文", "Verses of the Day", lang=page_lang, site_mode=site_mode),
+                "",
+            )
+        else:
+            labels = (
+                _heading("舊約", "Old Testament", lang=page_lang, site_mode=site_mode),
+                _heading("新約", "New Testament", lang=page_lang, site_mode=site_mode),
+            )
         texts = (
-            f"{_heading('舊約', 'Old Testament', lang=page_lang, site_mode=site_mode)}"
+            f"{labels[0]}"
             f"    {_verse_line(content.ot, 'ot', lang=page_lang)}\n"
             f"    {_ref_line(content.ot, lang=page_lang, site_mode=site_mode)}\n"
-            f"{_heading('新約', 'New Testament', lang=page_lang, site_mode=site_mode)}"
+            f"{labels[1]}"
             f"    {_verse_line(content.nt, 'nt', lang=page_lang)}\n"
             f"    {_ref_line(content.nt, lang=page_lang, site_mode=site_mode)}\n"
             f"{prayer_block}"

@@ -85,6 +85,12 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     install_js = (tmp_path / "install.js").read_text(encoding="utf-8")
     assert "install_prompt" in install_js
     assert "reading-controls" in install_js
+    assert "practice.js" in install_js
+    assert (tmp_path / "practice.js").is_file()
+    practice = (tmp_path / "practice.js").read_text(encoding="utf-8")
+    assert "dailyTexts.notes" in practice
+    assert "dailyTexts.daysRead" in practice
+    assert "阿們" in practice
     assert "dailyTexts.textSize" in install_js
     assert "dailyTexts.theme" in html
     sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
@@ -107,7 +113,14 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "[閱讀]" in html
     assert 'data-ref=' in html
     assert "首頁" in html
-    assert "archive.html" not in html
+    assert 'href="archive.html"' in html
+    assert 'href="notes.html"' in html
+    assert "默想本" in html
+    notes = (tmp_path / "notes.html").read_text(encoding="utf-8")
+    assert "複製全部默想" in notes
+    assert "只存在這台裝置" in notes
+    assert (tmp_path / "en" / "notes.html").is_file()
+    assert "dailyTexts.noteRefs" in (tmp_path / "practice.js").read_text(encoding="utf-8")
     js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "localStorage" in js
     assert "data-verse" in js
@@ -167,7 +180,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     en_page = (tmp_path / "en" / "2026-08-01.html").read_text(encoding="utf-8")
     assert '<html lang="en"' in en_page
     assert "I will refine them." in en_page
-    assert "<h2>Old Testament</h2>" in en_page
+    assert "<h2>Verses of the Day</h2>" in en_page
     assert 'class="prayer"' not in en_page
     assert (
         "August 1 daily reading. Old Testament Jeremiah 9:7, New Testament Luke 22:40."
