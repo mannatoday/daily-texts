@@ -1134,6 +1134,220 @@ a.prayer-listen:focus-visible {
   color: var(--text-muted);
 }
 
+/* Share panel: link, image card, or copied text. A bottom sheet on a phone. */
+.share-panel {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.share-panel[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.share-panel::backdrop {
+  background: color-mix(in srgb, #000 42%, transparent);
+}
+
+.share-panel__sheet {
+  width: 100%;
+  max-height: min(92vh, 46rem);
+  overflow: auto;
+  padding: 0.2rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--bg);
+  box-shadow: 0 -10px 32px color-mix(in srgb, #000 28%, transparent);
+}
+
+.share-panel__grab {
+  display: block;
+  width: 2.25rem;
+  height: 0.22rem;
+  margin: 0.45rem auto 0.35rem;
+  border-radius: 999px;
+  background: var(--rule);
+}
+
+.share-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.share-panel__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.share-panel__close {
+  appearance: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-panel__actions,
+.share-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.6rem;
+}
+
+.share-panel__action,
+.share-card__back {
+  appearance: none;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--text-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.share-panel__action--primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.share-card__back {
+  width: auto;
+  align-self: flex-start;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.share-card__canvas {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.35rem;
+  box-shadow: 0 8px 24px color-mix(in srgb, #000 12%, transparent);
+}
+
+.share-card__note {
+  margin: 0;
+  min-height: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.share-card__note:empty {
+  display: none;
+}
+
+.share-card__set {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.share-card__set legend {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.share-card__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.share-card__picks label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.share-card__picks input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.share-card__picks label:has(input:checked) {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.share-card__picks label:has(input:disabled),
+.share-card__picks label[hidden] {
+  display: none;
+}
+
+.share-card__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.share-card__check input {
+  margin-top: 0.2rem;
+}
+
+.share-card[hidden],
+.share-panel__actions[hidden],
+.share-card__check[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 48rem) {
+  .share-panel[open] {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .share-panel__sheet {
+    width: min(26rem, calc(100% - 2rem));
+    border-radius: 1rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .share-panel__grab {
+    display: none;
+  }
+}
+
 p.reading,
 p.source {
   margin: 0.4rem 0 0;
@@ -2113,6 +2327,7 @@ footer.site-foot {
 
   .skip-link,
   .cal-pop,
+  .share-panel,
   .day-nav:not(.day-nav--date),
   .day-nav--date,
   .day-today,

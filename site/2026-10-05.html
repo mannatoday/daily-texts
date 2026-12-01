@@ -207,12 +207,58 @@
     <p class="prayer-source">— 伍爾特斯多夫〈信心喜樂近主〉</p>
     </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="分享今日經文">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="分享今日經文">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">分享</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="關閉">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">分享連結</button>
+          <button type="button" class="share-panel__action" data-share="image">分享圖片</button>
+          <button type="button" class="share-panel__action" data-share="copy">複製文字</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">返回</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>內容</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> 舊約</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> 舊約＋新約</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> ＋短禱文</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>配色</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> 淺色</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> 深色</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>尺寸</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> 限動</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">用我正在讀的譯本</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">分享圖片</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>經文選讀</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20116%3A1-7&amp;version=RCU17TS" data-ref="Psalm 116:1-7" data-label-zh="詩篇 116:1–7" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 116:1–7"><span class="reading__ref">詩篇 116:1–7</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -242,6 +288,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">更多</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-10-05","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 5 日（星期一）","date_title_en":"Monday, October 5, 2026","week_watchword":null,"ot":{"reference":"Genesis 18:27","reference_zh":"創世記 18:27","translations":{"CUV":"亞伯拉罕說：「我雖然是灰塵，還敢對主說話。","RCUV":"亞伯拉罕 回答說：「看哪，我雖只是塵土灰燼，還敢向主說話。","CNVT":"亞伯拉罕回答，說：「我雖然是灰塵，還大膽地對我主說話。","CSBT":"亞伯拉罕 回應說：「看哪，儘管我是塵土和灰渣，也容我斗膽向我主說，","WCB":"亞伯拉罕回答說：“求你聽我說——我雖然是泥塵，仍然大膽對主說話：","NIV":"Then Abraham spoke up again: “Now that I have been so bold as to speak to the Lord, though I am nothing but dust and ashes,","KJV":"And Abraham answered and said, Behold now, I have taken upon me to speak unto the Lord, which am but dust and ashes:"},"fums":{"NIV":"Gz0BAByHsWOnIgm2whsuWbmZ8qvT9pIuDIOwoPhSauuwdPWtIqenp4FyYWBtLQizll1O38kveE2_HeqGk2SyfYhz_eN5OwDsi5acx7vNZaqrRAkrH4Jj0Y52T83ddhoWIxmhRgVxTuHsDn-UOvULQCiCk2pKe6BWAC-cNKnpee5CbDGaFPOAsL2fKJ63JZCyrO0-Ggwx5CW-I1Bh9Tzeh_uTHGbJLYNezoQ6RL_QleI1l7MYBDmLpAkH"}},"nt":{"reference":"Matthew 15:27-28","reference_zh":"馬太福音 15:27–28","translations":{"CUV":"婦人說：「主啊，不錯；但是狗也吃牠主人桌子上掉下來的碎渣兒。」耶穌說：「婦人，你的信心是大的！照你所要的，給你成全了吧。」從那時候，她女兒就好了。","RCUV":"婦人說：「主啊，不錯，可是小狗也吃牠主人桌上掉下來的碎屑。」於是耶穌回答她說：「婦人，你的信心很大！照你所要的成全你吧。」從那時起，她的女兒就好了。","CNVT":"她說：「主啊，是的，不過小狗也吃主人桌子上掉下來的碎渣。」於是耶穌對她說：「婦人，你的信心真大，照你所想的給你成就吧！」從那時起，她的女兒就好了。","CSBT":"婦人說：「是的，主啊！不過連小狗也吃得到主人桌子上掉下來的碎渣！」於是耶穌回答她，說： 「哦，婦人哪，你這信心【13】是大的！照你所願的，給你成全吧。」 從那一刻起，她的女兒就痊癒了。","WCB":"婦人說：“主啊，是的，不過小狗也吃得到主人桌子上掉下來的碎渣啊！”於是耶穌對她說：“啊！婦人，你的信心真大，照你的心願給你成全吧！”從那一刻起，她的女兒就好了。","NIV":"“Yes it is, Lord,” she said. “Even the dogs eat the crumbs that fall from their master’s table.” Then Jesus said to her, “Woman, you have great faith! Your request is granted.” And her daughter was healed at that moment.","KJV":"And she said, Truth, Lord: yet the dogs eat of the crumbs which fall from their masters’ table. Then Jesus answered and said unto her, O woman, great is thy faith: be it unto thee even as thou wilt. And her daughter was made whole from that very hour."},"fums":{"NIV":"G1sBABwHbqxlyoOgvZ5J0yl_Osmv4SpbwFWBGmskS1df6Kw7Paj-x4N9-w6_pVnYlkSYYFtABUHccpIwGJQkf7_943k7AOplFDmPd5XytKyisX7lvNcmszbqTse7GjW9mCA2sWcGTKthtSYAEPhj6KpdAGYA5a5u-kAyBn3rezaGjetNrD7UkCQVPQZs789Wnrcl6Bm2wHwiEEEqS7hbWMLqebwv_J1ziHMzC6yzT-znyfGszFacV9plG3WtGQM"}},"prayer":"來吧，我的心，進入耶穌的苦難：在這裡牧養你的飢餓，把渴慕沉在生命之君的血裡。我有一位救主，在他的救恩中得飽足，披上他的功勞；這就是我心裡的喜樂。","readings":[{"reference":"Psalm 116:1–7","reference_zh":"詩篇 116:1–7"},{"reference":"1 Samuel 24:1–25:17","reference_zh":"撒母耳記上 24:1–25:17"},{"reference":"John 5:16–30","reference_zh":"約翰福音 5:16–30"}],"source_url":"dataset://days_2026_q4/2026-10-05","translation":{"provider":"dataset","status":"already_zh","source_chars":72,"result_chars":72,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-10-05","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 5 日（星期一）","date_title_en":"Monday, October 5, 2026","week_watchword":null,"ot":{"reference":"Genesis 18:27","reference_zh":"創世記 18:27","translations":{"CUV":"亞伯拉罕說：「我雖然是灰塵，還敢對主說話。","RCUV":"亞伯拉罕 回答說：「看哪，我雖只是塵土灰燼，還敢向主說話。","CNVT":"亞伯拉罕回答，說：「我雖然是灰塵，還大膽地對我主說話。","CSBT":"亞伯拉罕 回應說：「看哪，儘管我是塵土和灰渣，也容我斗膽向我主說，","WCB":"亞伯拉罕回答說：“求你聽我說——我雖然是泥塵，仍然大膽對主說話：","NIV":"Then Abraham spoke up again: “Now that I have been so bold as to speak to the Lord, though I am nothing but dust and ashes,","KJV":"And Abraham answered and said, Behold now, I have taken upon me to speak unto the Lord, which am but dust and ashes:"},"fums":{"NIV":"Gz0BAByHsWOnIgm2whsuWbmZ8qvT9pIuDIOwoPhSauuwdPWtIqenp4FyYWBtLQizll1O38kveE2_HeqGk2SyfYhz_eN5OwDsi5acx7vNZaqrRAkrH4Jj0Y52T83ddhoWIxmhRgVxTuHsDn-UOvULQCiCk2pKe6BWAC-cNKnpee5CbDGaFPOAsL2fKJ63JZCyrO0-Ggwx5CW-I1Bh9Tzeh_uTHGbJLYNezoQ6RL_QleI1l7MYBDmLpAkH"}},"nt":{"reference":"Matthew 15:27-28","reference_zh":"馬太福音 15:27–28","translations":{"CUV":"婦人說：「主啊，不錯；但是狗也吃牠主人桌子上掉下來的碎渣兒。」耶穌說：「婦人，你的信心是大的！照你所要的，給你成全了吧。」從那時候，她女兒就好了。","RCUV":"婦人說：「主啊，不錯，可是小狗也吃牠主人桌上掉下來的碎屑。」於是耶穌回答她說：「婦人，你的信心很大！照你所要的成全你吧。」從那時起，她的女兒就好了。","CNVT":"她說：「主啊，是的，不過小狗也吃主人桌子上掉下來的碎渣。」於是耶穌對她說：「婦人，你的信心真大，照你所想的給你成就吧！」從那時起，她的女兒就好了。","CSBT":"婦人說：「是的，主啊！不過連小狗也吃得到主人桌子上掉下來的碎渣！」於是耶穌回答她，說： 「哦，婦人哪，你這信心【13】是大的！照你所願的，給你成全吧。」 從那一刻起，她的女兒就痊癒了。","WCB":"婦人說：“主啊，是的，不過小狗也吃得到主人桌子上掉下來的碎渣啊！”於是耶穌對她說：“啊！婦人，你的信心真大，照你的心願給你成全吧！”從那一刻起，她的女兒就好了。","NIV":"“Yes it is, Lord,” she said. “Even the dogs eat the crumbs that fall from their master’s table.” Then Jesus said to her, “Woman, you have great faith! Your request is granted.” And her daughter was healed at that moment.","KJV":"And she said, Truth, Lord: yet the dogs eat of the crumbs which fall from their masters’ table. Then Jesus answered and said unto her, O woman, great is thy faith: be it unto thee even as thou wilt. And her daughter was made whole from that very hour."},"fums":{"NIV":"G1sBABwHbqxlyoOgvZ5J0yl_Osmv4SpbwFWBGmskS1df6Kw7Paj-x4N9-w6_pVnYlkSYYFtABUHccpIwGJQkf7_943k7AOplFDmPd5XytKyisX7lvNcmszbqTse7GjW9mCA2sWcGTKthtSYAEPhj6KpdAGYA5a5u-kAyBn3rezaGjetNrD7UkCQVPQZs789Wnrcl6Bm2wHwiEEEqS7hbWMLqebwv_J1ziHMzC6yzT-znyfGszFacV9plG3WtGQM"}},"prayer":"來吧，我的心，進入耶穌的苦難：在這裡牧養你的飢餓，把渴慕沉在生命之君的血裡。我有一位救主，在他的救恩中得飽足，披上他的功勞；這就是我心裡的喜樂。","readings":[{"reference":"Psalm 116:1–7","reference_zh":"詩篇 116:1–7"},{"reference":"1 Samuel 24:1–25:17","reference_zh":"撒母耳記上 24:1–25:17"},{"reference":"John 5:16–30","reference_zh":"約翰福音 5:16–30"}],"source_url":"dataset://days_2026_q4/2026-10-05","translation":{"provider":"dataset","status":"already_zh","source_chars":72,"result_chars":72,"kept_english":false}}</script>
 </body>
 </html>

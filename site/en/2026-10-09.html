@@ -199,12 +199,58 @@
   <p class="ref">— Romans 8:34</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20118%3A1-9&amp;version=NIV" data-ref="Psalm 118:1-9" data-label-zh="詩篇 118:1–9" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 118:1-9"><span class="reading__ref">Psalm 118:1-9</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-10-09","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 9 日（星期五）","date_title_en":"Friday, October 9, 2026","week_watchword":null,"ot":{"reference":"Isaiah 50:9","reference_zh":"以賽亞書 50:9","translations":{"CUV":"主耶和華要幫助我；誰能定我有罪呢？他們都像衣服漸漸舊了，為蛀蟲所咬。","RCUV":"看哪，主耶和華必幫助我， 誰能定我有罪呢？ 看哪，他們都要像衣服漸漸破舊， 被蛀蟲蛀光。","CNVT":"看哪！主耶和華幫助我，誰能定我有罪呢？看哪！他們都要像衣服漸漸破舊，蛀蟲必把他們吃光。","CSBT":"看哪！主耶和華幫助我， 誰能定我的罪呢？ 看哪！他們都必像衣服那樣漸漸破舊； 蛀蟲必咬噬他們。","WCB":"要知道，主耶和華幫助我， 誰能定我有罪？ 他們全都像衣服漸漸破舊， 蛀蟲將吃掉他們。","NIV":"It is the Sovereign Lord who helps me. Who will condemn me? They will all wear out like a garment; the moths will eat them up.","KJV":"Behold, the Lord GOD will help me; who is he that shall condemn me? lo, they all shall wax old as a garment; the moth shall eat them up."},"fums":{"NIV":"GzoBoBwHbqxlyoOgvZ6GcykffYUUyE1Oz-0VECRLV1_oPD0NlAuCwNpaEGbtdv9OfsEfr98OsTlKIiazvMzb9o_n7QCYFw00j3eTy7SuEl1Y-RAsi7I0T3S-m37odLS6AqpbOGsFBw_80WTVLwAzgFICuw-4KvB3iyIVPci3kBq9Lr6OgO39Nvm8LYHIsIHTRCDET5bY9qBg9Tzet_pzOZILv1LTEKiCzU7VMp-pyDJltNb5vAYM"}},"nt":{"reference":"Romans 8:34","reference_zh":"羅馬書 8:34","translations":{"CUV":"誰能定他們的罪呢？有基督耶穌已經死了，而且從死裡復活，現今在 神的右邊，也替我們祈求（有基督....或譯：是已經死了，而且從死裡復活，現今在 神的右邊，也替我們祈求的基督耶穌嗎）。","RCUV":"誰能定他們的罪呢？有基督耶穌 ( [ 8.34] 有古卷沒有「耶穌」。)已經死了，而且復活了，現今在上帝的右邊，也替我們祈求。","CNVT":"誰能定我們的罪呢？有基督耶穌死了，而且復活了，現今在 神的右邊，也替我們祈求。","CSBT":"到底誰能定我們的罪呢？基督耶穌是已經死了的那一位——但更要說，他已經復活了，而且現今在神的右邊，還為我們代求！","WCB":"又有誰能定罪？有基督耶穌死了，更復活了，他如今在 神的右邊，並且為我們祈求，","NIV":"Who then is the one who condemns? No one. Christ Jesus who died—more than that, who was raised to life—is at the right hand of God and is also interceding for us.","KJV":"Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us."},"fums":{"NIV":"GzoBiJwHtmOXCgaDm8IzcAkkXFP56NIVSLi3k5sCgmTp6gudanpad3pQ_uFwsG_f4XhrWd4iT6zCtC2QzSURk9moIFr-s2__PG8HsC-xaB7vttRpW2XxcRVidFK1E3ui892OMtWECOo13jnFw4M_LbNhAWZAKcHug6vC9xZaREuAfIu5SzYupjHY3q-Tz9sSIt0Gh4lAyE-WbFtEsXoe77s-JLU2n0-zzqHMdHR1oas0p1eLsMhlVaaLeWM"}},"prayer":"審判之日我無所懼，誰能指控我為不義？寶血洗淨我的罪情，使我脫離一切罪刑。","readings":[{"reference":"Psalm 118:1–9","reference_zh":"詩篇 118:1–9"},{"reference":"1 Samuel 30,31","reference_zh":"撒母耳記上 30–31"},{"reference":"John 6:25–42","reference_zh":"約翰福音 6:25–42"}],"source_url":"dataset://days_2026_q4/2026-10-09","translation":{"provider":"dataset","status":"already_zh","source_chars":36,"result_chars":36,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-10-09","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 9 日（星期五）","date_title_en":"Friday, October 9, 2026","week_watchword":null,"ot":{"reference":"Isaiah 50:9","reference_zh":"以賽亞書 50:9","translations":{"CUV":"主耶和華要幫助我；誰能定我有罪呢？他們都像衣服漸漸舊了，為蛀蟲所咬。","RCUV":"看哪，主耶和華必幫助我， 誰能定我有罪呢？ 看哪，他們都要像衣服漸漸破舊， 被蛀蟲蛀光。","CNVT":"看哪！主耶和華幫助我，誰能定我有罪呢？看哪！他們都要像衣服漸漸破舊，蛀蟲必把他們吃光。","CSBT":"看哪！主耶和華幫助我， 誰能定我的罪呢？ 看哪！他們都必像衣服那樣漸漸破舊； 蛀蟲必咬噬他們。","WCB":"要知道，主耶和華幫助我， 誰能定我有罪？ 他們全都像衣服漸漸破舊， 蛀蟲將吃掉他們。","NIV":"It is the Sovereign Lord who helps me. Who will condemn me? They will all wear out like a garment; the moths will eat them up.","KJV":"Behold, the Lord GOD will help me; who is he that shall condemn me? lo, they all shall wax old as a garment; the moth shall eat them up."},"fums":{"NIV":"GzoBoBwHbqxlyoOgvZ6GcykffYUUyE1Oz-0VECRLV1_oPD0NlAuCwNpaEGbtdv9OfsEfr98OsTlKIiazvMzb9o_n7QCYFw00j3eTy7SuEl1Y-RAsi7I0T3S-m37odLS6AqpbOGsFBw_80WTVLwAzgFICuw-4KvB3iyIVPci3kBq9Lr6OgO39Nvm8LYHIsIHTRCDET5bY9qBg9Tzet_pzOZILv1LTEKiCzU7VMp-pyDJltNb5vAYM"}},"nt":{"reference":"Romans 8:34","reference_zh":"羅馬書 8:34","translations":{"CUV":"誰能定他們的罪呢？有基督耶穌已經死了，而且從死裡復活，現今在 神的右邊，也替我們祈求（有基督....或譯：是已經死了，而且從死裡復活，現今在 神的右邊，也替我們祈求的基督耶穌嗎）。","RCUV":"誰能定他們的罪呢？有基督耶穌 ( [ 8.34] 有古卷沒有「耶穌」。)已經死了，而且復活了，現今在上帝的右邊，也替我們祈求。","CNVT":"誰能定我們的罪呢？有基督耶穌死了，而且復活了，現今在 神的右邊，也替我們祈求。","CSBT":"到底誰能定我們的罪呢？基督耶穌是已經死了的那一位——但更要說，他已經復活了，而且現今在神的右邊，還為我們代求！","WCB":"又有誰能定罪？有基督耶穌死了，更復活了，他如今在 神的右邊，並且為我們祈求，","NIV":"Who then is the one who condemns? No one. Christ Jesus who died—more than that, who was raised to life—is at the right hand of God and is also interceding for us.","KJV":"Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us."},"fums":{"NIV":"GzoBiJwHtmOXCgaDm8IzcAkkXFP56NIVSLi3k5sCgmTp6gudanpad3pQ_uFwsG_f4XhrWd4iT6zCtC2QzSURk9moIFr-s2__PG8HsC-xaB7vttRpW2XxcRVidFK1E3ui892OMtWECOo13jnFw4M_LbNhAWZAKcHug6vC9xZaREuAfIu5SzYupjHY3q-Tz9sSIt0Gh4lAyE-WbFtEsXoe77s-JLU2n0-zzqHMdHR1oas0p1eLsMhlVaaLeWM"}},"prayer":"審判之日我無所懼，誰能指控我為不義？寶血洗淨我的罪情，使我脫離一切罪刑。","readings":[{"reference":"Psalm 118:1–9","reference_zh":"詩篇 118:1–9"},{"reference":"1 Samuel 30,31","reference_zh":"撒母耳記上 30–31"},{"reference":"John 6:25–42","reference_zh":"約翰福音 6:25–42"}],"source_url":"dataset://days_2026_q4/2026-10-09","translation":{"provider":"dataset","status":"already_zh","source_chars":36,"result_chars":36,"kept_english":false}}</script>
 </body>
 </html>

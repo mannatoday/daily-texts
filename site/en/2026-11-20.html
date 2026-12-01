@@ -199,12 +199,58 @@
   <p class="ref">— Luke 22:32</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20128&amp;version=NIV" data-ref="Psalm 128" data-label-zh="詩篇 128" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 128"><span class="reading__ref">Psalm 128</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-20","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 20 日（星期五）","date_title_en":"Friday, November 20, 2026","week_watchword":null,"ot":{"reference":"Exodus 4:12","reference_zh":"出埃及記 4:12","translations":{"CUV":"現在去吧，我必賜你口才，指教你所當說的話。」","RCUV":"現在，去吧，我必賜你口才，指教你應當說的。」","CNVT":"現在去吧，我必賜你口才，指教你當說的。」","CSBT":"現在你去，我必親自與你的口同在，並指示你當說的話！」","WCB":"現在你要去！我會親自與你的口同在，指教你要說甚麼。”","NIV":"Now go; I will help you speak and will teach you what to say.”","KJV":"Now therefore go, and I will be with thy mouth, and teach thee what thou shalt say."},"fums":{"NIV":"GzoBYIzTFfOihHUPAhpXqU9euZ_SVSWA_63D0tV33elB-YfDwb59h-OtZXmLPLEKo7YgNkdBREzml3nb_vO6H4F-W43N50PnMqvrZF1Y-xCMLdJY_Ujnh-6Mhioo64j6Gs4YwckD_7SZDZbAjTBK4fAHsAp-byGtldajfAu1OadyrBNi97hOvu4rQNJt5DBVGAIoK3BbWMH6dXrs9ZiqM3m2cNLM6lKGWKKcx7ksQzCLdV6Z5ZoD"}},"nt":{"reference":"Luke 22:32","reference_zh":"路加福音 22:32","translations":{"CUV":"但我已經為你祈求，叫你不至於失了信心。你回頭以後，要堅固你的弟兄。」","RCUV":"但我已經為你祈求，使你不至於失了信心。你回頭以後，要堅固你的弟兄。」","CNVT":"但我已經為你祈求，叫你的信心不至失掉。你回頭的時候，要堅固你的弟兄。」","CSBT":"但是，我已經為你祈求，使你不失去信仰。所以當你回轉過來的時候，要堅固你的弟兄們。」","WCB":"但我已經為你祈求，使你不至失去信心。你回頭以後，要堅定你的弟兄。”","NIV":"But I have prayed for you, Simon, that your faith may not fail. And when you have turned back, strengthen your brothers.”","KJV":"But I have prayed for thee, that thy faith fail not: and when thou art converted, strengthen thy brethren."},"fums":{"NIV":"Gz0BQIzTFfOihHXPnvZX6pNXD6sf2qGeE4TWYenq-_Q0UC4MrK0FYdZul9N38ov9mn47yA0vyeVSQsz1j-ftAPAv8tw83n0u07pKxLoS1UDFBvJbKu6-2-s4ZieMUKEFDsHg6A5_FNq1FgBTBKWcwe2BWQE8cLJEloTmSmvD6qqUMcL2fqB43pbAybSm60RgCCEv4e2BDFbP4320D6ZZkUWY2yJEVlNmOy3TaBcUHFJd5hLLAgc"}},"prayer":"一生一世作主的人，衣食住行榮耀神，全身是口，感讚不盡，愛中生活樂滿心。","readings":[{"reference":"Psalm 128","reference_zh":"詩篇 128"},{"reference":"1 Kings 11","reference_zh":"列王紀上 11"},{"reference":"John 20:19-31","reference_zh":"約翰福音 20:19–31"}],"source_url":"dataset://days_2026_q4/2026-11-20","translation":{"provider":"dataset","status":"already_zh","source_chars":35,"result_chars":35,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-20","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 20 日（星期五）","date_title_en":"Friday, November 20, 2026","week_watchword":null,"ot":{"reference":"Exodus 4:12","reference_zh":"出埃及記 4:12","translations":{"CUV":"現在去吧，我必賜你口才，指教你所當說的話。」","RCUV":"現在，去吧，我必賜你口才，指教你應當說的。」","CNVT":"現在去吧，我必賜你口才，指教你當說的。」","CSBT":"現在你去，我必親自與你的口同在，並指示你當說的話！」","WCB":"現在你要去！我會親自與你的口同在，指教你要說甚麼。”","NIV":"Now go; I will help you speak and will teach you what to say.”","KJV":"Now therefore go, and I will be with thy mouth, and teach thee what thou shalt say."},"fums":{"NIV":"GzoBYIzTFfOihHUPAhpXqU9euZ_SVSWA_63D0tV33elB-YfDwb59h-OtZXmLPLEKo7YgNkdBREzml3nb_vO6H4F-W43N50PnMqvrZF1Y-xCMLdJY_Ujnh-6Mhioo64j6Gs4YwckD_7SZDZbAjTBK4fAHsAp-byGtldajfAu1OadyrBNi97hOvu4rQNJt5DBVGAIoK3BbWMH6dXrs9ZiqM3m2cNLM6lKGWKKcx7ksQzCLdV6Z5ZoD"}},"nt":{"reference":"Luke 22:32","reference_zh":"路加福音 22:32","translations":{"CUV":"但我已經為你祈求，叫你不至於失了信心。你回頭以後，要堅固你的弟兄。」","RCUV":"但我已經為你祈求，使你不至於失了信心。你回頭以後，要堅固你的弟兄。」","CNVT":"但我已經為你祈求，叫你的信心不至失掉。你回頭的時候，要堅固你的弟兄。」","CSBT":"但是，我已經為你祈求，使你不失去信仰。所以當你回轉過來的時候，要堅固你的弟兄們。」","WCB":"但我已經為你祈求，使你不至失去信心。你回頭以後，要堅定你的弟兄。”","NIV":"But I have prayed for you, Simon, that your faith may not fail. And when you have turned back, strengthen your brothers.”","KJV":"But I have prayed for thee, that thy faith fail not: and when thou art converted, strengthen thy brethren."},"fums":{"NIV":"Gz0BQIzTFfOihHXPnvZX6pNXD6sf2qGeE4TWYenq-_Q0UC4MrK0FYdZul9N38ov9mn47yA0vyeVSQsz1j-ftAPAv8tw83n0u07pKxLoS1UDFBvJbKu6-2-s4ZieMUKEFDsHg6A5_FNq1FgBTBKWcwe2BWQE8cLJEloTmSmvD6qqUMcL2fqB43pbAybSm60RgCCEv4e2BDFbP4320D6ZZkUWY2yJEVlNmOy3TaBcUHFJd5hLLAgc"}},"prayer":"一生一世作主的人，衣食住行榮耀神，全身是口，感讚不盡，愛中生活樂滿心。","readings":[{"reference":"Psalm 128","reference_zh":"詩篇 128"},{"reference":"1 Kings 11","reference_zh":"列王紀上 11"},{"reference":"John 20:19-31","reference_zh":"約翰福音 20:19–31"}],"source_url":"dataset://days_2026_q4/2026-11-20","translation":{"provider":"dataset","status":"already_zh","source_chars":35,"result_chars":35,"kept_english":false}}</script>
 </body>
 </html>

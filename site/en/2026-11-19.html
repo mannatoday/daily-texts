@@ -199,12 +199,58 @@
   <p class="ref">— Ephesians 2:4-5</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20127&amp;version=NIV" data-ref="Psalm 127" data-label-zh="詩篇 127" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 127"><span class="reading__ref">Psalm 127</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-19","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 19 日（星期四）","date_title_en":"Thursday, November 19, 2026","week_watchword":null,"ot":{"reference":"Ezekiel 37:23","reference_zh":"以西結書 37:23","translations":{"CUV":"也不再因偶像和可憎的物，並一切的罪過玷污自己。我卻要救他們出離一切的住處，就是他們犯罪的地方；我要潔淨他們，如此，他們要作我的子民，我要作他們的 神。","RCUV":"他們不再因偶像和可憎的物，並一切的罪過玷污自己。我卻要救他們離開一切犯罪所住的地方( [ 37.23] 「犯罪所住的地方」：七十士譯本是「所犯墮落的罪」。)；我要潔淨他們，如此，他們要作我的子民，我要作他們的上帝。","CNVT":"他們必不再因自己的偶像和可憎的像，以及一切過犯，而玷污自己；我必拯救他們脫離一切背道的罪（「背道的罪」有古卷作「他們在其中犯罪的住處」）；我必潔淨他們，他們就必作我的子民，我必作他們的 神。","CSBT":"他們再也不會以偶像和可憎之物，以及他們的一切過犯而玷汙自己；我必把他們從所犯的一切背道之罪中【2】拯救出來，潔淨他們。他們將要作我的子民，我將要作他們的神。","WCB":"他們再也不會因自己的臭偶像和可憎之物，以及一切過犯，而玷污自己；我將拯救他們脫離一切背道的罪；我將潔淨他們，他們會做我的子民，我會做他們的 神。”’”","NIV":"They will no longer defile themselves with their idols and vile images or with any of their offenses, for I will save them from all their sinful backsliding, and I will cleanse them. They will be my people, and I will be their God.","KJV":"Neither shall they defile themselves any more with their idols, nor with their detestable things, nor with any of their transgressions: but I will save them out of all their dwellingplaces, wherein they have sinned, and will cleanse them: so shall they be my people, and I will be their God."},"fums":{"NIV":"Gz0BYBwHbqxlyoOgvZ6Fcyp_OvQQqu9QuE4BQbJ09YXO09NAuTAL21oQZt_tcvpOfsFrejnIDS_J5RZiXP943g6Af5HH5vHuc5nWVSLWlagGKjaQH1Jx9203dpIdCyBBDw7BYOeBP_KchgvADKAUMrkPyCpwv40lsiQwV1obKo6ZO8D2vp983pbAZFnNfSIQMshLdkeQwep5vHf2PQ15lapMLQVVq0uqttZlsjkvKNQp_RTB"}},"nt":{"reference":"Ephesians 2:4-5","reference_zh":"以弗所書 2:4–5","translations":{"CUV":"然而， 神既有豐富的憐憫，因他愛我們的大愛，當我們死在過犯中的時候，便叫我們與基督一同活過來。你們得救是本乎恩。","RCUV":"然而，上帝有豐富的憐憫，因着他愛我們的大愛，竟在我們因過犯而死了的時候，使我們與基督一同活過來－可見你們得救是本乎恩－","CNVT":"然而 神滿有憐憫，因著他愛我們的大愛，就在我們因過犯死了的時候，使我們與基督一同活過來，（你們得救是靠著恩典，）","CSBT":"不過神有豐富的憐憫，因著他愛我們的大愛，甚至當我們還死在過犯中的時候，就使我們與基督一同活過來——你們得救是藉著恩典！","WCB":"然而 神滿有憐憫，因為他以極大的愛來愛我們，甚至在我們因為過犯死了的時候，使我們與基督一同活過來——你們得救是靠著恩典！","NIV":"But because of his great love for us, God, who is rich in mercy, made us alive with Christ even when we were dead in transgressions—it is by grace you have been saved.","KJV":"But God, who is rich in mercy, for his great love wherewith he loved us, Even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)"},"fums":{"NIV":"G08BYBwHbqxlyoOgvZ5Fa0t98sqJ90caGZKYJEtXX-isOz2o_scDf4ff0qhFQRBpYhVGbYHc8JI83CIs2z-etwOgL6vYfN41l2ldJevCyodgbGFjdUmHu3ajgTgJ7BEBZXI4YwiXd_xRbTZcAKYA5ZRm2IAv-sIZl9hath7sW6jNGQmhjAHb-63S87YEMt06jycCEZWypLmGI6yex_scz7PZKvlp4eRd4LAqhouplcvTKpeLRXLJYA"}},"prayer":"全能的上帝，祢藉獨生聖子勝過死亡，為我們開了永生的門；求使我們天天向罪死，就永遠與祂同享復活的喜樂。阿們。","readings":[{"reference":"Psalm 127","reference_zh":"詩篇 127"},{"reference":"1 Kings 10","reference_zh":"列王紀上 10"},{"reference":"John 20:1-18","reference_zh":"約翰福音 20:1–18"}],"source_url":"dataset://days_2026_q4/2026-11-19","translation":{"provider":"dataset","status":"already_zh","source_chars":53,"result_chars":53,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-19","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 19 日（星期四）","date_title_en":"Thursday, November 19, 2026","week_watchword":null,"ot":{"reference":"Ezekiel 37:23","reference_zh":"以西結書 37:23","translations":{"CUV":"也不再因偶像和可憎的物，並一切的罪過玷污自己。我卻要救他們出離一切的住處，就是他們犯罪的地方；我要潔淨他們，如此，他們要作我的子民，我要作他們的 神。","RCUV":"他們不再因偶像和可憎的物，並一切的罪過玷污自己。我卻要救他們離開一切犯罪所住的地方( [ 37.23] 「犯罪所住的地方」：七十士譯本是「所犯墮落的罪」。)；我要潔淨他們，如此，他們要作我的子民，我要作他們的上帝。","CNVT":"他們必不再因自己的偶像和可憎的像，以及一切過犯，而玷污自己；我必拯救他們脫離一切背道的罪（「背道的罪」有古卷作「他們在其中犯罪的住處」）；我必潔淨他們，他們就必作我的子民，我必作他們的 神。","CSBT":"他們再也不會以偶像和可憎之物，以及他們的一切過犯而玷汙自己；我必把他們從所犯的一切背道之罪中【2】拯救出來，潔淨他們。他們將要作我的子民，我將要作他們的神。","WCB":"他們再也不會因自己的臭偶像和可憎之物，以及一切過犯，而玷污自己；我將拯救他們脫離一切背道的罪；我將潔淨他們，他們會做我的子民，我會做他們的 神。”’”","NIV":"They will no longer defile themselves with their idols and vile images or with any of their offenses, for I will save them from all their sinful backsliding, and I will cleanse them. They will be my people, and I will be their God.","KJV":"Neither shall they defile themselves any more with their idols, nor with their detestable things, nor with any of their transgressions: but I will save them out of all their dwellingplaces, wherein they have sinned, and will cleanse them: so shall they be my people, and I will be their God."},"fums":{"NIV":"Gz0BYBwHbqxlyoOgvZ6Fcyp_OvQQqu9QuE4BQbJ09YXO09NAuTAL21oQZt_tcvpOfsFrejnIDS_J5RZiXP943g6Af5HH5vHuc5nWVSLWlagGKjaQH1Jx9203dpIdCyBBDw7BYOeBP_KchgvADKAUMrkPyCpwv40lsiQwV1obKo6ZO8D2vp983pbAZFnNfSIQMshLdkeQwep5vHf2PQ15lapMLQVVq0uqttZlsjkvKNQp_RTB"}},"nt":{"reference":"Ephesians 2:4-5","reference_zh":"以弗所書 2:4–5","translations":{"CUV":"然而， 神既有豐富的憐憫，因他愛我們的大愛，當我們死在過犯中的時候，便叫我們與基督一同活過來。你們得救是本乎恩。","RCUV":"然而，上帝有豐富的憐憫，因着他愛我們的大愛，竟在我們因過犯而死了的時候，使我們與基督一同活過來－可見你們得救是本乎恩－","CNVT":"然而 神滿有憐憫，因著他愛我們的大愛，就在我們因過犯死了的時候，使我們與基督一同活過來，（你們得救是靠著恩典，）","CSBT":"不過神有豐富的憐憫，因著他愛我們的大愛，甚至當我們還死在過犯中的時候，就使我們與基督一同活過來——你們得救是藉著恩典！","WCB":"然而 神滿有憐憫，因為他以極大的愛來愛我們，甚至在我們因為過犯死了的時候，使我們與基督一同活過來——你們得救是靠著恩典！","NIV":"But because of his great love for us, God, who is rich in mercy, made us alive with Christ even when we were dead in transgressions—it is by grace you have been saved.","KJV":"But God, who is rich in mercy, for his great love wherewith he loved us, Even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)"},"fums":{"NIV":"G08BYBwHbqxlyoOgvZ5Fa0t98sqJ90caGZKYJEtXX-isOz2o_scDf4ff0qhFQRBpYhVGbYHc8JI83CIs2z-etwOgL6vYfN41l2ldJevCyodgbGFjdUmHu3ajgTgJ7BEBZXI4YwiXd_xRbTZcAKYA5ZRm2IAv-sIZl9hath7sW6jNGQmhjAHb-63S87YEMt06jycCEZWypLmGI6yex_scz7PZKvlp4eRd4LAqhouplcvTKpeLRXLJYA"}},"prayer":"全能的上帝，祢藉獨生聖子勝過死亡，為我們開了永生的門；求使我們天天向罪死，就永遠與祂同享復活的喜樂。阿們。","readings":[{"reference":"Psalm 127","reference_zh":"詩篇 127"},{"reference":"1 Kings 10","reference_zh":"列王紀上 10"},{"reference":"John 20:1-18","reference_zh":"約翰福音 20:1–18"}],"source_url":"dataset://days_2026_q4/2026-11-19","translation":{"provider":"dataset","status":"already_zh","source_chars":53,"result_chars":53,"kept_english":false}}</script>
 </body>
 </html>
