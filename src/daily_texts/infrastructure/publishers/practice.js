@@ -4,6 +4,7 @@
   var READ_KEY = "dailyTexts.daysRead";
   var NOTE_KEY = "dailyTexts.notes";
   var STEP_KEY = "dailyTexts.steps";
+  var REF_KEY = "dailyTexts.noteRefs";
 
   function english() {
     return document.documentElement.getAttribute("data-page-lang") === "en";
@@ -215,12 +216,24 @@
       refresh();
       go(note);
     });
+    var refText = Array.prototype.map.call(refs, function (ref) {
+      return (ref.textContent || "").replace(/^[\s—-]+|\s+$/g, "");
+    }).join(" · ");
+
+    function keepRefs() {
+      if (!refText) return;
+      var all = readMap(REF_KEY);
+      all[date] = refText;
+      writeMap(REF_KEY, all);
+    }
+
     saveBtn.addEventListener("click", function () {
       var all = readMap(NOTE_KEY);
       var text = area.value.replace(/^\s+|\s+$/g, "");
       if (text) all[date] = text;
       else delete all[date];
       writeMap(NOTE_KEY, all);
+      keepRefs();
       setStep(date, "note", true);
       refresh();
     });
@@ -228,6 +241,7 @@
       var all = readMap(NOTE_KEY);
       all[date] = area.value;
       writeMap(NOTE_KEY, all);
+      keepRefs();
     });
     amenBtn.addEventListener("click", function () {
       var days = readMap(READ_KEY);
@@ -288,11 +302,126 @@
     line.textContent = streakLabel(count);
   }
 
+  function openThisMonth() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1);
+    if (month.length < 2) month = "0" + month;
+    var pick = document.getElementById("cal-" + now.getFullYear() + "-" + month);
+    if (pick) pick.checked = true;
+  }
+
+  function dayLabel(date) {
+    var parts = date.split("-");
+    var day = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var sameYear = day.getFullYear() === new Date().getFullYear();
+    if (english()) {
+      var options = { weekday: "long", month: "long", day: "numeric" };
+      if (!sameYear) options.year = "numeric";
+      return day.toLocaleDateString("en-US", options);
+    }
+    var label = day.getMonth() + 1 + " 月 " + day.getDate() + " 日 星期" + "日一二三四五六".charAt(day.getDay());
+    return sameYear ? label : day.getFullYear() + " 年 " + label;
+  }
+
+  function savedNotes() {
+    var notes = readMap(NOTE_KEY);
+    var refs = readMap(REF_KEY);
+    return Object.keys(notes)
+      .filter(function (date) {
+        return /^\d{4}-\d{2}-\d{2}$/.test(date) && String(notes[date] || "").replace(/\s+/g, "");
+      })
+      .sort()
+      .reverse()
+      .map(function (date) {
+        return { date: date, text: String(notes[date]).replace(/^\s+|\s+$/g, ""), refs: refs[date] || "" };
+      });
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(area);
+    done(ok);
+  }
+
+  function mountNotebook() {
+    var book = document.querySelector(".notebook");
+    if (!book) return;
+    var entries = savedNotes();
+    if (!entries.length) return;
+    var en = english();
+
+    var list = document.createElement("ol");
+    list.className = "notebook-list";
+    entries.forEach(function (entry) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.className = "notebook-entry";
+      link.href = entry.date + ".html";
+      var when = document.createElement("span");
+      when.className = "notebook-entry__date";
+      when.textContent = dayLabel(entry.date);
+      link.appendChild(when);
+      if (entry.refs) {
+        var refs = document.createElement("span");
+        refs.className = "notebook-entry__refs";
+        refs.textContent = entry.refs;
+        link.appendChild(refs);
+      }
+      var text = document.createElement("span");
+      text.className = "notebook-entry__text";
+      text.textContent = entry.text;
+      link.appendChild(text);
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    book.innerHTML = "";
+    book.appendChild(list);
+
+    var tools = document.querySelector(".notebook-tools");
+    if (!tools) return;
+    tools.hidden = false;
+    var copyBtn = tools.querySelector(".notebook-copy");
+    var status = tools.querySelector(".notebook-status");
+    copyBtn.addEventListener("click", function () {
+      var text = entries.map(function (entry) {
+        var head = entry.date + (entry.refs ? "  " + entry.refs : "");
+        return head + "\n" + entry.text;
+      }).join("\n\n");
+      copyText(text, function (ok) {
+        status.textContent = ok
+          ? (en ? "Copied. Paste it into your notes." : "已複製，可以貼到備忘錄。")
+          : (en ? "Could not copy." : "無法複製。");
+      });
+    });
+  }
+
+  function markTab() {
+    var file = window.location.pathname.split("/").pop() || "index.html";
+    Array.prototype.forEach.call(document.querySelectorAll(".tabbar .tab"), function (tab) {
+      if (tab.getAttribute("href") === file) tab.setAttribute("aria-current", "page");
+    });
+  }
+
   function start() {
     var date = pageDate();
     if (date) mountDay(date);
+    openThisMonth();
     markCalendar();
     markHome();
+    mountNotebook();
+    markTab();
   }
 
   if (document.readyState === "loading") {

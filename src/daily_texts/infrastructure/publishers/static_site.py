@@ -138,6 +138,7 @@ class StaticSitePublisher:
         self._write_share_js()
         self._write_service_worker()
         self._write_about_page()
+        self._write_notes_page()
         self._write_install_page()
 
         if self._earliest_date is not None and content.date < self._earliest_date:
@@ -223,6 +224,9 @@ class StaticSitePublisher:
 
     def _write_about_page(self) -> None:
         self._write_pair("about.html", _about_html("zh"), _about_html("en"))
+
+    def _write_notes_page(self) -> None:
+        self._write_pair("notes.html", _notes_html("zh"), _notes_html("en"))
 
     def _write_install_page(self) -> None:
         self._write_install_shots()
@@ -399,7 +403,7 @@ class StaticSitePublisher:
                 f'    <h2 class="archive-title">{ui(lang, "最近三天", "Recent days")}</h2>\n'
                 f'    <ul class="archive-list">\n{items}\n    </ul>\n'
                 f'    <p class="archive-more"><a href="archive.html">'
-                f'{ui(lang, "歷日檔案", "Archive")}</a></p>\n'
+                f'{ui(lang, "日曆", "Calendar")}</a></p>\n'
             )
 
         return _shell_page(
@@ -421,7 +425,7 @@ class StaticSitePublisher:
         return _shell_page(
             lang=lang,
             filename="archive.html",
-            title=pick(lang, "歷日檔案 · 摩拉維亞每日箴言", "Archive · Moravian Daily Texts"),
+            title=pick(lang, "日曆 · 摩拉維亞每日箴言", "Calendar · Moravian Daily Texts"),
             description=pick(lang, _ARCHIVE_DESCRIPTION, _ARCHIVE_DESCRIPTION_EN),
             body=body,
             extra_class="site-index archive-page",
@@ -522,7 +526,14 @@ def _archive_markup(days: list[date], *, lang: str = "zh", today: date | None = 
         for year, month in reversed(months)
     )
     return (
-        f'    <h1 class="archive-page-title">{ui(lang, "歷日檔案", "Archive")}</h1>\n'
+        f'    <h1 class="archive-page-title">{ui(lang, "日曆", "Calendar")}</h1>\n'
+        '    <p class="cal-hint">'
+        + ui(
+            lang,
+            "按過「阿們」的日子會亮起來。點任何一天，回到那天的經文。",
+            "Days you finished with Amen are marked. Tap any day to return to it.",
+        )
+        + "</p>\n"
         f'    <div class="cal">\n{panels}\n    </div>\n'
         f'    <h2 class="archive-months-title">{ui(lang, "依月份", "By month")}</h2>\n'
         f'    <div class="archive-months">\n{lists}\n    </div>\n'
@@ -737,7 +748,7 @@ def _shell_page(
         label = ui(lang, "網站導覽", "Site")
         nav = f"""    <nav class="day-nav" aria-label="{label}">
       <a class="day-nav__prev" href="index.html">← {ui(lang, "首頁", "Home")}</a>
-      <span class="day-nav__home" aria-current="page">{ui(lang, "歷日檔案", "Archive")}</span>
+      <span class="day-nav__home" aria-current="page">{ui(lang, "日曆", "Calendar")}</span>
       <span class="day-nav__next" aria-disabled="true">{ui(lang, "後一日", "Next")} →</span>
     </nav>
 """
@@ -1202,12 +1213,13 @@ _MANIFEST_JSON = f"""\
 # The same handler stores pages the reader has opened, plus the shell
 # (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-var CACHE = "daily-texts-v3";
+var CACHE = "daily-texts-v4";
 var SHELL = [
   "index.html",
   "today.html",
   "about.html",
   "archive.html",
+  "notes.html",
   "install.html",
   "styles.css",
   "version.js",
@@ -1223,6 +1235,7 @@ var SHELL = [
   "en/today.html",
   "en/about.html",
   "en/archive.html",
+  "en/notes.html",
   "en/install.html"
 ];
 
@@ -1888,6 +1901,52 @@ def _about_html(lang: str) -> str:
         footer_blurb=False,
         nav_html=_page_nav(lang, "關於", "About"),
     )
+
+
+def _notes_html(lang: str) -> str:
+    """Notebook shell. practice.js fills the list from this device's localStorage."""
+    body = (
+        f'    <h1 class="archive-page-title">{ui(lang, "默想本", "Notes")}</h1>\n'
+        '    <p class="notebook-privacy">'
+        + ui(
+            lang,
+            "這些默想只存在這台裝置的瀏覽器裡，只有你看得到。換手機或清除瀏覽器資料後就看不到了，"
+            "建議偶爾按「複製全部默想」，貼到自己的備忘錄保存。",
+            "These notes live only in this browser, on this device. Only you can read them. "
+            "They are lost if you change phones or clear browser data, so copy them "
+            "now and then into your own notes.",
+        )
+        + "</p>\n"
+        '    <section class="notebook" aria-live="polite">\n'
+        '      <p class="notebook-empty">'
+        + ui(
+            lang,
+            "還沒有寫下的默想。在每日頁的「默想」寫一句，就會收在這裡。",
+            "No notes yet. Write a line under “A note” on any day, and it is kept here.",
+        )
+        + "</p>\n"
+        "    </section>\n"
+        '    <div class="notebook-tools" hidden>\n'
+        '      <button type="button" class="day-flow-btn notebook-copy">'
+        f'{ui(lang, "複製全部默想", "Copy all notes")}</button>\n'
+        '      <span class="notebook-status" role="status"></span>\n'
+        "    </div>\n"
+    )
+    return _shell_page(
+        lang=lang,
+        filename="notes.html",
+        title=pick(lang, "默想本 · 摩拉維亞每日箴言", "Notes · Moravian Daily Texts"),
+        description=pick(
+            lang,
+            "你在摩拉維亞每日箴言寫下的默想，只存在這台裝置。",
+            "Your notes on the Moravian Daily Texts, kept on this device.",
+        ),
+        body=body,
+        extra_class="site-index notebook-page",
+        footer_blurb=False,
+        nav_html=_page_nav(lang, "默想本", "Notes"),
+    )
+
 
 def _install_html(lang: str) -> str:
     prefix = "../" if lang == "en" else ""

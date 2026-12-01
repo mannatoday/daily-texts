@@ -1,9 +1,10 @@
-var CACHE = "daily-texts-v3";
+var CACHE = "daily-texts-v4";
 var SHELL = [
   "index.html",
   "today.html",
   "about.html",
   "archive.html",
+  "notes.html",
   "install.html",
   "styles.css",
   "version.js",
@@ -19,6 +20,7 @@ var SHELL = [
   "en/today.html",
   "en/about.html",
   "en/archive.html",
+  "en/notes.html",
   "en/install.html"
 ];
 

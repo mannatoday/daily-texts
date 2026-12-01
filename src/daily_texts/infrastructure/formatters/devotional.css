@@ -534,15 +534,96 @@ article > h1 + .day-share,
 
 a.cal-day--read {
   font-weight: 500;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--link) 16%, transparent) 92%,
+    transparent 95%
+  );
 }
 
-a.cal-day--read::after {
-  content: "";
-  width: 0.28rem;
-  height: 0.28rem;
-  margin-left: 0.2rem;
-  border-radius: 50%;
-  background: var(--text-soft);
+.cal-hint {
+  margin: -0.75rem auto 1.25rem;
+  max-width: 22rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.notebook-privacy {
+  margin: -0.75rem auto 1.75rem;
+  max-width: 30rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.notebook-empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.notebook-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notebook-list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.notebook-entry {
+  display: block;
+  padding: 1rem 0.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.notebook-entry:hover .notebook-entry__date,
+.notebook-entry:focus-visible .notebook-entry__date {
+  color: var(--link-hover);
+}
+
+.notebook-entry__date {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.notebook-entry__refs {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+.notebook-entry__text {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: calc(1rem * var(--reading-scale, 1));
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.notebook-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.notebook-tools[hidden] {
+  display: none;
+}
+
+.notebook-status {
+  font-size: 0.78rem;
+  color: var(--text-soft);
 }
 
 p.verse {
@@ -788,7 +869,8 @@ h2 + p.reading {
   text-decoration: underline;
 }
 
-.archive-page .archive-page-title {
+.archive-page .archive-page-title,
+.notebook-page .archive-page-title {
   margin: 0 0 1.5rem;
   font-size: clamp(1.25rem, 3.5vw, 1.55rem);
   font-weight: 500;
@@ -1211,6 +1293,10 @@ a.cal-day:focus-visible {
   color: var(--link-hover);
 }
 
+.tab[aria-current="page"] {
+  color: var(--text);
+}
+
 .tab__icon {
   width: 1.5rem;
   height: 1.5rem;
@@ -1370,6 +1456,7 @@ footer.site-foot {
   .day-note,
   .day-amen,
   .practice-streak,
+  .notebook-tools,
   .day-readings__optional,
   .about-blurb .more,
   footer.site-foot {

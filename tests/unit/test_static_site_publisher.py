@@ -113,7 +113,14 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "[閱讀]" in html
     assert 'data-ref=' in html
     assert "首頁" in html
-    assert "archive.html" not in html
+    assert 'href="archive.html"' in html
+    assert 'href="notes.html"' in html
+    assert "默想本" in html
+    notes = (tmp_path / "notes.html").read_text(encoding="utf-8")
+    assert "複製全部默想" in notes
+    assert "只存在這台裝置" in notes
+    assert (tmp_path / "en" / "notes.html").is_file()
+    assert "dailyTexts.noteRefs" in (tmp_path / "practice.js").read_text(encoding="utf-8")
     js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "localStorage" in js
     assert "data-verse" in js

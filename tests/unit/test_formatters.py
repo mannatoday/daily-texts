@@ -118,7 +118,7 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     group_open = out.content.index('class="day-share"')
     group_close = out.content.index("</div>", share_idx)
     assert group_open < prayer_idx < share_idx < group_close < readings_idx
-    assert "archive.html" not in out.content
+    assert 'class="tab" href="archive.html"' in out.content
     assert "<h2>舊約</h2>" in out.content
     assert "<h2>Old Testament</h2>" not in out.content
     assert "prayer-block" in out.content
