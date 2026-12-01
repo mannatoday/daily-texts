@@ -15,11 +15,14 @@ from pathlib import Path
 from daily_texts.domain.church_year import church_day_label_en, church_day_label_zh
 from daily_texts.domain.exceptions import ProviderError
 from daily_texts.domain.models import RawDailyText, Watchword
+from daily_texts.infrastructure.prayers.citation import ADAPTED_CITATION, english_citation
+from daily_texts.infrastructure.prayers.review import HYMN_GENRES, load_rows
 
 _PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 _DAYS_CSV = _PACKAGE_ROOT / "inputs" / "dataset" / "days_2026_q4.csv"
 _LECTIONARY_CSV = _PACKAGE_ROOT / "inputs" / "dataset" / "lectionary_2026_q4.csv"
 _SOURCES_CSV = _PACKAGE_ROOT / "inputs" / "third_text" / "sources.csv"
+_REVIEW_EN_CSV = _PACKAGE_ROOT / "inputs" / "third_text" / "review_en.csv"
 _CJK = re.compile(r"[\u4e00-\u9fff]")
 _CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
 _PAREN = re.compile(r"\s*\([^)]*\)")
@@ -33,10 +36,13 @@ class DatasetProvider:
         days_path: Path | None = None,
         sources_path: Path | None = None,
         lectionary_path: Path | None = None,
+        review_path: Path | None = None,
     ) -> None:
         self._days = _load_csv(days_path or _DAYS_CSV, "date")
         self._sources = _load_csv(sources_path or _SOURCES_CSV, "id")
         self._lectionary = _load_csv(lectionary_path or _LECTIONARY_CSV, "date")
+        review_file = _REVIEW_EN_CSV if review_path is None else review_path
+        self._review_en = load_rows(review_file)
 
     async def fetch(self, target_date: date | None = None) -> RawDailyText:
         day = target_date or date.today()
@@ -70,6 +76,9 @@ class DatasetProvider:
         media_url = (source.get("media_url") if source else "") or ""
         if media_url.strip():
             metadata["prayer_media_url"] = media_url.strip()
+        english = _approved_english(self._review_en.get(day.isoformat()), source_id, source)
+        if english:
+            metadata.update(english)
 
         return RawDailyText(
             date=day,
@@ -107,6 +116,51 @@ def _prayer_citation(source: dict[str, str] | None) -> str:
     if names:
         author = max(names, key=len)
     return f"{author}〈{work}〉"
+
+
+def _approved_english(
+    review: dict[str, str] | None,
+    source_id: str,
+    source: dict[str, str] | None,
+) -> dict[str, str]:
+    """English prayer metadata for an approved row, or nothing.
+
+    Primary wording is read from sources.csv here, so the review table cannot
+    drift away from the source. Adapted wording is the approved draft, and its
+    credit is always the fixed label.
+    """
+    if not review or (review.get("status") or "").strip() != "approved":
+        return {}
+    kind = (review.get("kind") or "").strip()
+    if kind == "primary":
+        if (review.get("third_text_id") or "").strip() not in {"", source_id}:
+            return {}
+        text = ((source or {}).get("text_en_excerpt") or "").strip()
+        if not text or source is None:
+            return {}
+        fields = {
+            "prayer_en_text": text,
+            "prayer_en_citation": english_citation(
+                author=source.get("en_author", ""),
+                work=source.get("en_work", ""),
+                translator=source.get("en_translator", ""),
+            ),
+            "prayer_en_kind": "primary",
+        }
+        media = (source.get("media_url") or "").strip()
+        if media and source.get("genre") in HYMN_GENRES:
+            fields["prayer_en_media_url"] = media
+        return fields
+    if kind == "adapted":
+        text = (review.get("prayer_en") or "").strip()
+        if not text:
+            return {}
+        return {
+            "prayer_en_text": text,
+            "prayer_en_citation": ADAPTED_CITATION,
+            "prayer_en_kind": "adapted",
+        }
+    return {}
 
 
 def _prayer_text(source_id: str, source: dict[str, str] | None) -> tuple[str, str]:

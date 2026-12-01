@@ -65,8 +65,8 @@ date,weekday,track,church_day,ot_ref,nt_ref,third_text_id,plan_year
 2026-12-01,Tue,weekday,,Jeremiah 3:22,Luke 15:10,hc-comethou,2026
 2026-12-02,Wed,weekday,,Isaiah 55:3,Hebrews 2:1,wc-wangmingdao,2026
 2026-12-03,Thu,weekday,,Isaiah 44:21,Romans 4:21,dc-julian,2026
-2026-12-04,Fri,weekday,,"Psalm 107:10,13,15",Luke 1:78-79,wc-wu-ps130,2026
-2026-12-05,Sat,weekday,,Isaiah 44:6,Hebrews 13:8,dc-teresa,2026
+2026-12-04,Fri,weekday,,"Psalm 107:10,13,15",Luke 1:78-79,tx-darkness-light,2026
+2026-12-05,Sat,weekday,,Isaiah 44:6,Hebrews 13:8,dc-teresa-patience,2026
 2026-12-06,Sun,sunday,2. Sonntag im Advent,Psalm 50:23,Colossians 1:12,wc-zhao-hymn,2026
 2026-12-07,Mon,weekday,,Psalm 95:4,Romans 8:21,tx-fathersworld,2026
 2026-12-08,Tue,weekday,,Psalm 96:2,Romans 12:1,tx-surrender,2026
@@ -74,22 +74,22 @@ date,weekday,track,church_day,ot_ref,nt_ref,third_text_id,plan_year
 2026-12-10,Thu,weekday,,Psalm 66:16,Luke 1:48-49,hc-blessed,2026
 2026-12-11,Fri,weekday,,Psalm 139:4,Hebrews 4:13,hh-tersteegen,2026
 2026-12-12,Sat,weekday,,Joel 2:17,Romans 9:4,pl-lords,2026
-2026-12-13,Sun,sunday,3. Sonntag im Advent,Genesis 3:6,1 John 2:17,dc-kempis,2026
-2026-12-14,Mon,weekday,,Ezekiel 13:3,Luke 21:8,wc-wangmingdao,2026
-2026-12-15,Tue,weekday,,Jeremiah 4:14,Luke 11:4,wc-chenchonggui,2026
+2026-12-13,Sun,sunday,3. Sonntag im Advent,Genesis 3:6,1 John 2:17,dc-kempis-vanity,2026
+2026-12-14,Mon,weekday,,Ezekiel 13:3,Luke 21:8,pl-bcp-scripture,2026
+2026-12-15,Tue,weekday,,Jeremiah 4:14,Luke 11:4,pl-ephrem,2026
 2026-12-16,Wed,weekday,,Leviticus 19:17,2 Corinthians 13:11,pl-ubicaritas,2026
-2026-12-17,Thu,weekday,,Hosea 8:12,Romans 15:4,tx-wordofgod,2026
+2026-12-17,Thu,weekday,,Hosea 8:12,Romans 15:4,tx-wordofgod-lantern,2026
 2026-12-18,Fri,weekday,,Psalm 130:1-2,Matthew 15:30,hc-itiswell,2026
 2026-12-19,Sat,weekday,,Jeremiah 10:6,Luke 1:37,tx-crown,2026
-2026-12-20,Sun,sunday,4. Sonntag im Advent,Psalm 46:4-5,Revelation 21:24,tx-foundation,2026
+2026-12-20,Sun,sunday,4. Sonntag im Advent,Psalm 46:4-5,Revelation 21:24,tx-foundation-rest,2026
 2026-12-21,Mon,weekday,,Lamentations 3:58,Acts 7:59,hh-gerhardt,2026
-2026-12-22,Tue,weekday,,Psalm 115:14,Luke 1:42,tx-nowthank,2026
+2026-12-22,Tue,weekday,,Psalm 115:14,Luke 1:42,tx-nowthank-2,2026
 2026-12-23,Wed,weekday,,Genesis 1:27,1 Corinthians 11:11-12,pl-francis,2026
 2026-12-24,Thu,sunday,Heiliger Abend,2 Chronicles 14:10,1 John 4:14,tx-ocome-faithful,2026
 2026-12-25,Fri,sunday,Weihnachtsfest,Psalm 119:105,Luke 2:15,tx-silentnight,2026
 2026-12-26,Sat,sunday,2. Weihnachtstag,Jeremiah 1:12,Galatians 4:4-5,hh-luther-vomhimmel,2026
 2026-12-27,Sun,sunday,1. Sonntag nach Weihnachten,Psalm 32:1,Ephesians 1:7,hh-zinzendorf,2026
-2026-12-28,Mon,weekday,,Ruth 2:4,Ephesians 6:23,pl-luther,2026
+2026-12-28,Mon,weekday,,Ruth 2:4,Ephesians 6:23,pl-luther-evening,2026
 2026-12-29,Tue,weekday,,Psalm 69:5,John 21:17,dc-augustine,2026
-2026-12-30,Wed,weekday,,Exodus 23:7,Philippians 4:8,wc-yangshaotang,2026
+2026-12-30,Wed,weekday,,Exodus 23:7,Philippians 4:8,wc-yang-worker2,2026
 2026-12-31,Thu,sunday,Altjahresabend,Deuteronomy 8:6,Matthew 12:50,tx-trustobey,2026

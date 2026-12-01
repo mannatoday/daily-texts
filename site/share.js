@@ -75,6 +75,15 @@
         lines.push("New Testament" + (ntRef ? " (" + ntRef + ")" : ""));
         lines.push(ntText);
       }
+      var prayerEn = ((day && day.prayer_en) || "").trim();
+      if (prayerEn) {
+        if (lines.length) lines.push("");
+        lines.push("Prayer");
+        lines.push(prayerEn);
+        var sourceEn = document.querySelector(".prayer-source");
+        var citeEn = sourceEn && (sourceEn.textContent || "").trim();
+        if (citeEn) lines.push(citeEn);
+      }
     } else {
       if (otText) {
         lines.push("舊約" + (otRef ? "（" + otRef + "）" : ""));

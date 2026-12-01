@@ -1401,7 +1401,7 @@ self.addEventListener("fetch", function (event) {
 """
 
 # Opens the system share sheet (LINE, Messages, WhatsApp, Mail, …) with the
-# day's two watchwords, the Chinese prayer when showing Chinese, and a dated URL.
+# day's two watchwords, the prayer for the page language, and a dated URL.
 # Desktop browsers without Web Share copy the same text instead.
 _SHARE_JS = """\
 (function () {
@@ -1480,6 +1480,15 @@ _SHARE_JS = """\
         if (lines.length) lines.push("");
         lines.push("New Testament" + (ntRef ? " (" + ntRef + ")" : ""));
         lines.push(ntText);
+      }
+      var prayerEn = ((day && day.prayer_en) || "").trim();
+      if (prayerEn) {
+        if (lines.length) lines.push("");
+        lines.push("Prayer");
+        lines.push(prayerEn);
+        var sourceEn = document.querySelector(".prayer-source");
+        var citeEn = sourceEn && (sourceEn.textContent || "").trim();
+        if (citeEn) lines.push(citeEn);
       }
     } else {
       if (otText) {
@@ -1903,6 +1912,7 @@ _ABOUT_BODY_EN = """\
       <h2>The prayer</h2>
       <p>In Chinese, “今日禱文” is that short prayer. It answers the day’s two texts and turns the reader toward speaking to God. It is one hymn stanza or a short prayer, with the author and the work named at the end.</p>
       <p>The prayer is chosen for those two texts and draws on Chinese hymns, liturgy, and devotional writing, together with historic Chinese hymnals and books of common prayer.</p>
+      <p>On the English page the prayer appears once it has been approved. A public-domain text is named with its author. A prayer written for the day is labeled “Adapted prayer,” and no person is named.</p>
 
       <h2>Readings</h2>
       <p>On the page these are the Readings. The Psalms, the Old Testament, and the New Testament each continue in their own order.</p>

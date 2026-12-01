@@ -48,6 +48,7 @@ def day_payload(content: LocalizedDailyText) -> dict:
         "ot": watchword_payload(content.ot),
         "nt": watchword_payload(content.nt),
         "prayer": content.prayer_zh,
+        "prayer_en": str(content.metadata.get("prayer_en_text") or "").strip(),
         "readings": [
             {"reference": en, "reference_zh": zh} for zh, en in lectionary_entries(content)
         ],

@@ -480,20 +480,39 @@ class HtmlFormatter:
                 f"    {_ref_line(content.week_watchword, lang=page_lang, site_mode=site_mode)}\n"
             )
 
-        # English has no separate prayer text. The Chinese page shows the prayer;
-        # the English page leaves it out, matching the previous client-side hide.
-        show_prayer = page_lang != "en"
-        prayer_block = ""
-        if show_prayer:
+        # Chinese always shows its prayer. English shows one only after approval.
+        if page_lang == "en":
+            prayer_body = str(content.metadata.get("prayer_en_text") or "").strip()
+            show_prayer = bool(prayer_body)
+            citation = str(content.metadata.get("prayer_en_citation") or "").strip()
+            # The listen link is for a primary hymn, not an adapted prayer.
+            kind = str(content.metadata.get("prayer_en_kind") or "").strip()
+            media_url = (
+                str(content.metadata.get("prayer_en_media_url") or "").strip()
+                if kind == "primary"
+                else ""
+            )
+        else:
+            prayer_body = content.prayer_zh
+            show_prayer = True
             citation = prayer_citation(content)
             media_url = prayer_media_url(content)
+        prayer_block = ""
+        if show_prayer:
             listen_link = ""
             if media_url:
-                listen_link = (
-                    f' <a class="prayer-listen" href="{escape(media_url, quote=True)}"'
-                    ' target="_blank" rel="noopener noreferrer"'
-                    ' aria-label="在 YouTube 聆聽這首詩歌">&#9834; 聆聽詩歌</a>'
-                )
+                if page_lang == "en":
+                    listen_link = (
+                        f' <a class="prayer-listen" href="{escape(media_url, quote=True)}"'
+                        ' target="_blank" rel="noopener noreferrer"'
+                        ' aria-label="Listen to this hymn on YouTube">&#9834; Listen</a>'
+                    )
+                else:
+                    listen_link = (
+                        f' <a class="prayer-listen" href="{escape(media_url, quote=True)}"'
+                        ' target="_blank" rel="noopener noreferrer"'
+                        ' aria-label="在 YouTube 聆聽這首詩歌">&#9834; 聆聽詩歌</a>'
+                    )
             citation_block = (
                 f'    <p class="prayer-source">— {escape(citation)}{listen_link}</p>\n'
                 if citation
@@ -501,7 +520,7 @@ class HtmlFormatter:
             )
             prayer_inner = (
                 f"{_heading('今日禱文', 'Prayer', lang=page_lang, site_mode=site_mode)}"
-                f'    <p class="prayer">{escape(content.prayer_zh)}</p>\n'
+                f'    <p class="prayer">{escape(prayer_body)}</p>\n'
                 f"{citation_block}"
             )
             if site_mode:
