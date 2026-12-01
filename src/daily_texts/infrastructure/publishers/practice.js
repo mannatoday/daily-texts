@@ -3,7 +3,6 @@
 
   var READ_KEY = "dailyTexts.daysRead";
   var NOTE_KEY = "dailyTexts.notes";
-  var STEP_KEY = "dailyTexts.steps";
   var REF_KEY = "dailyTexts.noteRefs";
 
   function english() {
@@ -67,19 +66,6 @@
     return "連續 " + count + " 天";
   }
 
-  function stepsFor(date) {
-    var steps = readMap(STEP_KEY)[date] || {};
-    return { read: !!steps.read, note: !!steps.note, pray: !!steps.pray };
-  }
-
-  function setStep(date, name, on) {
-    var all = readMap(STEP_KEY);
-    var steps = all[date] || {};
-    steps[name] = !!on;
-    all[date] = steps;
-    writeMap(STEP_KEY, all);
-  }
-
   function button(className, label) {
     var el = document.createElement("button");
     el.type = "button";
@@ -88,46 +74,25 @@
     return el;
   }
 
-  function paintSteps(list, steps) {
-    var names = ["read", "note", "pray"];
-    var current = "read";
-    if (steps.read) current = "note";
-    if (steps.note) current = "pray";
-    Array.prototype.forEach.call(list.children, function (item, index) {
-      var el = item.firstChild;
-      var on = !!steps[names[index]];
-      el.setAttribute("aria-pressed", on ? "true" : "false");
-      if (!steps.pray && names[index] === current) el.setAttribute("aria-current", "step");
-      else el.removeAttribute("aria-current");
-    });
+  function lamp(heading) {
+    if (!heading) return null;
+    var el = document.createElement("span");
+    el.className = "practice-lamp";
+    el.setAttribute("aria-hidden", "true");
+    heading.insertBefore(el, heading.firstChild);
+    return el;
+  }
+
+  function hasText(value) {
+    return !!String(value || "").replace(/\s+/g, "");
   }
 
   function mountDay(date) {
     var article = document.querySelector("article");
     var share = document.querySelector(".day-share");
-    if (!article || !share || document.querySelector(".day-steps")) return;
+    if (!article || !share || document.querySelector(".day-note")) return;
     var en = english();
-
-    var list = document.createElement("ol");
-    list.className = "day-steps";
-    (en ? ["Read", "Reflect", "Pray"] : ["讀經", "默想", "禱告"]).forEach(function (label) {
-      var item = document.createElement("li");
-      item.appendChild(button("day-steps__btn", label));
-      list.appendChild(item);
-    });
-    var nav = document.querySelector(".day-nav--date");
-    if (nav) nav.insertAdjacentElement("afterend", list);
-    else article.insertBefore(list, article.firstChild);
-
-    var streakLine = document.createElement("p");
-    streakLine.className = "practice-streak";
-    streakLine.hidden = true;
-    list.insertAdjacentElement("afterend", streakLine);
-
     var refs = share.querySelectorAll("p.ref");
-    var anchor = refs.length ? refs[refs.length - 1] : share;
-    var readBtn = button("day-flow-btn", "");
-    anchor.insertAdjacentElement("afterend", readBtn);
 
     var note = document.createElement("section");
     note.className = "day-note";
@@ -139,29 +104,41 @@
     area.value = readMap(NOTE_KEY)[date] || "";
     area.setAttribute(
       "placeholder",
-      en ? "A sentence is enough. It stays on this device." : "寫一句就好，只留在這台裝置。"
+      en ? "A sentence is enough." : "寫一句就好。"
     );
+    area.setAttribute("aria-label", en ? "A note" : "默想");
     var hint = document.createElement("p");
     hint.className = "day-note__hint";
     hint.textContent = en
-      ? "Only you can read this, on this device."
-      : "寫下的字只留在這台裝置，只有你看得到。";
-    var saveBtn = button("day-flow-btn", "");
+      ? "Saved as you type, on this device only. Only you can read it."
+      : "寫下就自動存好，只留在這台裝置，只有你看得到。";
     note.appendChild(noteLabel);
     note.appendChild(area);
     note.appendChild(hint);
-    note.appendChild(saveBtn);
 
     var prayer = share.querySelector(".prayer-block");
+    var shareBar = share.querySelector(".share-bar");
     if (prayer) prayer.parentNode.insertBefore(note, prayer);
-    else readBtn.insertAdjacentElement("afterend", note);
+    else if (shareBar) shareBar.parentNode.insertBefore(note, shareBar);
+    else share.appendChild(note);
 
-    var amenWrap = document.createElement("div");
-    amenWrap.className = "day-amen";
-    var amenBtn = button("day-flow-btn", "");
-    amenWrap.appendChild(amenBtn);
-    if (prayer) prayer.insertAdjacentElement("afterend", amenWrap);
-    else note.insertAdjacentElement("afterend", amenWrap);
+    var noteLamp = lamp(noteLabel);
+    var prayLamp = lamp(prayer ? prayer.querySelector("h2") : null);
+
+    var amenBtn = button("amen-btn", en ? "Amen" : "阿們");
+    var streakLine = document.createElement("span");
+    streakLine.className = "practice-streak";
+    streakLine.hidden = true;
+    if (shareBar) {
+      shareBar.insertBefore(amenBtn, shareBar.firstChild);
+      amenBtn.insertAdjacentElement("afterend", streakLine);
+    } else {
+      var bar = document.createElement("div");
+      bar.className = "share-bar";
+      bar.appendChild(amenBtn);
+      bar.appendChild(streakLine);
+      share.appendChild(bar);
+    }
 
     var readingsHead = null;
     Array.prototype.forEach.call(article.querySelectorAll("h2"), function (heading) {
@@ -177,79 +154,45 @@
       }
       var block = document.createElement("section");
       block.className = "day-readings";
-      var optional = document.createElement("p");
+      var optional = document.createElement("span");
       optional.className = "day-readings__optional";
       optional.textContent = en ? "Optional" : "選做";
+      readingsHead.appendChild(optional);
       share.insertAdjacentElement("afterend", block);
-      block.appendChild(optional);
       nodes.forEach(function (node) { block.appendChild(node); });
     }
 
-    function refresh() {
-      var steps = stepsFor(date);
-      paintSteps(list, steps);
-      readBtn.textContent = steps.read
-        ? (en ? "Read" : "已讀")
-        : (en ? "I've read these" : "這兩節讀完了");
-      readBtn.setAttribute("aria-pressed", steps.read ? "true" : "false");
-      saveBtn.textContent = steps.note ? (en ? "Saved" : "已記下") : (en ? "Save" : "記下");
-      saveBtn.setAttribute("aria-pressed", steps.note ? "true" : "false");
-      amenBtn.textContent = steps.pray ? (en ? "Finished" : "今日已讀") : (en ? "Amen" : "阿們");
-      amenBtn.setAttribute("aria-pressed", steps.pray ? "true" : "false");
-      var count = streak(readMap(READ_KEY));
-      streakLine.textContent = streakLabel(count);
-      streakLine.hidden = !count;
-    }
-
-    function go(target) {
-      if (target && target.scrollIntoView) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    list.children[0].firstChild.addEventListener("click", function () { go(share); });
-    list.children[1].firstChild.addEventListener("click", function () { go(note); });
-    list.children[2].firstChild.addEventListener("click", function () { go(prayer || amenWrap); });
-
-    readBtn.addEventListener("click", function () {
-      setStep(date, "read", true);
-      refresh();
-      go(note);
-    });
     var refText = Array.prototype.map.call(refs, function (ref) {
       return (ref.textContent || "").replace(/^[\s—-]+|\s+$/g, "");
     }).join(" · ");
 
-    function keepRefs() {
-      if (!refText) return;
-      var all = readMap(REF_KEY);
-      all[date] = refText;
-      writeMap(REF_KEY, all);
+    function refresh() {
+      var done = !!readMap(READ_KEY)[date];
+      if (noteLamp) noteLamp.classList.toggle("is-lit", hasText(area.value));
+      if (prayLamp) prayLamp.classList.toggle("is-lit", done);
+      amenBtn.setAttribute("aria-pressed", done ? "true" : "false");
+      var count = done ? streak(readMap(READ_KEY)) : 0;
+      streakLine.textContent = streakLabel(count);
+      streakLine.hidden = !count;
     }
 
-    saveBtn.addEventListener("click", function () {
-      var all = readMap(NOTE_KEY);
-      var text = area.value.replace(/^\s+|\s+$/g, "");
-      if (text) all[date] = text;
-      else delete all[date];
-      writeMap(NOTE_KEY, all);
-      keepRefs();
-      setStep(date, "note", true);
-      refresh();
-    });
     area.addEventListener("input", function () {
       var all = readMap(NOTE_KEY);
-      all[date] = area.value;
+      if (hasText(area.value)) all[date] = area.value;
+      else delete all[date];
       writeMap(NOTE_KEY, all);
-      keepRefs();
+      if (refText) {
+        var saved = readMap(REF_KEY);
+        saved[date] = refText;
+        writeMap(REF_KEY, saved);
+      }
+      refresh();
     });
     amenBtn.addEventListener("click", function () {
       var days = readMap(READ_KEY);
-      days[date] = date;
+      if (days[date]) delete days[date];
+      else days[date] = date;
       writeMap(READ_KEY, days);
-      setStep(date, "read", true);
-      setStep(date, "pray", true);
-      if (area.value.replace(/^\s+|\s+$/g, "")) setStep(date, "note", true);
       refresh();
       markCalendar();
     });
