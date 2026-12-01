@@ -467,12 +467,12 @@ class StaticSitePublisher:
                     for text, ref in verses
                 )
                 verse_html = f"\n{verse_html}\n"
-            more = ui(lang, "禱文與經文選讀", "Prayer and readings")
+            more = ui(lang, "開始今日靈修", "Begin today's devotion")
             body = (
                 f'    <section class="today-open">\n'
                 f'    <p class="today-open__date">{latest_label}</p>'
                 f"{verse_html}"
-                f'    <p class="today-open__more"><a href="today.html">{more}</a></p>\n'
+                f'    <p class="today-open__more"><a class="today-open__go" href="today.html">{more}</a></p>\n'
                 f"    </section>\n"
                 f'    <h2 class="archive-title">{ui(lang, "最近三天", "Recent days")}</h2>\n'
                 f'    <ul class="archive-list">\n{items}\n    </ul>\n'
@@ -832,7 +832,7 @@ def _shell_page(
     brand = ""
     if not top_nav and filename == "index.html":
         brand = f"""    <h1 class="brand">{ui(lang, "摩拉維亞每日箴言", "Moravian Daily Texts")}</h1>
-    <p class="subtitle">{ui(lang, "Moravian Daily Texts • 中文版", "Moravian Daily Texts • English")}</p>
+    <p class="subtitle">{ui(lang, "Moravian Daily Texts · 中文整理", "Unofficial English edition")}</p>
     <p class="lede">{ui(lang, "以神的話開始每一天", "Begin each day with the Word of God")}</p>
 """
     blurb = ""
@@ -1522,6 +1522,12 @@ _SHARE_JS = """\
     return lines.join("\\n");
   }
 
+  function shareCredit(english) {
+    return english
+      ? "— Moravian Daily Texts · mannatoday.github.io/daily-texts"
+      : "— 摩拉維亞每日箴言 · mannatoday.github.io/daily-texts";
+  }
+
   function showStatus(message) {
     var status = document.getElementById("share-status");
     if (!status) return;
@@ -1579,8 +1585,10 @@ _SHARE_JS = """\
       var url = pageUrl(day);
       var title = shareTitle(day, english);
       var body = shareText(day, english);
-      var text = body ? body + "\\n\\n" + url : url;
-      var payload = { title: title, text: body, url: url };
+      var credit = shareCredit(english);
+      var shared = body ? body + "\\n\\n" + credit : credit;
+      var text = (body ? body + "\\n\\n" : "") + url + "\\n" + credit;
+      var payload = { title: title, text: shared, url: url };
 
       if (typeof navigator.share === "function") {
         navigator.share(payload).then(function () {
