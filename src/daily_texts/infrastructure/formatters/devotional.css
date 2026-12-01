@@ -16,6 +16,13 @@
   src: url("fonts/noto-serif-tc-500.woff2") format("woff2");
 }
 
+/* Noto Serif TC draws curly quotes full-width; English text needs Latin ones. */
+@font-face {
+  font-family: "Latin Quotes";
+  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
+  unicode-range: U+2018-201F, U+2026;
+}
+
 :root {
   --bg: #f7f6f2;
   --surface: #fffcf7;
@@ -582,6 +589,10 @@ article > h1 + .day-share,
 .day-steps__arrow {
   letter-spacing: 0;
   color: var(--text-soft);
+}
+
+html[lang="en"] {
+  --font-serif: "Latin Quotes", "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Georgia", serif;
 }
 
 html[lang="en"] article h2 {
@@ -1627,7 +1638,24 @@ a.cal-day--mark {
 }
 
 .tab[aria-current="page"] {
+  position: relative;
   color: var(--text);
+  font-weight: 600;
+}
+
+.tab[aria-current="page"] .tab__icon {
+  color: var(--lamp);
+}
+
+.tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28%;
+  right: 28%;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--lamp);
 }
 
 .tab__icon {
@@ -1686,6 +1714,18 @@ a.cal-day--mark {
 
   .tab__icon {
     display: none;
+  }
+
+  .tab[aria-current="page"] {
+    color: var(--text);
+  }
+
+  .tab[aria-current="page"]::before {
+    top: auto;
+    bottom: 0.2rem;
+    left: 0;
+    right: 0;
+    border-radius: 2px;
   }
 }
 

@@ -644,8 +644,16 @@
 
   function markTab() {
     var file = window.location.pathname.split("/").pop() || "index.html";
+    var date = pageDate();
+    var active = file;
+    if (date && file !== "today.html") {
+      active = date === iso(new Date()) ? "today.html" : "archive.html";
+    } else if (file === "index.html" || file === "install.html") {
+      active = "about.html";
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".tabbar .tab"), function (tab) {
-      if (tab.getAttribute("href") === file) tab.setAttribute("aria-current", "page");
+      if (tab.getAttribute("href") === active) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
     });
   }
 

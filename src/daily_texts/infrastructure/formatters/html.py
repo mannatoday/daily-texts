@@ -287,12 +287,6 @@ _ICON_TODAY = (
     '<path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2'
     'M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>'
 )
-_ICON_HOME = (
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-    'stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M4 11.2 12 4.5l8 6.7"/>'
-    '<path d="M7 10.2V19.5h10V10.2"/></svg>'
-)
 _ICON_CALENDAR = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
     'stroke-linecap="round" stroke-linejoin="round">'
@@ -305,10 +299,10 @@ _ICON_NOTEBOOK = (
     '<path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/>'
     '<path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg>'
 )
-_ICON_ABOUT = (
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-    'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'
-    '<path d="M12 11v5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>'
+_ICON_MORE = (
+    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none">'
+    '<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/>'
+    '<circle cx="18.5" cy="12" r="1.6"/></svg>'
 )
 def _tab(href: str, lang: str, zh: str, en: str, icon: str) -> str:
     return (
@@ -326,8 +320,7 @@ def tabbar_html(lang: str) -> str:
         + _tab("today.html", lang, "今日", "Today", _ICON_TODAY)
         + _tab("archive.html", lang, "日曆", "Calendar", _ICON_CALENDAR)
         + _tab("notes.html", lang, "默想本", "Notes", _ICON_NOTEBOOK)
-        + _tab("index.html", lang, "首頁", "Home", _ICON_HOME)
-        + _tab("about.html", lang, "關於", "About", _ICON_ABOUT)
+        + _tab("about.html", lang, "更多", "More", _ICON_MORE)
         + "  </nav>\n"
     )
 
@@ -344,6 +337,23 @@ LOSUNGEN_ATTRIBUTION_HTML = (
     "</a>"
     "</p>"
 )
+
+LOSUNGEN_ATTRIBUTION_EN_HTML = (
+    '<p class="foot-attribution">'
+    "© "
+    '<a href="https://www.herrnhuter.de/" rel="noopener noreferrer" lang="de">'
+    "Evangelische Brüder-Unität – Herrnhuter Brüdergemeine"
+    "</a>"
+    " · "
+    '<a href="https://www.losungen.de/" rel="noopener noreferrer">'
+    "More information at losungen.de"
+    "</a>"
+    "</p>"
+)
+
+
+def losungen_attribution_html(lang: str) -> str:
+    return LOSUNGEN_ATTRIBUTION_EN_HTML if lang == "en" else LOSUNGEN_ATTRIBUTION_HTML
 
 
 @lru_cache(maxsize=1)
@@ -801,7 +811,7 @@ def _site_footer(*, site_mode: bool, lang: str = "zh") -> str:
     credit = ui(lang, "摩拉維亞每日箴言 · 中文整理", "Moravian Daily Texts")
     return f"""  <footer class="site-foot">
     <p class="foot-credit">{credit}</p>
-    {LOSUNGEN_ATTRIBUTION_HTML}
+    {losungen_attribution_html(lang)}
     <p id="version-notice" class="version-notice" hidden>{notice}</p>
   </footer>
 {tabbar_html(lang)}"""
