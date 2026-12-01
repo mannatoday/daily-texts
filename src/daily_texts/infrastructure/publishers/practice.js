@@ -1,9 +1,16 @@
 (function () {
   "use strict";
 
+  // install.js also loads this file. The flag stops a second copy from running.
+  if (window.__dailyTextsPracticeStarted) return;
+  window.__dailyTextsPracticeStarted = true;
+  window.__dailyTextsPractice = true;
+
   var READ_KEY = "dailyTexts.daysRead";
   var NOTE_KEY = "dailyTexts.notes";
   var REF_KEY = "dailyTexts.noteRefs";
+  var UPDATED_KEY = "dailyTexts.noteUpdated";
+  var NOTE_LIMIT = 800;
 
   function english() {
     return document.documentElement.getAttribute("data-page-lang") === "en";
@@ -157,7 +164,7 @@
     noteLabel.textContent = en ? "Reflect" : "默想";
     var area = document.createElement("textarea");
     area.rows = 4;
-    area.maxLength = 800;
+    area.maxLength = NOTE_LIMIT;
     area.value = readMap(NOTE_KEY)[date] || "";
     area.setAttribute(
       "placeholder",
@@ -316,14 +323,17 @@
       if (!noteDirty) return;
       var all = readMap(NOTE_KEY);
       var refs = readMap(REF_KEY);
+      var times = readMap(UPDATED_KEY);
       if (hasText(area.value)) {
-        all[date] = area.value;
+        all[date] = area.value.slice(0, NOTE_LIMIT);
+        times[date] = new Date().toISOString();
         if (refText) refs[date] = refText;
       } else {
         delete all[date];
         delete refs[date];
+        delete times[date];
       }
-      var ok = writeMap(NOTE_KEY, all) && writeMap(REF_KEY, refs);
+      var ok = writeMap(NOTE_KEY, all) && writeMap(REF_KEY, refs) && writeMap(UPDATED_KEY, times);
       noteDirty = !ok;
       setSaveStatus(ok);
     }
@@ -490,6 +500,17 @@
   }
 
   var BACKUP_KIND = "daily-texts-practice";
+  var BACKUP_VERSION = 2;
+
+  function cleanNote(value) {
+    return String(value || "").replace(/^\s+|\s+$/g, "").slice(0, NOTE_LIMIT);
+  }
+
+  function timeOf(value) {
+    if (typeof value !== "string" || !value) return null;
+    var parsed = Date.parse(value);
+    return parsed === parsed ? parsed : null;
+  }
 
   function dateMap(value) {
     var out = {};
@@ -503,22 +524,97 @@
   function backupObject() {
     return {
       kind: BACKUP_KIND,
-      version: 1,
+      version: BACKUP_VERSION,
       notes: readMap(NOTE_KEY),
+      noteUpdated: readMap(UPDATED_KEY),
       noteRefs: readMap(REF_KEY),
       daysRead: readMap(READ_KEY),
     };
   }
 
-  function importBackup(data) {
-    if (!data || data.kind !== BACKUP_KIND) return false;
+  // Version 1 backups have no timestamps. A note is updated only when the
+  // backup is newer than the one on this device. An empty note never replaces
+  // one that has text, and a note with no time is left as it is.
+  function importPlan(data) {
+    if (!data || typeof data !== "object" || data.kind !== BACKUP_KIND) return { error: "format" };
+    if (data.version !== 1 && data.version !== 2) return { error: "version" };
+    var incomingNotes = dateMap(data.notes);
+    var incomingTimes = data.version === 2 ? dateMap(data.noteUpdated) : {};
+    var incomingRefs = dateMap(data.noteRefs);
+    var incomingDays = dateMap(data.daysRead);
     var notes = readMap(NOTE_KEY);
+    var times = readMap(UPDATED_KEY);
     var refs = readMap(REF_KEY);
     var days = readMap(READ_KEY);
-    Object.keys(dateMap(data.notes)).forEach(function (key) { notes[key] = data.notes[key]; });
-    Object.keys(dateMap(data.noteRefs)).forEach(function (key) { refs[key] = data.noteRefs[key]; });
-    Object.keys(dateMap(data.daysRead)).forEach(function (key) { days[key] = data.daysRead[key]; });
-    return writeMap(NOTE_KEY, notes) && writeMap(REF_KEY, refs) && writeMap(READ_KEY, days);
+    var nextNotes = Object.assign({}, notes);
+    var nextTimes = Object.assign({}, times);
+    var nextRefs = Object.assign({}, refs);
+    var nextDays = Object.assign({}, days);
+    var added = 0;
+    var updated = 0;
+    var kept = 0;
+    var readDays = 0;
+    Object.keys(incomingNotes).forEach(function (key) {
+      var text = cleanNote(incomingNotes[key]);
+      if (!text) return;
+      var local = cleanNote(notes[key]);
+      var backupTime = timeOf(incomingTimes[key]);
+      var localTime = timeOf(times[key]);
+      if (!local) {
+        nextNotes[key] = text;
+        nextTimes[key] = backupTime !== null ? incomingTimes[key] : new Date().toISOString();
+        if (cleanNote(incomingRefs[key])) nextRefs[key] = String(incomingRefs[key]).replace(/^\s+|\s+$/g, "");
+        added++;
+        return;
+      }
+      if (local === text) return;
+      if (backupTime !== null && localTime !== null && backupTime > localTime) {
+        nextNotes[key] = text;
+        nextTimes[key] = incomingTimes[key];
+        if (cleanNote(incomingRefs[key])) nextRefs[key] = String(incomingRefs[key]).replace(/^\s+|\s+$/g, "");
+        updated++;
+        return;
+      }
+      kept++;
+    });
+    Object.keys(incomingDays).forEach(function (key) {
+      if (!String(incomingDays[key] || "").replace(/\s+/g, "") || nextDays[key]) return;
+      nextDays[key] = incomingDays[key];
+      readDays++;
+    });
+    return {
+      added: added,
+      updated: updated,
+      kept: kept,
+      readDays: readDays,
+      notes: nextNotes,
+      times: nextTimes,
+      refs: nextRefs,
+      days: nextDays,
+    };
+  }
+
+  function confirmImport(en, plan) {
+    if (!plan.added && !plan.updated && plan.readDays) {
+      return en
+        ? "No note changes. Merge the days you've read?"
+        : "筆記沒有變動，會合併讀經紀錄。要匯入嗎？";
+    }
+    if (en) {
+      var line = "Add " + plan.added + ", update " + plan.updated + ".";
+      if (plan.kept) line += " Keep " + plan.kept + " already on this device.";
+      return line + " Import?";
+    }
+    var line = "新增 " + plan.added + " 則、更新 " + plan.updated + " 則。";
+    if (plan.kept) line += "另外 " + plan.kept + " 則留著這台裝置上的。";
+    return line + "要匯入嗎？";
+  }
+
+  function applyImport(plan) {
+    return writeMap(NOTE_KEY, plan.notes)
+      && writeMap(REF_KEY, plan.refs)
+      && writeMap(UPDATED_KEY, plan.times)
+      && writeMap(READ_KEY, plan.days);
   }
 
   function downloadBackup() {
@@ -621,19 +717,49 @@
     if (exportBtn) exportBtn.addEventListener("click", downloadBackup);
     var file = tools.querySelector(".notebook-file");
     if (!file) return;
+    function say(text) {
+      if (status) status.textContent = text;
+    }
     file.addEventListener("change", function () {
       var chosen = file.files && file.files[0];
       file.value = "";
       if (!chosen) return;
       var reader = new FileReader();
+      reader.onerror = function () {
+        say(en ? "Couldn't read that file." : "讀不到這個檔案。");
+      };
       reader.onload = function () {
         var data = null;
-        try { data = JSON.parse(String(reader.result || "")); } catch (err) {}
-        if (!importBackup(data)) {
-          status.textContent = en ? "This isn't a backup file." : "這不是備份檔。";
+        try { data = JSON.parse(String(reader.result || "")); } catch (err) {
+          say(en ? "This isn't a backup file." : "這不是備份檔。");
           return;
         }
-        status.textContent = en ? "Imported." : "已匯入。";
+        var plan = importPlan(data);
+        if (plan.error === "version") {
+          say(en ? "This backup version isn't supported." : "這份備份的版本不支援。");
+          return;
+        }
+        if (plan.error) {
+          say(en ? "This isn't a backup file." : "這不是備份檔。");
+          return;
+        }
+        if (!plan.added && !plan.updated && !plan.readDays) {
+          say(plan.kept
+            ? (en
+              ? "Nothing new to import. The notes on this device were kept."
+              : "沒有要匯入的新內容。這台裝置上的筆記已保留。")
+            : (en ? "Nothing new to import." : "沒有要匯入的新內容。"));
+          return;
+        }
+        if (!window.confirm(confirmImport(en, plan))) {
+          say(en ? "Not imported." : "沒有匯入。");
+          return;
+        }
+        if (!applyImport(plan)) {
+          say(en ? "Couldn't save. Storage may be full." : "沒存成，儲存空間可能滿了。");
+          return;
+        }
+        say(en ? "Imported." : "已匯入。");
         renderNotebook();
         markCalendar();
         markHome();
