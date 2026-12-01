@@ -125,12 +125,15 @@
     </nav>
     <main id="main">
     <h1 class="archive-page-title">默想本</h1>
-    <p class="notebook-privacy">這些默想只存在這台裝置的瀏覽器裡，只有你看得到。換手機或清除瀏覽器資料後就看不到了，建議偶爾按「複製全部默想」，貼到自己的備忘錄保存。</p>
+    <p class="notebook-privacy">這些默想和讀經紀錄只存在這台裝置的瀏覽器裡，只有你看得到。換手機或清除資料後就沒了，按「匯出備份」存成檔案，以後可以匯入。</p>
     <section class="notebook" aria-live="polite">
       <p class="notebook-empty">還沒有寫下的默想。在每日頁的「默想」寫一句，就會收在這裡。</p>
     </section>
-    <div class="notebook-tools" hidden>
-      <button type="button" class="day-flow-btn notebook-copy">複製全部默想</button>
+    <p class="notebook-keep" hidden>加到主畫面，默想才比較不會被 Safari 清掉。<a href="install.html">怎麼加</a></p>
+    <div class="notebook-tools">
+      <button type="button" class="day-flow-btn notebook-copy" hidden>複製全部默想</button>
+      <button type="button" class="day-flow-btn notebook-export">匯出備份</button>
+      <label class="day-flow-btn notebook-import">匯入備份<input class="notebook-file" type="file" accept="application/json,.json"></label>
       <span class="notebook-status" role="status"></span>
     </div>
     </main>

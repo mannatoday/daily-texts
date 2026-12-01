@@ -125,12 +125,15 @@
     </nav>
     <main id="main">
     <h1 class="archive-page-title">Notes</h1>
-    <p class="notebook-privacy">These notes live only in this browser, on this device. Only you can read them. They are lost if you change phones or clear browser data, so copy them now and then into your own notes.</p>
+    <p class="notebook-privacy">These notes and the days you have read live only in this browser. Export a backup file so you can bring them back after a new phone or a cleared browser.</p>
     <section class="notebook" aria-live="polite">
       <p class="notebook-empty">No notes yet. Write a line under “A note” on any day, and it is kept here.</p>
     </section>
-    <div class="notebook-tools" hidden>
-      <button type="button" class="day-flow-btn notebook-copy">Copy all notes</button>
+    <p class="notebook-keep" hidden>Add this to the Home Screen so Safari is less likely to clear your notes. <a href="install.html">How</a></p>
+    <div class="notebook-tools">
+      <button type="button" class="day-flow-btn notebook-copy" hidden>Copy all notes</button>
+      <button type="button" class="day-flow-btn notebook-export">Export backup</button>
+      <label class="day-flow-btn notebook-import">Import backup<input class="notebook-file" type="file" accept="application/json,.json"></label>
       <span class="notebook-status" role="status"></span>
     </div>
     </main>
