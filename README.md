@@ -155,6 +155,12 @@ git push origin master
 站點說明：[`site/README.md`](site/README.md)  
 公開網址範例：`https://mannatoday.github.io/daily-texts/`
 
+### 自己的裝置不計入統計
+
+公開站以 Google Analytics（`G-KK8K4PQW21`）計算匿名使用次數：頁面瀏覽，以及完成當天、存下默想、匯出備份、打開日曆、切換語言或譯本、分享。默想內容不會送出。
+
+在自己的手機或電腦上，打開任一頁並在網址加上 `?notrack=1`，例如 `https://mannatoday.github.io/daily-texts/?notrack=1`。這台瀏覽器會記住，之後不再載入統計，頁面上會短暫顯示已停止。要恢復，打開任一頁加上 `?notrack=0`。
+
 ## 設定重點
 
 完整變數見 [`.env.example`](.env.example)。

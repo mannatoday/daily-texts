@@ -1,23 +1,63 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-page-lang="zh" data-href-zh="index.html" data-href-en="en/index.html">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21"></script>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
 <script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  (function () {
-    var config = {};
-    try {
-      var key = "dailyTexts.internal";
-      var flag = new URLSearchParams(window.location.search).get("internal");
-      if (flag === "1") window.localStorage.setItem(key, "1");
-      if (flag === "0") window.localStorage.removeItem(key);
-      if (window.localStorage.getItem(key) === "1") config.traffic_type = "internal";
-    } catch (err) {}
-    gtag('config', 'G-KK8K4PQW21', config);
-  })();
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
 </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
