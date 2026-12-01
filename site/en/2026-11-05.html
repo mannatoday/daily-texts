@@ -199,12 +199,58 @@
   <p class="ref">— John 10:28</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A145-152&amp;version=NIV" data-ref="Psalm 119:145-152" data-label-zh="詩篇 119:145–152" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 119:145-152"><span class="reading__ref">Psalm 119:145-152</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-05","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 5 日（星期四）","date_title_en":"Thursday, November 5, 2026","week_watchword":null,"ot":{"reference":"Micah 5:3","reference_zh":"彌迦書 5:3","translations":{"CUV":"耶和華必將以色列人交付敵人，直等那生產的婦人生下子來。那時掌權者（原文是他）其餘的弟兄必歸到以色列人那裡。","RCUV":"因此，耶和華要將 以色列 人交給敵人， 直到臨產的婦人生下孩子； 那時，他其餘的弟兄 必回到 以色列 人那裏。","CNVT":"因此，耶和華必把以色列人交給敵人，直到那要生產的婦人生下兒子來；那時，他其餘的兄弟，就必歸回以色列人那裡。","CSBT":"因此耶和華將把他們交出去【3】， 直到那臨產的婦人生孩子的時候。 那時，他餘剩的兄弟們 將重新歸入 以色列 子孫。","WCB":"因此，耶和華要把他們交出去， 直到那產婦生下孩子； 那時他其餘的兄弟 就會回到以色列人那裡。","NIV":"Therefore Israel will be abandoned until the time when she who is in labor bears a son, and the rest of his brothers return to join the Israelites.","KJV":"Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel."},"fums":{"NIV":"GzcBAIzTFfOihHVPwTmVjy6lQHaKLsyvgKB1WLr6vm3XcbeCx-EXRLDZi16_dzqzZjcI5IaX5PJIiNn-8bwdAPpFTc7jXac8LatI61fOe8MsDfWejnc9ahsVlEOo0IM1RuDoBf4otGoXAHMEpSz2eCDWAO_bSFLSsXzzqYakIuMYYXs_T33elkDJtKY6ERgCKEtwR6DA6nm8D_btfA7RzZbSlXmS3i-tzAtGuVi6yFlygVzMcQ"}},"nt":{"reference":"John 10:28","reference_zh":"約翰福音 10:28","translations":{"CUV":"我又賜給他們永生；他們永不滅亡，誰也不能從我手裡把他們奪去。","RCUV":"並且，我賜給他們永生；他們永不滅亡，誰也不能從我手裏把他們奪去。","CNVT":"我賜給他們永生，他們永不滅亡，誰也不能把他們從我手裡奪去。","CSBT":"並且我賜給他們永恆的生命，他們絕不會滅亡，直到永遠。誰也不能把他們從我手中奪走。","WCB":"我賜給他們永生，他們永不滅亡，誰也不能把他們從我手裡搶走。","NIV":"I give them eternal life, and they shall never perish; no one will snatch them out of my hand.","KJV":"And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand."},"fums":{"NIV":"Gz0BgBwHbqxlyoOgvR489Mckf_yrgdbnG0VFsnT1hc7T00C5MLC2FoRZyy6n7-QXvKbfDrE5SiIm88-8Xf88bwfQL6upebzrXKZ1lawLKx-CsUUaq9-oueteZ6SsUa6A-oozRnBy50-bU3cBpkApY3IbxAp83yStldaz3IXSbFTJuDHY3s8Tz9sSSpaN3CcCIYK8RHfEClbP432xTx_nJqziTJrFYiqDyzM5CzVIZ32OKZSms2lm"}},"prayer":"求主引領猶如牧人，我們真需主關心，懇求引到青草地上，預備住處好安身。仁慈耶穌，曾贖我們作主民。","readings":[{"reference":"Psalm 119:145-152","reference_zh":"詩篇 119:145–152"},{"reference":"2 Samuel 23","reference_zh":"撒母耳記下 23"},{"reference":"John 14:15-31","reference_zh":"約翰福音 14:15–31"}],"source_url":"dataset://days_2026_q4/2026-11-05","translation":{"provider":"dataset","status":"already_zh","source_chars":47,"result_chars":47,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-05","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 5 日（星期四）","date_title_en":"Thursday, November 5, 2026","week_watchword":null,"ot":{"reference":"Micah 5:3","reference_zh":"彌迦書 5:3","translations":{"CUV":"耶和華必將以色列人交付敵人，直等那生產的婦人生下子來。那時掌權者（原文是他）其餘的弟兄必歸到以色列人那裡。","RCUV":"因此，耶和華要將 以色列 人交給敵人， 直到臨產的婦人生下孩子； 那時，他其餘的弟兄 必回到 以色列 人那裏。","CNVT":"因此，耶和華必把以色列人交給敵人，直到那要生產的婦人生下兒子來；那時，他其餘的兄弟，就必歸回以色列人那裡。","CSBT":"因此耶和華將把他們交出去【3】， 直到那臨產的婦人生孩子的時候。 那時，他餘剩的兄弟們 將重新歸入 以色列 子孫。","WCB":"因此，耶和華要把他們交出去， 直到那產婦生下孩子； 那時他其餘的兄弟 就會回到以色列人那裡。","NIV":"Therefore Israel will be abandoned until the time when she who is in labor bears a son, and the rest of his brothers return to join the Israelites.","KJV":"Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel."},"fums":{"NIV":"GzcBAIzTFfOihHVPwTmVjy6lQHaKLsyvgKB1WLr6vm3XcbeCx-EXRLDZi16_dzqzZjcI5IaX5PJIiNn-8bwdAPpFTc7jXac8LatI61fOe8MsDfWejnc9ahsVlEOo0IM1RuDoBf4otGoXAHMEpSz2eCDWAO_bSFLSsXzzqYakIuMYYXs_T33elkDJtKY6ERgCKEtwR6DA6nm8D_btfA7RzZbSlXmS3i-tzAtGuVi6yFlygVzMcQ"}},"nt":{"reference":"John 10:28","reference_zh":"約翰福音 10:28","translations":{"CUV":"我又賜給他們永生；他們永不滅亡，誰也不能從我手裡把他們奪去。","RCUV":"並且，我賜給他們永生；他們永不滅亡，誰也不能從我手裏把他們奪去。","CNVT":"我賜給他們永生，他們永不滅亡，誰也不能把他們從我手裡奪去。","CSBT":"並且我賜給他們永恆的生命，他們絕不會滅亡，直到永遠。誰也不能把他們從我手中奪走。","WCB":"我賜給他們永生，他們永不滅亡，誰也不能把他們從我手裡搶走。","NIV":"I give them eternal life, and they shall never perish; no one will snatch them out of my hand.","KJV":"And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of my hand."},"fums":{"NIV":"Gz0BgBwHbqxlyoOgvR489Mckf_yrgdbnG0VFsnT1hc7T00C5MLC2FoRZyy6n7-QXvKbfDrE5SiIm88-8Xf88bwfQL6upebzrXKZ1lawLKx-CsUUaq9-oueteZ6SsUa6A-oozRnBy50-bU3cBpkApY3IbxAp83yStldaz3IXSbFTJuDHY3s8Tz9sSSpaN3CcCIYK8RHfEClbP432xTx_nJqziTJrFYiqDyzM5CzVIZ32OKZSms2lm"}},"prayer":"求主引領猶如牧人，我們真需主關心，懇求引到青草地上，預備住處好安身。仁慈耶穌，曾贖我們作主民。","readings":[{"reference":"Psalm 119:145-152","reference_zh":"詩篇 119:145–152"},{"reference":"2 Samuel 23","reference_zh":"撒母耳記下 23"},{"reference":"John 14:15-31","reference_zh":"約翰福音 14:15–31"}],"source_url":"dataset://days_2026_q4/2026-11-05","translation":{"provider":"dataset","status":"already_zh","source_chars":47,"result_chars":47,"kept_english":false}}</script>
 </body>
 </html>

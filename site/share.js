@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var SHARE_SRC = document.currentScript && document.currentScript.src;
+
   function track(name, params) {
     try {
       if (typeof gtag === "function") gtag("event", name, params || {});
@@ -122,12 +124,18 @@
     }, 2200);
   }
 
-  function trackShare(method, english) {
-    track("share", {
+  function trackShare(method, english, extra) {
+    var params = {
       method: method,
       content_type: "daily_text",
       language: english ? "en" : "zh"
-    });
+    };
+    if (extra) {
+      Object.keys(extra).forEach(function (key) {
+        params[key] = extra[key];
+      });
+    }
+    track("share", params);
   }
 
   function copyFallback(text, english) {
@@ -160,33 +168,129 @@
     }
   }
 
+  function sharePayload() {
+    var day = dayData();
+    var english = isEnglish();
+    var url = pageUrl(day);
+    var title = shareTitle(day, english);
+    var body = shareText(day, english);
+    var credit = shareCredit(english);
+    var shared = body ? body + "\n\n" + credit : credit;
+    var text = (body ? body + "\n\n" : "") + url + "\n" + credit;
+    return { day: day, english: english, url: url, title: title, shared: shared, text: text };
+  }
+
+  function shareLink() {
+    var item = sharePayload();
+    var payload = { title: item.title, text: item.shared, url: item.url };
+    if (typeof navigator.share === "function") {
+      navigator.share(payload).then(function () {
+        trackShare("link", item.english);
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyFallback(item.text, item.english);
+      });
+      return;
+    }
+    copyFallback(item.text, item.english);
+  }
+
+  var cardLoading = null;
+
+  function cardScriptUrl() {
+    var src = SHARE_SRC || "";
+    if (!src) {
+      var scripts = document.getElementsByTagName("script");
+      for (var i = 0; i < scripts.length; i++) {
+        var href = scripts[i].src || "";
+        if (/share\.js(?:\?|$)/.test(href)) {
+          src = href;
+          break;
+        }
+      }
+    }
+    try {
+      if (src) return new URL("share-card.js", src).href;
+    } catch (err) {}
+    return "share-card.js";
+  }
+
+  function loadCard() {
+    if (window.dailyTextsShareCard) return Promise.resolve(window.dailyTextsShareCard);
+    if (cardLoading) return cardLoading;
+    cardLoading = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = cardScriptUrl();
+      script.onload = function () { resolve(window.dailyTextsShareCard); };
+      script.onerror = function () {
+        cardLoading = null;
+        reject(new Error("share-card"));
+      };
+      document.head.appendChild(script);
+    });
+    return cardLoading;
+  }
+
   function start() {
     var btn = document.getElementById("share-day");
+    var panel = document.getElementById("share-panel");
     if (!btn) return;
+    if (!panel || typeof panel.showModal !== "function") {
+      btn.addEventListener("click", shareLink);
+      return;
+    }
 
     btn.addEventListener("click", function () {
-      var day = dayData();
-      var english = isEnglish();
-      var url = pageUrl(day);
-      var title = shareTitle(day, english);
-      var body = shareText(day, english);
-      var credit = shareCredit(english);
-      var shared = body ? body + "\n\n" + credit : credit;
-      var text = (body ? body + "\n\n" : "") + url + "\n" + credit;
-      var payload = { title: title, text: shared, url: url };
-
-      if (typeof navigator.share === "function") {
-        navigator.share(payload).then(function () {
-          trackShare("system", english);
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          copyFallback(text, english);
-        });
+      panel.showModal();
+      btn.setAttribute("aria-expanded", "true");
+      var first = panel.querySelector("[data-share='link']");
+      if (first) first.focus();
+    });
+    panel.addEventListener("close", function () {
+      btn.setAttribute("aria-expanded", "false");
+      var card = document.getElementById("share-card");
+      var actions = document.getElementById("share-actions");
+      if (card) card.hidden = true;
+      if (actions) actions.hidden = false;
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target === panel) {
+        panel.close();
         return;
       }
-      copyFallback(text, english);
+      var node = event.target && event.target.closest
+        ? event.target.closest("[data-share]")
+        : null;
+      if (!node || node.id === "share-card-go") return;
+      var kind = node.getAttribute("data-share");
+      var item = sharePayload();
+      if (kind === "link") {
+        shareLink();
+        return;
+      }
+      if (kind === "copy") {
+        copyFallback(item.text, item.english);
+        return;
+      }
+      if (kind === "image") {
+        loadCard().then(function (card) {
+          if (card && card.open) card.open();
+        }).catch(function () {
+          showStatus(item.english ? "Could not prepare the image" : "圖卡沒有準備好");
+        });
+      }
     });
+    var closeBtn = document.getElementById("share-panel-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () { panel.close(); });
+    }
   }
+
+  window.dailyTextsShare = {
+    track: trackShare,
+    status: showStatus,
+    payload: sharePayload
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

@@ -90,6 +90,18 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "navigator.share" in share_js
     assert "mannatoday.github.io/daily-texts" in share_js
     assert "trackShare" in share_js
+    assert "分享連結" in html
+    assert "分享圖片" in html
+    assert "複製文字" in html
+    assert 'id="share-panel"' in html
+    assert (tmp_path / "share-card.js").is_file()
+    card_js = (tmp_path / "share-card.js").read_text(encoding="utf-8")
+    assert "document.fonts" in card_js
+    assert "canShare" in card_js
+    assert "，。、；：？！" in card_js
+    assert "經文引自《和合本修訂版》，版權屬於香港聖經公會。" in html
+    assert "經文引自《新譯本》，版權屬於環球聖經公會。" in html
+    assert "經文引自《中文標準譯本》，版權屬於亞洲聖經協會。" in html
     version_js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "language_switch" in version_js
     assert "bible_version" in version_js
@@ -117,6 +129,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "dailyTexts.theme" in html
     sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
     assert "caches.open" in sw
+    assert "share-card.js" in sw
     assert "today.html" in sw
     assert "這一天還沒有下載" in sw
     assert "daily-texts-v" not in sw

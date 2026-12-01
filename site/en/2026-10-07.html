@@ -199,12 +199,58 @@
   <p class="ref">— 1 Thessalonians 5:15</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20116%3A15-19&amp;version=NIV" data-ref="Psalm 116:15-19" data-label-zh="詩篇 116:15–19" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 116:15-19"><span class="reading__ref">Psalm 116:15-19</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-10-07","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 7 日（星期三）","date_title_en":"Wednesday, October 7, 2026","week_watchword":null,"ot":{"reference":"Amos 5:14","reference_zh":"阿摩司書 5:14","translations":{"CUV":"你們要求善，不要求惡，就必存活。這樣，耶和華─萬軍之 神必照你們所說的與你們同在。","RCUV":"你們要尋求良善， 不要尋求邪惡，就必存活。 這樣，耶和華－萬軍之上帝 必照你們所說的與你們同在。","CNVT":"你們要尋求良善，不要尋求邪惡，這樣才可以存活。耶和華萬軍的 神就必與你們同在，正如你們所說的。","CSBT":"你們要尋求善，不要尋求惡， 好使你們存活； 這樣耶和華萬軍之神就會與你們同在， 正如你們所說的。","WCB":"你們要尋求良善，不要尋求邪惡， 這樣才可以存活； 耶和華萬軍之 神就會與你們同在， 正如你們所說的那樣。","NIV":"Seek good, not evil, that you may live. Then the Lord God Almighty will be with you, just as you say he is.","KJV":"Seek good, and not evil, that ye may live: and so the LORD, the God of hosts, shall be with you, as ye have spoken."},"fums":{"NIV":"GzoBgIzTFfOihHVPwTmVjy6lQG5yO_lfAUHrsHT1XXd6UP7hcDt--w7HrGV5izzBwjQPYnOUREzmn3nb_vG8HQD6RU3N412nPC2rSOtXznvDLA31G53vuhmMVFD0COUtWGMELp7wR5dVuwCYIyhlsMcDrwb4vJUkJR3JNx-r8SrRjBG29-OU520JjAybOE0EhvzJktseKLB6Hu9rfVgYW8KClHGekvQrRzmbT5P0zHObl9HOA4oD"}},"nt":{"reference":"1 Thessalonians 5:15","reference_zh":"帖撒羅尼迦前書 5:15","translations":{"CUV":"你們要謹慎，無論是誰都不可以惡報惡；或是彼此相待，或是待眾人，常要追求良善。","RCUV":"你們要謹慎，無論是誰都不要以惡報惡，彼此間和對眾人都要追求做好事。","CNVT":"你們要注意，不管是誰都不要以惡報惡，卻要在彼此相處和對待眾人這方面，常常追求良善。","CSBT":"你們要注意，誰都不要以惡報惡；相反，無論是彼此之間，還是對待眾人，總要追求美善。","WCB":"你們要小心，無論誰都千萬不要對任何人以惡報惡，倒要常常努力彼此善待，也要善待所有人。","NIV":"Make sure that nobody pays back wrong for wrong, but always strive to do what is good for each other and for everyone else.","KJV":"See that none render evil for evil unto any man; but ever follow that which is good, both among yourselves, and to all men."},"fums":{"NIV":"GzoBCBwHbqxlyoOgvR4E_LknP37VQJuP9ikqkqWrL3TWnd7wAPzD4SDfty8I0yxvkSfS1oHaAtnmJeKlnoJST8W6_nneDqBfVuP5vOtcpnWVrAsrH4KxRRqrT5XftR06FZWNoKfHGSN4fOXP2K5fgAVQLoqXwdbhi01aG5EfbGohNVk5k0awvV-pPW9LqExbvEwEIoa65DtiBavn8b7fqc78qpq5la6mdxmiT3I6rVNZ5qscw6zmZA0D"}},"prayer":"主啊，求你使我成為你和平的工具：在有仇恨的地方，讓我播種仁愛；在有傷害的地方，讓我播種寬恕。不求被愛，但去愛；因為在寬恕時，我們得到寬恕。","readings":[{"reference":"Psalm 116:15–19","reference_zh":"詩篇 116:15–19"},{"reference":"1 Samuel 26,27","reference_zh":"撒母耳記上 26–27"},{"reference":"John 6:1–15","reference_zh":"約翰福音 6:1–15"}],"source_url":"dataset://days_2026_q4/2026-10-07","translation":{"provider":"dataset","status":"already_zh","source_chars":69,"result_chars":69,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-10-07","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 7 日（星期三）","date_title_en":"Wednesday, October 7, 2026","week_watchword":null,"ot":{"reference":"Amos 5:14","reference_zh":"阿摩司書 5:14","translations":{"CUV":"你們要求善，不要求惡，就必存活。這樣，耶和華─萬軍之 神必照你們所說的與你們同在。","RCUV":"你們要尋求良善， 不要尋求邪惡，就必存活。 這樣，耶和華－萬軍之上帝 必照你們所說的與你們同在。","CNVT":"你們要尋求良善，不要尋求邪惡，這樣才可以存活。耶和華萬軍的 神就必與你們同在，正如你們所說的。","CSBT":"你們要尋求善，不要尋求惡， 好使你們存活； 這樣耶和華萬軍之神就會與你們同在， 正如你們所說的。","WCB":"你們要尋求良善，不要尋求邪惡， 這樣才可以存活； 耶和華萬軍之 神就會與你們同在， 正如你們所說的那樣。","NIV":"Seek good, not evil, that you may live. Then the Lord God Almighty will be with you, just as you say he is.","KJV":"Seek good, and not evil, that ye may live: and so the LORD, the God of hosts, shall be with you, as ye have spoken."},"fums":{"NIV":"GzoBgIzTFfOihHVPwTmVjy6lQG5yO_lfAUHrsHT1XXd6UP7hcDt--w7HrGV5izzBwjQPYnOUREzmn3nb_vG8HQD6RU3N412nPC2rSOtXznvDLA31G53vuhmMVFD0COUtWGMELp7wR5dVuwCYIyhlsMcDrwb4vJUkJR3JNx-r8SrRjBG29-OU520JjAybOE0EhvzJktseKLB6Hu9rfVgYW8KClHGekvQrRzmbT5P0zHObl9HOA4oD"}},"nt":{"reference":"1 Thessalonians 5:15","reference_zh":"帖撒羅尼迦前書 5:15","translations":{"CUV":"你們要謹慎，無論是誰都不可以惡報惡；或是彼此相待，或是待眾人，常要追求良善。","RCUV":"你們要謹慎，無論是誰都不要以惡報惡，彼此間和對眾人都要追求做好事。","CNVT":"你們要注意，不管是誰都不要以惡報惡，卻要在彼此相處和對待眾人這方面，常常追求良善。","CSBT":"你們要注意，誰都不要以惡報惡；相反，無論是彼此之間，還是對待眾人，總要追求美善。","WCB":"你們要小心，無論誰都千萬不要對任何人以惡報惡，倒要常常努力彼此善待，也要善待所有人。","NIV":"Make sure that nobody pays back wrong for wrong, but always strive to do what is good for each other and for everyone else.","KJV":"See that none render evil for evil unto any man; but ever follow that which is good, both among yourselves, and to all men."},"fums":{"NIV":"GzoBCBwHbqxlyoOgvR4E_LknP37VQJuP9ikqkqWrL3TWnd7wAPzD4SDfty8I0yxvkSfS1oHaAtnmJeKlnoJST8W6_nneDqBfVuP5vOtcpnWVrAsrH4KxRRqrT5XftR06FZWNoKfHGSN4fOXP2K5fgAVQLoqXwdbhi01aG5EfbGohNVk5k0awvV-pPW9LqExbvEwEIoa65DtiBavn8b7fqc78qpq5la6mdxmiT3I6rVNZ5qscw6zmZA0D"}},"prayer":"主啊，求你使我成為你和平的工具：在有仇恨的地方，讓我播種仁愛；在有傷害的地方，讓我播種寬恕。不求被愛，但去愛；因為在寬恕時，我們得到寬恕。","readings":[{"reference":"Psalm 116:15–19","reference_zh":"詩篇 116:15–19"},{"reference":"1 Samuel 26,27","reference_zh":"撒母耳記上 26–27"},{"reference":"John 6:1–15","reference_zh":"約翰福音 6:1–15"}],"source_url":"dataset://days_2026_q4/2026-10-07","translation":{"provider":"dataset","status":"already_zh","source_chars":69,"result_chars":69,"kept_english":false}}</script>
 </body>
 </html>

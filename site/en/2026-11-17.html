@@ -199,12 +199,58 @@
   <p class="ref">— John 1:29</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20126&amp;version=NIV" data-ref="Psalm 126" data-label-zh="詩篇 126" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 126"><span class="reading__ref">Psalm 126</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-17","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 17 日（星期二）","date_title_en":"Tuesday, November 17, 2026","week_watchword":null,"ot":{"reference":"Isaiah 53:12","reference_zh":"以賽亞書 53:12","translations":{"CUV":"所以，我要使他與位大的同分，與強盛的均分擄物。因為他將命傾倒，以致於死；他也被列在罪犯之中。他卻擔當多人的罪，又為罪犯代求。","RCUV":"因此，我要使他與位大的同份， 與強盛的均分擄物。 因為他傾倒自己的生命，以至於死， 也列在罪犯之中。 他卻擔當多人的罪， 為他們的過犯代求( [ 53.12] 「為他們的過犯代求」是根據死海古卷和七十士譯本；原文是「又為罪犯代求」。 )。","CNVT":"所以，我要使他與偉大的人同分，他必與強盛的均分擄物，因為他把自己的性命傾倒，以致於死。他被列在罪犯之中，卻擔當了多人的罪，又為罪犯代求。","CSBT":"因此，我必使他在偉人中分得一份， 他必與強者同分戰利品， 因為他澆奠了自己的性命，以至於死。 他被列在罪人當中， 卻擔當了眾人的罪， 又為罪人代求。」","WCB":"所以，我要使他在許多人中間得到他的分， 與眾多的人一起分戰利品， 因為他傾倒自己的性命，以至於死， 被列在罪犯當中； 他親身擔當了許多人的罪， 又為罪犯代求。","NIV":"Therefore I will give him a portion among the great, and he will divide the spoils with the strong, because he poured out his life unto death, and was numbered with the transgressors. For he bore the sin of many, and made intercession for the transgressors.","KJV":"Therefore will I divide him a portion with the great, and he shall divide the spoil with the strong; because he hath poured out his soul unto death: and he was numbered with the transgressors; and he bare the sin of many, and made intercession for the transgressors."},"fums":{"NIV":"Gz0BYJwHto06fYLFYrL44JKGayofXcq17F5Wz20KCJKlqy90guzpaaBcGFhbC8KsNT99J7_Yr-lBDnXDSTKZ9cS5_vG8HQD7osXm8W5zmdZVooSVD8GxaEe7pOZu-2gw0RsKQKBCnFO4ueMPnV0HQgFOJUPagKwA_5s0qelh7kJtrhoyjQHb-33ieVsCk2k914lByCAv2T2BCqvn8d4H-MN5SsyifZ4mHaYu65Jj1ctZXi2nElN0ggE"}},"nt":{"reference":"John 1:29","reference_zh":"約翰福音 1:29","translations":{"CUV":"次日，約翰看見耶穌來到他那裡，就說：「看哪， 神的羔羊，除去（或譯：背負）世人罪孽的！","RCUV":"第二天， 約翰 看見耶穌來到他那裏，就說：「看哪，上帝的羔羊，除去世人的罪的！","CNVT":"第二天，約翰見耶穌迎面而來，就說：「看哪， 神的羊羔，是除去世人的罪孽的！","CSBT":"第二天， 約翰 看見耶穌向他走來，就說：「看哪，神的羔羊，除去世人罪孽的！","WCB":"第二天，約翰見耶穌迎面而來，就說：“看哪， 神的羔羊，他除去世人的罪！","NIV":"The next day John saw Jesus coming toward him and said, “Look, the Lamb of God, who takes away the sin of the world!","KJV":"The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."},"fums":{"NIV":"GzoBYBwHbqxlyoOgvZ6lYyp_uvRQFGocvykgSJauvtBZd3pQ_uFwsG_f4XhrUXmLPMHCtC2IG9IkmcxvnO0fz9sB8C_y2DzefS7TukrEuhLVQMUG8ks6332vM3LkuALya3AIBicP_FFm1V0AZgClEHYfgFXgewtLZElQvmltRE40jAHb-3XyeVsCkmEtp4lACKAswe1BBqvn8T7Xl1YVqUu1kYJYnS7ZzpacbS65ahMor-YZAw"}},"prayer":"每逢我思想那奇妙的十字架，就是榮耀之主在上面捨身，我便將生平所看為得意的都看作虧損，又輕看我一切的驕傲。","readings":[{"reference":"Psalm 126","reference_zh":"詩篇 126"},{"reference":"1 Kings 9","reference_zh":"列王紀上 9"},{"reference":"John 19:38-42","reference_zh":"約翰福音 19:38–42"}],"source_url":"dataset://days_2026_q4/2026-11-17","translation":{"provider":"dataset","status":"already_zh","source_chars":52,"result_chars":52,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-17","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 17 日（星期二）","date_title_en":"Tuesday, November 17, 2026","week_watchword":null,"ot":{"reference":"Isaiah 53:12","reference_zh":"以賽亞書 53:12","translations":{"CUV":"所以，我要使他與位大的同分，與強盛的均分擄物。因為他將命傾倒，以致於死；他也被列在罪犯之中。他卻擔當多人的罪，又為罪犯代求。","RCUV":"因此，我要使他與位大的同份， 與強盛的均分擄物。 因為他傾倒自己的生命，以至於死， 也列在罪犯之中。 他卻擔當多人的罪， 為他們的過犯代求( [ 53.12] 「為他們的過犯代求」是根據死海古卷和七十士譯本；原文是「又為罪犯代求」。 )。","CNVT":"所以，我要使他與偉大的人同分，他必與強盛的均分擄物，因為他把自己的性命傾倒，以致於死。他被列在罪犯之中，卻擔當了多人的罪，又為罪犯代求。","CSBT":"因此，我必使他在偉人中分得一份， 他必與強者同分戰利品， 因為他澆奠了自己的性命，以至於死。 他被列在罪人當中， 卻擔當了眾人的罪， 又為罪人代求。」","WCB":"所以，我要使他在許多人中間得到他的分， 與眾多的人一起分戰利品， 因為他傾倒自己的性命，以至於死， 被列在罪犯當中； 他親身擔當了許多人的罪， 又為罪犯代求。","NIV":"Therefore I will give him a portion among the great, and he will divide the spoils with the strong, because he poured out his life unto death, and was numbered with the transgressors. For he bore the sin of many, and made intercession for the transgressors.","KJV":"Therefore will I divide him a portion with the great, and he shall divide the spoil with the strong; because he hath poured out his soul unto death: and he was numbered with the transgressors; and he bare the sin of many, and made intercession for the transgressors."},"fums":{"NIV":"Gz0BYJwHto06fYLFYrL44JKGayofXcq17F5Wz20KCJKlqy90guzpaaBcGFhbC8KsNT99J7_Yr-lBDnXDSTKZ9cS5_vG8HQD7osXm8W5zmdZVooSVD8GxaEe7pOZu-2gw0RsKQKBCnFO4ueMPnV0HQgFOJUPagKwA_5s0qelh7kJtrhoyjQHb-33ieVsCk2k914lByCAv2T2BCqvn8d4H-MN5SsyifZ4mHaYu65Jj1ctZXi2nElN0ggE"}},"nt":{"reference":"John 1:29","reference_zh":"約翰福音 1:29","translations":{"CUV":"次日，約翰看見耶穌來到他那裡，就說：「看哪， 神的羔羊，除去（或譯：背負）世人罪孽的！","RCUV":"第二天， 約翰 看見耶穌來到他那裏，就說：「看哪，上帝的羔羊，除去世人的罪的！","CNVT":"第二天，約翰見耶穌迎面而來，就說：「看哪， 神的羊羔，是除去世人的罪孽的！","CSBT":"第二天， 約翰 看見耶穌向他走來，就說：「看哪，神的羔羊，除去世人罪孽的！","WCB":"第二天，約翰見耶穌迎面而來，就說：“看哪， 神的羔羊，他除去世人的罪！","NIV":"The next day John saw Jesus coming toward him and said, “Look, the Lamb of God, who takes away the sin of the world!","KJV":"The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."},"fums":{"NIV":"GzoBYBwHbqxlyoOgvZ6lYyp_uvRQFGocvykgSJauvtBZd3pQ_uFwsG_f4XhrUXmLPMHCtC2IG9IkmcxvnO0fz9sB8C_y2DzefS7TukrEuhLVQMUG8ks6332vM3LkuALya3AIBicP_FFm1V0AZgClEHYfgFXgewtLZElQvmltRE40jAHb-3XyeVsCkmEtp4lACKAswe1BBqvn8T7Xl1YVqUu1kYJYnS7ZzpacbS65ahMor-YZAw"}},"prayer":"每逢我思想那奇妙的十字架，就是榮耀之主在上面捨身，我便將生平所看為得意的都看作虧損，又輕看我一切的驕傲。","readings":[{"reference":"Psalm 126","reference_zh":"詩篇 126"},{"reference":"1 Kings 9","reference_zh":"列王紀上 9"},{"reference":"John 19:38-42","reference_zh":"約翰福音 19:38–42"}],"source_url":"dataset://days_2026_q4/2026-11-17","translation":{"provider":"dataset","status":"already_zh","source_chars":52,"result_chars":52,"kept_english":false}}</script>
 </body>
 </html>

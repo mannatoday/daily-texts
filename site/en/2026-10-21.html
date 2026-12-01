@@ -199,12 +199,58 @@
   <p class="ref">— Matthew 6:11</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20119%3A49-56&amp;version=NIV" data-ref="Psalm 119:49-56" data-label-zh="詩篇 119:49–56" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 119:49-56"><span class="reading__ref">Psalm 119:49-56</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-10-21","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 21 日（星期三）","date_title_en":"Wednesday, October 21, 2026","week_watchword":null,"ot":{"reference":"Isaiah 58:11","reference_zh":"以賽亞書 58:11","translations":{"CUV":"耶和華也必時常引導你，在乾旱之地使你心滿意足，骨頭強壯。你必像澆灌的園子，又像水流不絕的泉源。","RCUV":"耶和華必時常引導你， 在乾旱之地使你心滿意足， 又使你骨頭強壯。 你必如有水澆灌的園子， 又像水流不絕的泉源。","CNVT":"耶和華必常常引導你，在乾旱之地使你的心靈飽足，使你的骨頭堅強有力；你必像有水源澆灌的園子，又像水流不絕的泉源。","CSBT":"耶和華必一直引導你， 在乾旱之地使你身心滿足， 使你的骨頭強壯； 你必像灌溉充足的園子， 像水流不絕的泉源。","WCB":"耶和華將不斷引導你， 在旱地使你心靈飽足， 使你的骨頭堅強有力； 你將像園子得到澆灌， 又要像泉源水流不絕；","NIV":"The Lord will guide you always; he will satisfy your needs in a sun-scorched land and will strengthen your frame. You will be like a well-watered garden, like a spring whose waters never fail.","KJV":"And the LORD shall guide thee continually, and satisfy thy soul in drought, and make fat thy bones: and thou shalt be like a watered garden, and like a spring of water, whose waters fail not."},"fums":{"NIV":"Gz0BABwHbqxlyoOgvZ6GcykffYUUyE1Oz-0VECRLV1_oPD0NlAsDa2tBmLXTL6fv5Be8pt8OcsNLcimHEHP943k7AOZFQ87j3eQyratEF1Y-BMuiLM2eirvph07HoklAjRbOWsHZHX-UOvULwBSglDW5DdQK8MJJkYqe5yrkZrMuTCNgez9RPG9LkLKs7T4RCDHkJb4jKFg9j_fhvuY2Vp8YFVOJKiySVzM3WyjWEMNuVXNaEAM"}},"nt":{"reference":"Matthew 6:11","reference_zh":"馬太福音 6:11","translations":{"CUV":"我們日用的飲食，今日賜給我們。","RCUV":"我們日用的飲食，今日賜給我們。","CNVT":"我們每天所需的食物，求你今天賜給我們；","CSBT":"我們日用的食糧，願你今天賜給我們。","WCB":"我們需要的食物，求你今天賜給我們；","NIV":"Give us today our daily bread.","KJV":"Give us this day our daily bread."},"fums":{"NIV":"GzoBgBwHbqxlyoOgvZ6Jcyl_upBL05GbfHJT_woIkqWrL3SengbKBUHALQizluXfyS_4g347HOKGNEkm8x-3_eN5OwDxxUjN5T2W1bReFVRbJTNh5YXxRud7HLVdKAIJKK9QEYePO_7osuotAFOAUga7Dbx-AypaeNIzdSwaKxtKEJMxYHt_TjxvSzAybOI0EQj5kyW3HXRYPY_3tR65mGlRLcyvCjVvUic_s1r90pZVqkNpMS0FAw"}},"prayer":"每一天所度過的每一刻，我得著能力勝過試探；我依靠天父周詳的供應，我不用再恐慌與掛念。祂的心極仁慈無可測度，祂每天都有最好安排，不論憂或喜祂慈愛顯明，勞苦中祂賜安泰。","readings":[{"reference":"Psalm 119:49-56","reference_zh":"詩篇 119:49–56"},{"reference":"2 Samuel 11","reference_zh":"撒母耳記下 11"},{"reference":"John 9:1-41","reference_zh":"約翰福音 9:1–41"}],"source_url":"dataset://days_2026_q4/2026-10-21","translation":{"provider":"dataset","status":"already_zh","source_chars":82,"result_chars":82,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-10-21","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 21 日（星期三）","date_title_en":"Wednesday, October 21, 2026","week_watchword":null,"ot":{"reference":"Isaiah 58:11","reference_zh":"以賽亞書 58:11","translations":{"CUV":"耶和華也必時常引導你，在乾旱之地使你心滿意足，骨頭強壯。你必像澆灌的園子，又像水流不絕的泉源。","RCUV":"耶和華必時常引導你， 在乾旱之地使你心滿意足， 又使你骨頭強壯。 你必如有水澆灌的園子， 又像水流不絕的泉源。","CNVT":"耶和華必常常引導你，在乾旱之地使你的心靈飽足，使你的骨頭堅強有力；你必像有水源澆灌的園子，又像水流不絕的泉源。","CSBT":"耶和華必一直引導你， 在乾旱之地使你身心滿足， 使你的骨頭強壯； 你必像灌溉充足的園子， 像水流不絕的泉源。","WCB":"耶和華將不斷引導你， 在旱地使你心靈飽足， 使你的骨頭堅強有力； 你將像園子得到澆灌， 又要像泉源水流不絕；","NIV":"The Lord will guide you always; he will satisfy your needs in a sun-scorched land and will strengthen your frame. You will be like a well-watered garden, like a spring whose waters never fail.","KJV":"And the LORD shall guide thee continually, and satisfy thy soul in drought, and make fat thy bones: and thou shalt be like a watered garden, and like a spring of water, whose waters fail not."},"fums":{"NIV":"Gz0BABwHbqxlyoOgvZ6GcykffYUUyE1Oz-0VECRLV1_oPD0NlAsDa2tBmLXTL6fv5Be8pt8OcsNLcimHEHP943k7AOZFQ87j3eQyratEF1Y-BMuiLM2eirvph07HoklAjRbOWsHZHX-UOvULwBSglDW5DdQK8MJJkYqe5yrkZrMuTCNgez9RPG9LkLKs7T4RCDHkJb4jKFg9j_fhvuY2Vp8YFVOJKiySVzM3WyjWEMNuVXNaEAM"}},"nt":{"reference":"Matthew 6:11","reference_zh":"馬太福音 6:11","translations":{"CUV":"我們日用的飲食，今日賜給我們。","RCUV":"我們日用的飲食，今日賜給我們。","CNVT":"我們每天所需的食物，求你今天賜給我們；","CSBT":"我們日用的食糧，願你今天賜給我們。","WCB":"我們需要的食物，求你今天賜給我們；","NIV":"Give us today our daily bread.","KJV":"Give us this day our daily bread."},"fums":{"NIV":"GzoBgBwHbqxlyoOgvZ6Jcyl_upBL05GbfHJT_woIkqWrL3SengbKBUHALQizluXfyS_4g347HOKGNEkm8x-3_eN5OwDxxUjN5T2W1bReFVRbJTNh5YXxRud7HLVdKAIJKK9QEYePO_7osuotAFOAUga7Dbx-AypaeNIzdSwaKxtKEJMxYHt_TjxvSzAybOI0EQj5kyW3HXRYPY_3tR65mGlRLcyvCjVvUic_s1r90pZVqkNpMS0FAw"}},"prayer":"每一天所度過的每一刻，我得著能力勝過試探；我依靠天父周詳的供應，我不用再恐慌與掛念。祂的心極仁慈無可測度，祂每天都有最好安排，不論憂或喜祂慈愛顯明，勞苦中祂賜安泰。","readings":[{"reference":"Psalm 119:49-56","reference_zh":"詩篇 119:49–56"},{"reference":"2 Samuel 11","reference_zh":"撒母耳記下 11"},{"reference":"John 9:1-41","reference_zh":"約翰福音 9:1–41"}],"source_url":"dataset://days_2026_q4/2026-10-21","translation":{"provider":"dataset","status":"already_zh","source_chars":82,"result_chars":82,"kept_english":false}}</script>
 </body>
 </html>

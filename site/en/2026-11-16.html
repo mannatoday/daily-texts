@@ -199,12 +199,58 @@
   <p class="ref">— Acts 22:14-15</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20125&amp;version=NIV" data-ref="Psalm 125" data-label-zh="詩篇 125" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 125"><span class="reading__ref">Psalm 125</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-16","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 16 日（星期一）","date_title_en":"Monday, November 16, 2026","week_watchword":null,"ot":{"reference":"Jeremiah 10:7","reference_zh":"耶利米書 10:7","translations":{"CUV":"萬國的王啊，誰不敬畏你？敬畏你本是合宜的；因為在列國的智慧人中，雖有政權的尊榮，也不能比你。","RCUV":"萬國的王啊，誰不敬畏你？ 敬畏你本是合宜的； 列國所有的智慧人中， 在他們一切的國度裏， 都沒有能與你相比的。","CNVT":"萬國的王啊！誰敢不敬畏你呢？這是你應得的。因為在列國所有的智慧人中，以及在他們的全國裡，沒有可以跟你相比的。","CSBT":"萬國的王啊，誰不敬畏你呢？ 敬畏你本是合宜的。 因為在列國所有的智慧人中， 在他們所有的國家中， 沒有誰能與你相比！","WCB":"萬國的王啊，誰敢不敬畏你呢？ 因為你配受敬畏； 因為在列國所有的智者中， 在他們所有的王國裡， 沒有誰能與你相比。","NIV":"Who should not fear you, King of the nations? This is your due. Among all the wise leaders of the nations and in all their kingdoms, there is no one like you.","KJV":"Who would not fear thee, O King of nations? for to thee doth it appertain: forasmuch as among all the wise men of the nations, and in all their kingdoms, there is none like unto thee."},"fums":{"NIV":"GzoBKBwHuTnyJpoibd4lC8eW-uX_bTex0CASIYlJ67B09Y2ip6eBckEQWFsLwqzd7t_JL_jj9dshbvaSvLyliM-2bts_nrcDwL5o6TzebanTtsr0cRVidKzqaA91vtvhyNCZglDSgndO8PaAP7pWgwXADEEpx-4PaBXww0VJZeB8i627aFLmGGF7v1E-b0uAMmx2mggMEcoSbw8UrJ7H-7r_SsY0XU515VPR2MpCawtNZ3OXsy-rWahLHA"}},"nt":{"reference":"Acts 22:14-15","reference_zh":"使徒行傳 22:14–15","translations":{"CUV":"他又說：『我們祖宗的 神揀選了你，叫你明白他的旨意，又得見那義者，聽他口中所出的聲音。因為你要將所看見的，所聽見的，對著萬人為他作見證。","RCUV":"他又說：『我們祖宗的上帝揀選了你，讓你明白他的旨意，又看見那義者，聽見他口中所出的聲音。因為你要將所看見的、所聽見的，對着萬人作他的見證人。","CNVT":"他又說：『我們祖先的 神選派了你，讓你明白他的旨意，看見那義者，聽見他口中的聲音。因為你要把所看見所聽見的，向萬人為他作見證。","CSBT":"他又說：『我們祖先的神預先指定了你，使你明白他的旨意，看見那位義者，聽見他口中傳來的聲音，因為你將要做他的見證人，向所有的人見證你所看到的、你所聽到的。","WCB":"他又說：‘我們祖先的 神選派了你，讓你明白他的旨意，看見那義者，聽見他口裡的聲音，因為你將要作他的見證人，向萬人見證你所看見、所聽見的。","NIV":"“Then he said: ‘The God of our ancestors has chosen you to know his will and to see the Righteous One and to hear words from his mouth. You will be his witness to all people of what you have seen and heard.","KJV":"And he said, The God of our fathers hath chosen thee, that thou shouldest know his will, and see that Just One, and shouldest hear the voice of his mouth. For thou shalt be his witness unto all men of what thou hast seen and heard."},"fums":{"NIV":"G1sBABwHbqxlyoOgvZ79O6fyp0P3E3Z9VfNVmwKCZOnqC511pwfV_3iQy3d4lmZhWxJhgm1t5VkQN3tJeChJ0nbLP563A2BftOQ83m0u07pKlLDyITgW7WjfaXu3XT8YEcOgPUXAthLinAIAgT-WzkYLwAygPNVMH0jG-BMnSZOafmBqoTaXTM51DNjevy0_b0vQ0-2A8UQgglSWcNcQhdXzeD_4OA15JSkWLYxZh1RoSb51SbJ0q5JdXhZi"}},"prayer":"一個人被聖靈充滿，就有膽量不怕死，不怕人打，不怕魔鬼攻擊。你看使徒行傳第四章彼得、約翰他們站在審判官面前，能夠大膽地傳道說：除他以外，別無拯救，因為在天下人間，沒有賜下別的名，我們可以靠著得救。","readings":[{"reference":"Psalm 125","reference_zh":"詩篇 125"},{"reference":"1 Kings 8","reference_zh":"列王紀上 8"},{"reference":"John 19:17-37","reference_zh":"約翰福音 19:17–37"}],"source_url":"dataset://days_2026_q4/2026-11-16","translation":{"provider":"dataset","status":"already_zh","source_chars":97,"result_chars":97,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-16","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 16 日（星期一）","date_title_en":"Monday, November 16, 2026","week_watchword":null,"ot":{"reference":"Jeremiah 10:7","reference_zh":"耶利米書 10:7","translations":{"CUV":"萬國的王啊，誰不敬畏你？敬畏你本是合宜的；因為在列國的智慧人中，雖有政權的尊榮，也不能比你。","RCUV":"萬國的王啊，誰不敬畏你？ 敬畏你本是合宜的； 列國所有的智慧人中， 在他們一切的國度裏， 都沒有能與你相比的。","CNVT":"萬國的王啊！誰敢不敬畏你呢？這是你應得的。因為在列國所有的智慧人中，以及在他們的全國裡，沒有可以跟你相比的。","CSBT":"萬國的王啊，誰不敬畏你呢？ 敬畏你本是合宜的。 因為在列國所有的智慧人中， 在他們所有的國家中， 沒有誰能與你相比！","WCB":"萬國的王啊，誰敢不敬畏你呢？ 因為你配受敬畏； 因為在列國所有的智者中， 在他們所有的王國裡， 沒有誰能與你相比。","NIV":"Who should not fear you, King of the nations? This is your due. Among all the wise leaders of the nations and in all their kingdoms, there is no one like you.","KJV":"Who would not fear thee, O King of nations? for to thee doth it appertain: forasmuch as among all the wise men of the nations, and in all their kingdoms, there is none like unto thee."},"fums":{"NIV":"GzoBKBwHuTnyJpoibd4lC8eW-uX_bTex0CASIYlJ67B09Y2ip6eBckEQWFsLwqzd7t_JL_jj9dshbvaSvLyliM-2bts_nrcDwL5o6TzebanTtsr0cRVidKzqaA91vtvhyNCZglDSgndO8PaAP7pWgwXADEEpx-4PaBXww0VJZeB8i627aFLmGGF7v1E-b0uAMmx2mggMEcoSbw8UrJ7H-7r_SsY0XU515VPR2MpCawtNZ3OXsy-rWahLHA"}},"nt":{"reference":"Acts 22:14-15","reference_zh":"使徒行傳 22:14–15","translations":{"CUV":"他又說：『我們祖宗的 神揀選了你，叫你明白他的旨意，又得見那義者，聽他口中所出的聲音。因為你要將所看見的，所聽見的，對著萬人為他作見證。","RCUV":"他又說：『我們祖宗的上帝揀選了你，讓你明白他的旨意，又看見那義者，聽見他口中所出的聲音。因為你要將所看見的、所聽見的，對着萬人作他的見證人。","CNVT":"他又說：『我們祖先的 神選派了你，讓你明白他的旨意，看見那義者，聽見他口中的聲音。因為你要把所看見所聽見的，向萬人為他作見證。","CSBT":"他又說：『我們祖先的神預先指定了你，使你明白他的旨意，看見那位義者，聽見他口中傳來的聲音，因為你將要做他的見證人，向所有的人見證你所看到的、你所聽到的。","WCB":"他又說：‘我們祖先的 神選派了你，讓你明白他的旨意，看見那義者，聽見他口裡的聲音，因為你將要作他的見證人，向萬人見證你所看見、所聽見的。","NIV":"“Then he said: ‘The God of our ancestors has chosen you to know his will and to see the Righteous One and to hear words from his mouth. You will be his witness to all people of what you have seen and heard.","KJV":"And he said, The God of our fathers hath chosen thee, that thou shouldest know his will, and see that Just One, and shouldest hear the voice of his mouth. For thou shalt be his witness unto all men of what thou hast seen and heard."},"fums":{"NIV":"G1sBABwHbqxlyoOgvZ79O6fyp0P3E3Z9VfNVmwKCZOnqC511pwfV_3iQy3d4lmZhWxJhgm1t5VkQN3tJeChJ0nbLP563A2BftOQ83m0u07pKlLDyITgW7WjfaXu3XT8YEcOgPUXAthLinAIAgT-WzkYLwAygPNVMH0jG-BMnSZOafmBqoTaXTM51DNjevy0_b0vQ0-2A8UQgglSWcNcQhdXzeD_4OA15JSkWLYxZh1RoSb51SbJ0q5JdXhZi"}},"prayer":"一個人被聖靈充滿，就有膽量不怕死，不怕人打，不怕魔鬼攻擊。你看使徒行傳第四章彼得、約翰他們站在審判官面前，能夠大膽地傳道說：除他以外，別無拯救，因為在天下人間，沒有賜下別的名，我們可以靠著得救。","readings":[{"reference":"Psalm 125","reference_zh":"詩篇 125"},{"reference":"1 Kings 8","reference_zh":"列王紀上 8"},{"reference":"John 19:17-37","reference_zh":"約翰福音 19:17–37"}],"source_url":"dataset://days_2026_q4/2026-11-16","translation":{"provider":"dataset","status":"already_zh","source_chars":97,"result_chars":97,"kept_english":false}}</script>
 </body>
 </html>

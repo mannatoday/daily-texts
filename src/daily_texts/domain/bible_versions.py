@@ -50,8 +50,12 @@ GATEWAY_VERSION_CODES: dict[str, str] = {
     "NIV": "NIV",
 }
 
-# Shown in the footer while that version is selected.
+# Shown in the footer while that version is selected, and on a share card
+# when that copyrighted version is chosen. CUV and KJV are public domain.
 VERSION_NOTICES: dict[str, str] = {
+    "RCUV": "經文引自《和合本修訂版》，版權屬於香港聖經公會。",
+    "CNVT": "經文引自《新譯本》，版權屬於環球聖經公會。",
+    "CSBT": "經文引自《中文標準譯本》，版權屬於亞洲聖經協會。",
     "WCB": "經文引自《環球聖經譯本》，版權屬於環球聖經公會。",
     "NIV": (
         "Scripture quotations taken from The Holy Bible, New International Version®, "

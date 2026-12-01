@@ -199,12 +199,58 @@
   <p class="ref">— John 15:12</p>
 </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="Share today’s reading">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Share image</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>Readings</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20132%3A1-9&amp;version=NIV" data-ref="Psalm 132:1-9" data-label-zh="詩篇 132:1–9" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 132:1-9"><span class="reading__ref">Psalm 132:1-9</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -234,6 +280,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-25","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 25 日（星期三）","date_title_en":"Wednesday, November 25, 2026","week_watchword":null,"ot":{"reference":"Psalm 119:45","reference_zh":"詩篇 119:45","translations":{"CUV":"我要自由而行（或譯：我要行在寬闊之地），因我素來考究你的訓詞。","RCUV":"我要自由而行([119.45]「自由而行」或譯「行在寬闊之地」。)， 因我尋求了你的訓詞。","CNVT":"我必行在寬闊之處，因為我一向尋求你的訓詞。","CSBT":"我要在寬廣之處【4】往來， 我必尋求你的訓誡。","WCB":"我要行在寬闊之處， 因我向來尋求你的訓言。","NIV":"I will walk about in freedom, for I have sought out your precepts.","KJV":"And I will walk at liberty: for I seek thy precepts."},"fums":{"NIV":"G0ABCB0HuTnyJpoibd4lDedSPvoKKZCbnJveKyBoHZauvjH19DRQLgysrQVh1pqfvp34Yr-mBznELSfJZBkVxcR3f_3jeTsAzIsGy-Pd5DKtq0QXVj4Ey6IszTbd3QydJqsOESFZwVkreLXDH_VdvwCYIigFo9sDVQF8blKkokfchdpC1NbbEWF7PyaetyXwmDa1TASG-HiJ9gQUrJ7He79o_rPiIiyWU5WsW6rAVVazEKqqi5h9nJU6zwsc"}},"nt":{"reference":"John 15:12","reference_zh":"約翰福音 15:12","translations":{"CUV":"你們要彼此相愛，像我愛你們一樣；這就是我的命令。","RCUV":"你們要彼此相愛，像我愛你們一樣，這是我的命令。","CNVT":"你們要彼此相愛，像我愛你們一樣，這就是我的命令。","CSBT":"這是我的命令：你們要彼此相愛，就像我愛了你們那樣。","WCB":"你們要彼此相愛，像我愛你們一樣，這就是我的命令。","NIV":"My command is this: Love each other as I have loved you.","KJV":"This is my commandment, That ye love one another, as I have loved you."},"fums":{"NIV":"Gz0BIIzTFfOihHVPyzGVjy7lWxZqfH5TQNA6LF19n55mGAAXBtbWgvDWbpfTd_ILXoPLQW54SS6PEmKufzxvB4B90YLzebe5TOsqUcLKh-BYtKNdU3G3vc7IMBoKQokexDmFqwf8UenUXQDMEJSTJvcHaBXwwUmTmh7nKtQWspEqY4Tt_ULteVsCKMu67hOBEYWypHcEKqyex_tsj0snYcW60IuQ5zr4WdFlkQIUa10Jk6xWSxw"}},"prayer":"主啊，求你收納我的全部自由、我的記憶、我的理解和我整個的意志。凡我所有、所擁有的，都是你所賜的；我如今把這一切都歸還給你，全交由你照你的旨意支配。只求你將你的愛與恩典賜給我，有了這些我就足夠了。","readings":[{"reference":"Psalm 132:1-9","reference_zh":"詩篇 132:1–9"},{"reference":"1 Kings 15","reference_zh":"列王紀上 15"},{"reference":"Acts 2:1-21","reference_zh":"使徒行傳 2:1–21"}],"source_url":"dataset://days_2026_q4/2026-11-25","translation":{"provider":"dataset","status":"already_zh","source_chars":97,"result_chars":97,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-25","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 25 日（星期三）","date_title_en":"Wednesday, November 25, 2026","week_watchword":null,"ot":{"reference":"Psalm 119:45","reference_zh":"詩篇 119:45","translations":{"CUV":"我要自由而行（或譯：我要行在寬闊之地），因我素來考究你的訓詞。","RCUV":"我要自由而行([119.45]「自由而行」或譯「行在寬闊之地」。)， 因我尋求了你的訓詞。","CNVT":"我必行在寬闊之處，因為我一向尋求你的訓詞。","CSBT":"我要在寬廣之處【4】往來， 我必尋求你的訓誡。","WCB":"我要行在寬闊之處， 因我向來尋求你的訓言。","NIV":"I will walk about in freedom, for I have sought out your precepts.","KJV":"And I will walk at liberty: for I seek thy precepts."},"fums":{"NIV":"G0ABCB0HuTnyJpoibd4lDedSPvoKKZCbnJveKyBoHZauvjH19DRQLgysrQVh1pqfvp34Yr-mBznELSfJZBkVxcR3f_3jeTsAzIsGy-Pd5DKtq0QXVj4Ey6IszTbd3QydJqsOESFZwVkreLXDH_VdvwCYIigFo9sDVQF8blKkokfchdpC1NbbEWF7PyaetyXwmDa1TASG-HiJ9gQUrJ7He79o_rPiIiyWU5WsW6rAVVazEKqqi5h9nJU6zwsc"}},"nt":{"reference":"John 15:12","reference_zh":"約翰福音 15:12","translations":{"CUV":"你們要彼此相愛，像我愛你們一樣；這就是我的命令。","RCUV":"你們要彼此相愛，像我愛你們一樣，這是我的命令。","CNVT":"你們要彼此相愛，像我愛你們一樣，這就是我的命令。","CSBT":"這是我的命令：你們要彼此相愛，就像我愛了你們那樣。","WCB":"你們要彼此相愛，像我愛你們一樣，這就是我的命令。","NIV":"My command is this: Love each other as I have loved you.","KJV":"This is my commandment, That ye love one another, as I have loved you."},"fums":{"NIV":"Gz0BIIzTFfOihHVPyzGVjy7lWxZqfH5TQNA6LF19n55mGAAXBtbWgvDWbpfTd_ILXoPLQW54SS6PEmKufzxvB4B90YLzebe5TOsqUcLKh-BYtKNdU3G3vc7IMBoKQokexDmFqwf8UenUXQDMEJSTJvcHaBXwwUmTmh7nKtQWspEqY4Tt_ULteVsCKMu67hOBEYWypHcEKqyex_tsj0snYcW60IuQ5zr4WdFlkQIUa10Jk6xWSxw"}},"prayer":"主啊，求你收納我的全部自由、我的記憶、我的理解和我整個的意志。凡我所有、所擁有的，都是你所賜的；我如今把這一切都歸還給你，全交由你照你的旨意支配。只求你將你的愛與恩典賜給我，有了這些我就足夠了。","readings":[{"reference":"Psalm 132:1-9","reference_zh":"詩篇 132:1–9"},{"reference":"1 Kings 15","reference_zh":"列王紀上 15"},{"reference":"Acts 2:1-21","reference_zh":"使徒行傳 2:1–21"}],"source_url":"dataset://days_2026_q4/2026-11-25","translation":{"provider":"dataset","status":"already_zh","source_chars":97,"result_chars":97,"kept_english":false}}</script>
 </body>
 </html>

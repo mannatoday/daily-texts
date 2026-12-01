@@ -207,12 +207,58 @@
     <p class="prayer-source">— Reginald Heber〈聖哉！聖哉！聖哉！(Holy, Holy, Holy)〉 <a class="prayer-listen" href="https://www.youtube.com/watch?v=VR-c7MSsbqs" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 聆聽這首詩歌">&#9834; 聆聽詩歌</a></p>
     </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="分享今日經文">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="分享今日經文">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">分享</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="關閉">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">分享連結</button>
+          <button type="button" class="share-panel__action" data-share="image">分享圖片</button>
+          <button type="button" class="share-panel__action" data-share="copy">複製文字</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">返回</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>內容</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> 舊約</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> 舊約＋新約</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> ＋短禱文</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>配色</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> 淺色</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> 深色</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>尺寸</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> 限動</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">用我正在讀的譯本</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">分享圖片</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>經文選讀</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2023&amp;version=RCU17TS" data-ref="Psalm 23" data-label-zh="詩篇 23" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 23"><span class="reading__ref">詩篇 23</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -243,6 +289,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">更多</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-10-11","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 11 日（星期日）（聖靈降臨後第二十個主日）","date_title_en":"Sunday, October 11, 2026 (Twentyieth Sunday after Pentecost)","week_watchword":null,"ot":{"reference":"Judges 8:23","reference_zh":"士師記 8:23","translations":{"CUV":"基甸說：「我不管理你們，我的兒子也不管理你們，惟有耶和華管理你們。」","RCUV":"基甸 對他們說：「我不治理你們，我的兒子也不治理你們，耶和華會治理你們。」","CNVT":"基甸回答他們：「我不統治你們，我的子孫也不統治你們，唯有耶和華統治你們。」","CSBT":"但 基甸 對他們說：「我不管轄你們，我的兒子也不管轄你們；耶和華會管轄你們。」","WCB":"基甸回答他們：“我自己不統治你們，我的子孫也不統治你們，統治你們的是耶和華。”","NIV":"But Gideon told them, “I will not rule over you, nor will my son rule over you. The Lord will rule over you.”","KJV":"And Gideon said unto them, I will not rule over you, neither shall my son rule over you: the LORD shall rule over you."},"fums":{"NIV":"GzoBCIzTFfOihHXPxDWVP11KUtY_FHJTHQC2DktX36engXJBEFhbC8Ks3e7fyS_44_XbIW72krz4KuKzrdv2j-ftALAvsnge7zblVlaR2K_Ee0dZO7KnOt_tuBuYbFgQalpg5xQeH_BH22q0AJghKCXZ_YGtAr64aCJNAvrmY2U2UcIEYXu_Uj5vS6AybHiaCgwZypJvD6Sweh7v-z5bpHmJba7zvMy1n1PUxTXWsnDLkGKZ59Jw"}},"nt":{"reference":"John 20:28","reference_zh":"約翰福音 20:28","translations":{"CUV":"多馬說：「我的主！我的 神！」","RCUV":"多馬 回答，對他說：「我的主！我的上帝！」","CNVT":"多馬對他說：「我的主！我的 神！」","CSBT":"多馬 回答耶穌，說：「我的主，我的神！」","WCB":"多馬對他說：“我的主！我的 神！”","NIV":"Thomas said to him, “My Lord and my God!”","KJV":"And Thomas answered and said unto him, My Lord and my God."},"fums":{"NIV":"Gz0BgBwHbqxlyoOgvZ6Vayq_OnSQJ6HK41v1kJQpWbr6Qudtu467dTqeIA59vmgEnVa0fmd2u0Egpz5EXG7YMt3xj-ftAPgXeWoe776s2joXxJpFNVBlA_k3au5-Mlo4DhIVoL8Gh2CwcscfY3bjAXAFGFUMYQOxAnzfwhJZEpZvWjSsro5hCdje15PPWwIl045cVwohgpzQ7UEG-Xm8X-y_zlE1qdqy02BVUrItVa0tctKQuMspIQw"}},"prayer":"聖哉，聖哉，聖哉！全能的大主宰！清晨我眾歌聲，穿雲上達主前。聖哉，聖哉，聖哉！慈悲又全能！榮耀與讚美，歸於三一神。","readings":[{"reference":"Psalm 23","reference_zh":"詩篇 23"},{"reference":"Isaiah 25:1-9","reference_zh":"以賽亞書 25:1–9"},{"reference":"Philippians 4:1-9","reference_zh":"腓立比書 4:1–9"},{"reference":"Matthew 22:1-14","reference_zh":"馬太福音 22:1–14"}],"source_url":"dataset://days_2026_q4/2026-10-11","translation":{"provider":"dataset","status":"already_zh","source_chars":57,"result_chars":57,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-10-11","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 10 月 11 日（星期日）（聖靈降臨後第二十個主日）","date_title_en":"Sunday, October 11, 2026 (Twentyieth Sunday after Pentecost)","week_watchword":null,"ot":{"reference":"Judges 8:23","reference_zh":"士師記 8:23","translations":{"CUV":"基甸說：「我不管理你們，我的兒子也不管理你們，惟有耶和華管理你們。」","RCUV":"基甸 對他們說：「我不治理你們，我的兒子也不治理你們，耶和華會治理你們。」","CNVT":"基甸回答他們：「我不統治你們，我的子孫也不統治你們，唯有耶和華統治你們。」","CSBT":"但 基甸 對他們說：「我不管轄你們，我的兒子也不管轄你們；耶和華會管轄你們。」","WCB":"基甸回答他們：“我自己不統治你們，我的子孫也不統治你們，統治你們的是耶和華。”","NIV":"But Gideon told them, “I will not rule over you, nor will my son rule over you. The Lord will rule over you.”","KJV":"And Gideon said unto them, I will not rule over you, neither shall my son rule over you: the LORD shall rule over you."},"fums":{"NIV":"GzoBCIzTFfOihHXPxDWVP11KUtY_FHJTHQC2DktX36engXJBEFhbC8Ks3e7fyS_44_XbIW72krz4KuKzrdv2j-ftALAvsnge7zblVlaR2K_Ee0dZO7KnOt_tuBuYbFgQalpg5xQeH_BH22q0AJghKCXZ_YGtAr64aCJNAvrmY2U2UcIEYXu_Uj5vS6AybHiaCgwZypJvD6Sweh7v-z5bpHmJba7zvMy1n1PUxTXWsnDLkGKZ59Jw"}},"nt":{"reference":"John 20:28","reference_zh":"約翰福音 20:28","translations":{"CUV":"多馬說：「我的主！我的 神！」","RCUV":"多馬 回答，對他說：「我的主！我的上帝！」","CNVT":"多馬對他說：「我的主！我的 神！」","CSBT":"多馬 回答耶穌，說：「我的主，我的神！」","WCB":"多馬對他說：“我的主！我的 神！”","NIV":"Thomas said to him, “My Lord and my God!”","KJV":"And Thomas answered and said unto him, My Lord and my God."},"fums":{"NIV":"Gz0BgBwHbqxlyoOgvZ6Vayq_OnSQJ6HK41v1kJQpWbr6Qudtu467dTqeIA59vmgEnVa0fmd2u0Egpz5EXG7YMt3xj-ftAPgXeWoe776s2joXxJpFNVBlA_k3au5-Mlo4DhIVoL8Gh2CwcscfY3bjAXAFGFUMYQOxAnzfwhJZEpZvWjSsro5hCdje15PPWwIl045cVwohgpzQ7UEG-Xm8X-y_zlE1qdqy02BVUrItVa0tctKQuMspIQw"}},"prayer":"聖哉，聖哉，聖哉！全能的大主宰！清晨我眾歌聲，穿雲上達主前。聖哉，聖哉，聖哉！慈悲又全能！榮耀與讚美，歸於三一神。","readings":[{"reference":"Psalm 23","reference_zh":"詩篇 23"},{"reference":"Isaiah 25:1-9","reference_zh":"以賽亞書 25:1–9"},{"reference":"Philippians 4:1-9","reference_zh":"腓立比書 4:1–9"},{"reference":"Matthew 22:1-14","reference_zh":"馬太福音 22:1–14"}],"source_url":"dataset://days_2026_q4/2026-10-11","translation":{"provider":"dataset","status":"already_zh","source_chars":57,"result_chars":57,"kept_english":false}}</script>
 </body>
 </html>

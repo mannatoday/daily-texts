@@ -207,12 +207,58 @@
     <p class="prayer-source">— 馬丁路德〈路德晨禱〉</p>
     </div>
     <div class="share-bar">
-      <button type="button" class="share-btn" id="share-day" aria-label="分享今日經文">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="分享今日經文">
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
       <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">分享</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="關閉">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">分享連結</button>
+          <button type="button" class="share-panel__action" data-share="image">分享圖片</button>
+          <button type="button" class="share-panel__action" data-share="copy">複製文字</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">返回</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>內容</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> 舊約</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> 舊約＋新約</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> ＋短禱文</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>配色</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> 淺色</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> 深色</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>尺寸</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> 限動</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">用我正在讀的譯本</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">分享圖片</button>
+        </div>
+      </div>
+    </dialog>
     </div>
     <h2>經文選讀</h2>
     <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20124&amp;version=RCU17TS" data-ref="Psalm 124" data-label-zh="詩篇 124" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 124"><span class="reading__ref">詩篇 124</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
@@ -242,6 +288,6 @@
     <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">更多</span></a>
   </nav>
   </div>
-  <script type="application/json" id="day-data">{"date":"2026-11-14","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 14 日（星期六）","date_title_en":"Saturday, November 14, 2026","week_watchword":null,"ot":{"reference":"1 Kings 8:57","reference_zh":"列王紀上 8:57","translations":{"CUV":"願耶和華─我們的 神與我們同在，像與我們列祖同在一樣，不撇下我們，不丟棄我們，","RCUV":"願耶和華－我們的上帝與我們同在，像與我們列祖同在一樣，不撇下我們，不丟棄我們，","CNVT":"願耶和華我們的 神與我們同在，像與我們的列祖同在一樣。願他不離棄我們，也不撇下我們。","CSBT":"願我們的神耶和華與我們同在，就像他與我們的祖先同在那樣。願他不離棄我們，也不撇棄我們，","WCB":"願耶和華我們的 神與我們同在，像與我們的列祖同在一樣。願他不離棄我們，不丟棄我們。","NIV":"May the Lord our God be with us as he was with our ancestors; may he never leave us nor forsake us.","KJV":"The LORD our God be with us, as he was with our fathers: let him not leave us, nor forsake us:"},"fums":{"NIV":"GzoBoBwHbqxlyoOgvR5Etqbyo_cIhftUuFYBQbJ09YXO23Ydd-twOJ4ggs5e9PrR-p1ZsxsEsTlKIiazvMzb9s_zdgDzcgaax7spddpW2fm4CjFaV5V15onOd-NGg646FVDd4q0VDp78abIaFmAGlBLYfeCq8Hcr5ZxyAeRbrD0lHVIbg-39NuV5W4LIsIHTRCDET5bY9jhh9Tzet_pexbZK1i1VXE6DisVmNV1Vq6qtq9ly6qORHQM"}},"nt":{"reference":"Acts 13:32-33","reference_zh":"使徒行傳 13:32–33","translations":{"CUV":"我們也報好信息給你們，就是那應許祖宗的話，神已經向我們這作兒女的應驗，叫耶穌復活了。正如詩篇第二篇上記著說：你是我的兒子，我今日生你。","RCUV":"我們報好信息給你們，就是那應許祖宗的話，上帝已經向我們這些作他們兒女的( [ 13.33] 「向我們…兒女的」：有古卷是「向我們的兒女」。)應驗，使耶穌復活了。正如《詩篇》第二篇上記着： 『你是我的兒子， 我今日生了你。』","CNVT":"我們報好信息給你們： 神給列祖的應許，藉著耶穌的復活，向我們這些作子孫的應驗了。就如詩篇第二篇所記的：『你是我的兒子，我今日生了你。』","CSBT":"而我們也把應許給祖先的這福音傳給你們，因為神使耶穌復活，已經為我們這些做他們兒女【13】的成全了這應許，正如詩篇第二篇也記著：『你是我的兒子，我今天生了你。』【14】","WCB":"我們報給你們好信息，就是 神給列祖的應許實現了；神藉著耶穌的復活，已經向我們這些做子孫的應驗了這應許。正如詩篇第二篇所記的：‘你是我的兒子，我今天生了你。’","NIV":"“We tell you the good news: What God promised our ancestors he has fulfilled for us, their children, by raising up Jesus. As it is written in the second Psalm: “ ‘You are my son; today I have become your father.’","KJV":"And we declare unto you glad tidings, how that the promise which was made unto the fathers, God hath fulfilled the same unto us their children, in that he hath raised up Jesus again; as it is also written in the second psalm, Thou art my Son, this day have I begotten thee."},"fums":{"NIV":"G1sBAJwHto388lqYICzrdy0is7XX_5xO-aezfrLreig8Ctc9k6WrL3Tetuu4V52OLYL2etFrBp3W7Myg1Q2CuOUkYTCR5O-395wzyJckOY-XDLFIrSdtW2OtosgVyTsdL5l_foKMMJp7MmBajZRiACBwQ1ffGkyBclc3bUjGoG9dcCJOhvGbjZkLIiT7B8P1bPk5G9AzbIH5BCJIpYG7RQzts1wLf7dV1XoqibekW26tq3hRpIIn35SqKJuyV4QB"}},"prayer":"我感謝你，我的天父，藉著你的愛子耶穌基督，因你今夜保守我脫離一切災害與危險；求你今日也保守我脫離罪惡與一切兇惡，使我一切所行都蒙你喜悅。願你的聖天使與我同在，使那惡者不能勝過我。","readings":[{"reference":"Psalm 124","reference_zh":"詩篇 124"},{"reference":"1 Kings 7","reference_zh":"列王紀上 7"},{"reference":"John 19:1-16","reference_zh":"約翰福音 19:1–16"}],"source_url":"dataset://days_2026_q4/2026-11-14","translation":{"provider":"dataset","status":"already_zh","source_chars":89,"result_chars":89,"kept_english":false}}</script>
+  <script type="application/json" id="day-data">{"date":"2026-11-14","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide."},"date_title_zh":"2026 年 11 月 14 日（星期六）","date_title_en":"Saturday, November 14, 2026","week_watchword":null,"ot":{"reference":"1 Kings 8:57","reference_zh":"列王紀上 8:57","translations":{"CUV":"願耶和華─我們的 神與我們同在，像與我們列祖同在一樣，不撇下我們，不丟棄我們，","RCUV":"願耶和華－我們的上帝與我們同在，像與我們列祖同在一樣，不撇下我們，不丟棄我們，","CNVT":"願耶和華我們的 神與我們同在，像與我們的列祖同在一樣。願他不離棄我們，也不撇下我們。","CSBT":"願我們的神耶和華與我們同在，就像他與我們的祖先同在那樣。願他不離棄我們，也不撇棄我們，","WCB":"願耶和華我們的 神與我們同在，像與我們的列祖同在一樣。願他不離棄我們，不丟棄我們。","NIV":"May the Lord our God be with us as he was with our ancestors; may he never leave us nor forsake us.","KJV":"The LORD our God be with us, as he was with our fathers: let him not leave us, nor forsake us:"},"fums":{"NIV":"GzoBoBwHbqxlyoOgvR5Etqbyo_cIhftUuFYBQbJ09YXO23Ydd-twOJ4ggs5e9PrR-p1ZsxsEsTlKIiazvMzb9s_zdgDzcgaax7spddpW2fm4CjFaV5V15onOd-NGg646FVDd4q0VDp78abIaFmAGlBLYfeCq8Hcr5ZxyAeRbrD0lHVIbg-39NuV5W4LIsIHTRCDET5bY9jhh9Tzet_pexbZK1i1VXE6DisVmNV1Vq6qtq9ly6qORHQM"}},"nt":{"reference":"Acts 13:32-33","reference_zh":"使徒行傳 13:32–33","translations":{"CUV":"我們也報好信息給你們，就是那應許祖宗的話，神已經向我們這作兒女的應驗，叫耶穌復活了。正如詩篇第二篇上記著說：你是我的兒子，我今日生你。","RCUV":"我們報好信息給你們，就是那應許祖宗的話，上帝已經向我們這些作他們兒女的( [ 13.33] 「向我們…兒女的」：有古卷是「向我們的兒女」。)應驗，使耶穌復活了。正如《詩篇》第二篇上記着： 『你是我的兒子， 我今日生了你。』","CNVT":"我們報好信息給你們： 神給列祖的應許，藉著耶穌的復活，向我們這些作子孫的應驗了。就如詩篇第二篇所記的：『你是我的兒子，我今日生了你。』","CSBT":"而我們也把應許給祖先的這福音傳給你們，因為神使耶穌復活，已經為我們這些做他們兒女【13】的成全了這應許，正如詩篇第二篇也記著：『你是我的兒子，我今天生了你。』【14】","WCB":"我們報給你們好信息，就是 神給列祖的應許實現了；神藉著耶穌的復活，已經向我們這些做子孫的應驗了這應許。正如詩篇第二篇所記的：‘你是我的兒子，我今天生了你。’","NIV":"“We tell you the good news: What God promised our ancestors he has fulfilled for us, their children, by raising up Jesus. As it is written in the second Psalm: “ ‘You are my son; today I have become your father.’","KJV":"And we declare unto you glad tidings, how that the promise which was made unto the fathers, God hath fulfilled the same unto us their children, in that he hath raised up Jesus again; as it is also written in the second psalm, Thou art my Son, this day have I begotten thee."},"fums":{"NIV":"G1sBAJwHto388lqYICzrdy0is7XX_5xO-aezfrLreig8Ctc9k6WrL3Tetuu4V52OLYL2etFrBp3W7Myg1Q2CuOUkYTCR5O-395wzyJckOY-XDLFIrSdtW2OtosgVyTsdL5l_foKMMJp7MmBajZRiACBwQ1ffGkyBclc3bUjGoG9dcCJOhvGbjZkLIiT7B8P1bPk5G9AzbIH5BCJIpYG7RQzts1wLf7dV1XoqibekW26tq3hRpIIn35SqKJuyV4QB"}},"prayer":"我感謝你，我的天父，藉著你的愛子耶穌基督，因你今夜保守我脫離一切災害與危險；求你今日也保守我脫離罪惡與一切兇惡，使我一切所行都蒙你喜悅。願你的聖天使與我同在，使那惡者不能勝過我。","readings":[{"reference":"Psalm 124","reference_zh":"詩篇 124"},{"reference":"1 Kings 7","reference_zh":"列王紀上 7"},{"reference":"John 19:1-16","reference_zh":"約翰福音 19:1–16"}],"source_url":"dataset://days_2026_q4/2026-11-14","translation":{"provider":"dataset","status":"already_zh","source_chars":89,"result_chars":89,"kept_english":false}}</script>
 </body>
 </html>

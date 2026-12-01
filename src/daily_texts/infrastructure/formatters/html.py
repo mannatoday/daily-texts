@@ -305,18 +305,97 @@ _SHARE_ICON = (
     "</svg>"
 )
 
+def _share_pick(name: str, value: str, label: str, *, checked: bool = False) -> str:
+    mark = " checked" if checked else ""
+    return (
+        f'<label><input type="radio" name="{name}" value="{value}"{mark}> '
+        f"{label}</label>"
+    )
+
+
 def share_bar_html(lang: str) -> str:
-    """Day-level share control under the reading, not part of the prayer."""
+    """Day-level share control under the reading, not part of the prayer.
+
+    The button opens a panel: share the link, share an image card, or copy
+    the text. The image options stay hidden until the reader asks for one.
+    """
     label = ui(lang, "分享", "Share")
     named = ui(lang, "分享今日經文", "Share today’s reading")
+    title = ui(lang, "分享", "Share")
+    close = ui(lang, "關閉", "Close")
+    link = ui(lang, "分享連結", "Share link")
+    image = ui(lang, "分享圖片", "Share image")
+    copy = ui(lang, "複製文字", "Copy text")
+    back = ui(lang, "返回", "Back")
+    content = ui(lang, "內容", "Content")
+    ot_only = ui(lang, "舊約", "Old Testament")
+    both = ui(lang, "舊約＋新約", "Old and New")
+    prayer = ui(lang, "＋短禱文", "With prayer")
+    theme = ui(lang, "配色", "Theme")
+    light = ui(lang, "淺色", "Light")
+    dark = ui(lang, "深色", "Dark")
+    size = ui(lang, "尺寸", "Size")
+    story = ui(lang, "限動", "Story")
+    version = ui(lang, "用我正在讀的譯本", "Use the version I'm reading")
+    go = ui(lang, "分享圖片", "Share image")
+    picks = "share-card-content"
     return (
         '    <div class="share-bar">\n'
-        f'      <button type="button" class="share-btn" id="share-day" aria-label="{named}">\n'
+        f'      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog"'
+        f' aria-controls="share-panel" aria-expanded="false" aria-label="{named}">\n'
         f'        <span class="share-btn__icon">{_SHARE_ICON}</span>\n'
         f'        <span class="share-btn__label">{label}</span>\n'
         "      </button>\n"
         '      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>\n'
         "    </div>\n"
+        '    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">\n'
+        '      <div class="share-panel__sheet">\n'
+        '        <span class="share-panel__grab" aria-hidden="true"></span>\n'
+        '        <div class="share-panel__head">\n'
+        f'          <h2 class="share-panel__title" id="share-panel-title">{title}</h2>\n'
+        f'          <button type="button" class="share-panel__close" id="share-panel-close"'
+        f' aria-label="{close}">×</button>\n'
+        "        </div>\n"
+        '        <div class="share-panel__actions" id="share-actions">\n'
+        f'          <button type="button" class="share-panel__action" data-share="link">{link}</button>\n'
+        f'          <button type="button" class="share-panel__action" data-share="image">{image}</button>\n'
+        f'          <button type="button" class="share-panel__action" data-share="copy">{copy}</button>\n'
+        "        </div>\n"
+        '        <div class="share-card" id="share-card" hidden>\n'
+        f'          <button type="button" class="share-card__back" id="share-card-back">{back}</button>\n'
+        '          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>\n'
+        '          <p class="share-card__note" id="share-card-note"></p>\n'
+        '          <fieldset class="share-card__set">\n'
+        f"            <legend>{content}</legend>\n"
+        '            <div class="share-card__picks">\n'
+        f"              {_share_pick(picks, 'ot', ot_only)}\n"
+        f"              {_share_pick(picks, 'both', both, checked=True)}\n"
+        f"              {_share_pick(picks, 'prayer', prayer)}\n"
+        "            </div>\n"
+        "          </fieldset>\n"
+        '          <fieldset class="share-card__set">\n'
+        f"            <legend>{theme}</legend>\n"
+        '            <div class="share-card__picks">\n'
+        f"              {_share_pick('share-card-theme', 'light', light, checked=True)}\n"
+        f"              {_share_pick('share-card-theme', 'dark', dark)}\n"
+        "            </div>\n"
+        "          </fieldset>\n"
+        '          <fieldset class="share-card__set">\n'
+        f"            <legend>{size}</legend>\n"
+        '            <div class="share-card__picks">\n'
+        f"              {_share_pick('share-card-size', 'card', '4:5', checked=True)}\n"
+        f"              {_share_pick('share-card-size', 'story', story)}\n"
+        "            </div>\n"
+        "          </fieldset>\n"
+        '          <label class="share-card__check" id="share-card-current-wrap" hidden>\n'
+        '            <input type="checkbox" id="share-card-current">\n'
+        f'            <span id="share-card-current-label">{version}</span>\n'
+        "          </label>\n"
+        f'          <button type="button" class="share-panel__action share-panel__action--primary"'
+        f' id="share-card-go">{go}</button>\n'
+        "        </div>\n"
+        "      </div>\n"
+        "    </dialog>\n"
     )
 
 # Bottom tab bar shared by every site page. Fixed on phones (icon over label),
