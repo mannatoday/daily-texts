@@ -247,6 +247,23 @@
     applyNotice(version);
     remember(VERSION_KEY + "." + lang, version);
     syncUrl(version);
+    keepVersion(version);
+  }
+
+  function keepVersion(version) {
+    if (!version) return;
+    var links = document.querySelectorAll(".day-nav--date a[href], a.day-today");
+    Array.prototype.forEach.call(links, function (link) {
+      var href = link.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#") return;
+      try {
+        var url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        url.searchParams.set("version", version);
+        var file = url.pathname.split("/").pop() || href;
+        link.setAttribute("href", file + url.search + url.hash);
+      } catch (err) {}
+    });
   }
 
   if (window.__dailyTextsRedirect) {

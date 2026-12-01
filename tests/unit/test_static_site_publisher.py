@@ -51,6 +51,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "day-nav__home" not in html
     assert "前一日" in html
     assert "後一日" in html
+    assert "day-nav__btn" in html
+    assert "archive.html#2026-08-01" in html
+    assert "day-nav--end" in html
+    assert 'aria-live="polite"' in html
     assert "index.html" in html
     assert "原文連結" not in html
     assert "Moravian Daily Texts</a>" not in html

@@ -29,6 +29,31 @@ def format_date_zh(day: date) -> str:
     return f"{day.year} 年 {day.month} 月 {day.day} 日（{_WEEKDAYS_ZH[day.weekday()]}）"
 
 
+_SHORT_WEEK_ZH = ("一", "二", "三", "四", "五", "六", "日")
+_SHORT_WEEK_EN = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_SHORT_MONTH_EN = (
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+)
+
+
+def short_date(day: date, lang: str) -> str:
+    """Compact date for the day-nav pill."""
+    if lang == "en":
+        return f"{_SHORT_WEEK_EN[day.weekday()]}, {_SHORT_MONTH_EN[day.month - 1]} {day.day}"
+    return f"{day.month}月{day.day}日 週{_SHORT_WEEK_ZH[day.weekday()]}"
+
+
 def format_date_en(day: date) -> str:
     """English date like ``Saturday, August 1, 2026``."""
     return f"{_WEEKDAYS_EN[day.weekday()]}, {_MONTHS_EN[day.month - 1]} {day.day}, {day.year}"

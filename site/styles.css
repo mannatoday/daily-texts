@@ -307,14 +307,79 @@ html[data-lang="en"] .prayer-block {
 }
 
 .day-nav--date {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  margin-bottom: 1.35rem;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
   padding-bottom: 0;
   border-bottom: none;
 }
 
-.day-nav--date > h1 {
+.day-nav--end {
+  margin-top: 1.75rem;
+  margin-bottom: 0;
+}
+
+.day-nav__btn {
+  width: 100%;
+}
+
+.day-nav__btn,
+.day-nav__title a {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--text-soft);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.day-nav__title {
+  margin: 0;
   min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.day-nav__title a {
+  gap: 0.35rem;
+  padding: 0 0.55rem;
+}
+
+.day-nav__title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-nav__cal {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.day-nav--date [aria-disabled="true"] {
+  visibility: visible;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+a.day-today {
+  display: table;
+  margin: -0.15rem auto 0.9rem;
+  min-height: 2rem;
+  padding: 0.15rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
 }
 
 .day-nav a,
@@ -387,17 +452,7 @@ article > h1 {
   text-align: center;
 }
 
-/* The date stays the page heading, set like the other small labels. */
-.day-nav--date > h1 {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.45;
-  color: var(--text-soft);
-  text-align: center;
-}
+/* The date stays the page heading, inside the center pill. */
 
 article h2 {
   margin: 2.6rem 0 0.9rem;
@@ -502,41 +557,67 @@ article > h1 + .day-share,
   cursor: pointer;
 }
 
+.share-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 0.65rem;
+  align-items: center;
+}
+
 .share-bar .amen-btn,
 .share-bar .share-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   box-sizing: border-box;
-  min-height: 2.5rem;
-  min-width: 6.5rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
   margin: 0;
-  padding: 0.15rem 1.15rem;
-  border: 1px solid var(--text-soft);
+  padding: 0.15rem 0.7rem;
   border-radius: 999px;
-  background: transparent;
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
+  letter-spacing: 0.08em;
+  text-indent: 0;
+}
+
+.share-bar .amen-btn {
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.share-bar .share-btn {
+  border: 1px solid var(--text-soft);
+  background: transparent;
   color: var(--text);
 }
 
 .share-bar .share-btn__icon {
-  display: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
 }
 
 .share-bar .amen-btn:hover,
-.share-bar .amen-btn:focus-visible,
+.share-bar .amen-btn:focus-visible {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  color: var(--bg);
+}
+
 .share-bar .share-btn:hover,
 .share-bar .share-btn:focus-visible {
-  border-color: var(--lamp);
+  border-color: var(--text);
   color: var(--text);
 }
 
-.amen-btn[aria-pressed="true"] {
+.share-bar .amen-btn[aria-pressed="true"] {
   border-color: var(--lamp);
-  background: color-mix(in srgb, var(--lamp) 20%, transparent);
+  background: var(--lamp);
+  color: #1c1408;
 }
 
 .practice-lamp {
@@ -837,14 +918,21 @@ a.prayer-listen:focus-visible {
 /* Share — a day-level action that closes the OT/NT/prayer group.
    One quiet button; the system sheet lists LINE, Messages, Mail, etc. */
 .share-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
   margin: 2.1rem 0 0;
   padding-top: 1.85rem;
   border-top: 1px solid var(--rule);
+}
+
+.share-bar .practice-streak,
+.share-status {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.share-status:empty {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
 }
 
 .share-btn {
@@ -1143,6 +1231,12 @@ a.cal-day:focus-visible {
 
 .cal-day--today {
   box-shadow: inset 0 0 0 1.5px var(--link);
+  font-weight: 500;
+}
+
+a.cal-day--mark {
+  box-shadow: inset 0 0 0 2px var(--lamp);
+  background: color-mix(in srgb, var(--lamp) 30%, transparent);
   font-weight: 500;
 }
 
@@ -1600,8 +1694,8 @@ footer.site-foot {
 
   .skip-link,
   .day-nav:not(.day-nav--date),
-  .day-nav--date a,
-  .day-nav--date [aria-disabled="true"],
+  .day-nav--date,
+  .day-today,
   .version-picker,
   .share-bar,
   .home-screen-note,

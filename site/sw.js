@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-155ad0c0edd9";
+var CACHE = "daily-texts-974aa9c9dc0e";
 var SHELL = [
   "index.html",
   "today.html",

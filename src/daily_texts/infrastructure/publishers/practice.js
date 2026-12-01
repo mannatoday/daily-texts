@@ -187,7 +187,17 @@
     var prayLamp = lamp(prayer ? prayer.querySelector("h2") : null);
     var wordLamp = lamp(share.querySelector("h2"));
 
-    var amenBtn = button("amen-btn", en ? "Amen" : "阿們");
+    var amenBtn = document.createElement("button");
+    amenBtn.type = "button";
+    amenBtn.className = "amen-btn";
+    amenBtn.innerHTML =
+      '<span class="share-btn__icon" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 19.2s-6.2-3.9-6.2-8a3.3 3.3 0 0 1 6.2-1.6 3.3 3.3 0 0 1 6.2 1.6c0 4.1-6.2 8-6.2 8z"/>' +
+      '<path d="M9.2 11.1 11.1 13l3.5-3.7"/>' +
+      "</svg></span>" +
+      '<span class="amen-btn__label"></span>';
     var streakLine = document.createElement("span");
     streakLine.className = "practice-streak";
     streakLine.hidden = true;
@@ -267,6 +277,8 @@
       if (noteLamp) noteLamp.classList.toggle("is-lit", noted);
       if (prayLamp) prayLamp.classList.toggle("is-lit", done);
       amenBtn.setAttribute("aria-pressed", done ? "true" : "false");
+      var amenLabel = amenBtn.querySelector(".amen-btn__label");
+      if (amenLabel) amenLabel.textContent = done ? (en ? "Amen ✓" : "阿們 ✓") : (en ? "Amen" : "阿們");
       var count = streak(readMap(READ_KEY));
       var showStreak = date === iso(new Date()) && count;
       streakLine.textContent = streakLabel(count);
@@ -315,6 +327,51 @@
       if (!ok) setSaveStatus(false);
     });
     refresh();
+    mountTodayChip(date);
+    bindDayKeys();
+  }
+
+  function mountTodayChip(date) {
+    if (!date || date === iso(new Date()) || document.querySelector(".day-today")) return;
+    var nav = document.querySelector(".day-nav--date");
+    if (!nav) return;
+    var link = document.createElement("a");
+    link.className = "day-today";
+    link.href = "today.html" + window.location.search;
+    link.textContent = english() ? "Today" : "今日";
+    nav.insertAdjacentElement("afterend", link);
+  }
+
+  function goDay(side) {
+    var link = document.querySelector(".day-nav--date a.day-nav__" + side);
+    if (link) window.location.href = link.href;
+  }
+
+  function bindDayKeys() {
+    if (document.documentElement.getAttribute("data-day-keys")) return;
+    if (!document.querySelector(".day-nav--date")) return;
+    document.documentElement.setAttribute("data-day-keys", "1");
+    document.addEventListener("keydown", function (event) {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      var tag = event.target && event.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (event.target && event.target.isContentEditable)) return;
+      if (event.key === "ArrowLeft") goDay("prev");
+      if (event.key === "ArrowRight") goDay("next");
+    });
+    var startX = 0;
+    var startY = 0;
+    document.addEventListener("touchstart", function (event) {
+      if (!event.touches || event.touches.length !== 1) return;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", function (event) {
+      if (!event.changedTouches || !event.changedTouches.length) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy)) return;
+      goDay(dx > 0 ? "prev" : "next");
+    }, { passive: true });
   }
 
   function markCalendar() {
@@ -369,6 +426,20 @@
     if (month.length < 2) month = "0" + month;
     var pick = document.getElementById("cal-" + now.getFullYear() + "-" + month);
     if (pick) pick.checked = true;
+  }
+
+  function openHashedDay() {
+    var hash = "";
+    try { hash = decodeURIComponent((window.location.hash || "").replace(/^#/, "")); } catch (err) { return; }
+    if (!/^\d{4}-\d{2}(?:-\d{2})?$/.test(hash)) return;
+    var month = document.getElementById("cal-" + hash.slice(0, 7));
+    if (month) month.checked = true;
+    var day = document.getElementById(hash);
+    if (!day) return;
+    day.classList.add("cal-day--mark");
+    window.setTimeout(function () {
+      if (day.scrollIntoView) day.scrollIntoView({ block: "center" });
+    }, 0);
   }
 
   function dayLabel(date) {
@@ -562,6 +633,7 @@
     var date = pageDate();
     if (date) mountDay(date);
     openThisMonth();
+    openHashedDay();
     markCalendar();
     markHome();
     mountNotebook();
