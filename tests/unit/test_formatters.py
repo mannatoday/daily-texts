@@ -98,6 +98,10 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert 'id="day-data"' in out.content
     assert 'data-verse="ot"' in out.content
     assert 'data-verse="nt"' in out.content
+    assert '<p class="verse-kicker">舊約</p>' in out.content
+    assert '<p class="verse-kicker">新約</p>' in out.content
+    assert out.content.index("舊約") < out.content.index('data-verse="ot"')
+    assert out.content.index("新約") < out.content.index('data-verse="nt"')
     assert "和合舊約。" in out.content  # embedded in day-data JSON
     assert "CCBT" not in out.content
     assert "bible-version-hint" not in out.content
@@ -164,6 +168,8 @@ def test_html_formatter_english_site_page_bakes_english_verse() -> None:
     )
     assert '<p class="verse" data-verse="ot">I will refine them, NIV.</p>' in html
     assert '<p class="verse" data-verse="nt">Pray, NIV.</p>' in html
+    assert '<p class="verse-kicker">Old Testament</p>' in html
+    assert '<p class="verse-kicker">New Testament</p>' in html
     assert "<h2>Verses of the Day</h2>" in html
     assert "<h2>New Testament</h2>" not in html
     assert 'class="prayer"' not in html

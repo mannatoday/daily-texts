@@ -217,6 +217,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "首頁" in about
     assert "歷日檔案" not in html
     assert 'class="today-open"' in index
+    assert '<p class="verse-kicker">舊約</p>' in html
+    assert '<p class="verse-kicker">新約</p>' in html
+    assert '<p class="verse-kicker">舊約</p>' in index
     assert "我要熬煉他們。" in index
     assert "開始今日靈修" in index
     assert 'class="today-open__go"' in index
