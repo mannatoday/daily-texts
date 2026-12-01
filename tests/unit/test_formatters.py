@@ -102,7 +102,8 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert "CCBT" not in out.content
     assert "bible-version-hint" not in out.content
     assert "[閱讀 ·" not in out.content
-    assert "[閱讀]" in out.content
+    assert "reading__icon" in out.content
+    assert "[閱讀]" not in out.content
     assert "today.html" in out.content
     assert 'class="tab__label"' in out.content
     assert "<h2>每日經文</h2>" in out.content

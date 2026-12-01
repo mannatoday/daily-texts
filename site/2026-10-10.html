@@ -118,23 +118,31 @@
       <a class="lang-toggle__btn" href="2026-10-10.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
       <a class="lang-toggle__btn" href="en/2026-10-10.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">閱讀譯本</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="閱讀設定">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">閱讀譯本</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="CUV">和合本</option>
       <option value="RCUV" selected>和合本修訂版</option>
       <option value="CNVT">新譯本</option>
       <option value="CSBT">中文標準譯本</option>
       <option value="WCB">環球聖經譯本</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="日期導覽">
-    <a class="day-nav__prev" href="2026-10-09.html">← 前一日</a>
-    <h1>2026 年 10 月 10 日（星期六）</h1>
-    <a class="day-nav__next" href="2026-10-11.html">後一日 →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-10-10" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-10-09.html" aria-label="前一日：2026 年 10 月 9 日（星期五）">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-10-10" aria-label="2026 年 10 月 10 日（星期六）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>10月10日 週六</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-10-11.html" aria-label="後一日：2026 年 10 月 11 日（星期日）">›</a>
+    </nav>
+<div class="day-share">
     <h2>每日經文</h2>
 <p class="verse" data-verse="ot">耶和華對 摩西 說：「耶和華的膀臂([11.23]「膀臂」：原文是「手」。)豈是縮短了嗎？現在你要看我的話向你應驗不應驗。」</p>
     <p class="ref">— 民數記 11:23</p>
@@ -150,13 +158,23 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>經文選讀</h2>
-    <p class="reading"><span class="reading__ref">詩篇 118:10–14</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20118%3A10-14&amp;version=RCU17TS" data-ref="Psalm 118:10-14" data-label-zh="詩篇 118:10–14" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 118:10–14">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">撒母耳記下 1</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=2%20Samuel%201&amp;version=RCU17TS" data-ref="2 Samuel 1" data-label-zh="撒母耳記下 1" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 撒母耳記下 1">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">約翰福音 6:43–51</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=John%206%3A43-51&amp;version=RCU17TS" data-ref="John 6:43-51" data-label-zh="約翰福音 6:43–51" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 約翰福音 6:43–51">[閱讀]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20118%3A10-14&amp;version=RCU17TS" data-ref="Psalm 118:10-14" data-label-zh="詩篇 118:10–14" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 118:10–14"><span class="reading__ref">詩篇 118:10–14</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=2%20Samuel%201&amp;version=RCU17TS" data-ref="2 Samuel 1" data-label-zh="撒母耳記下 1" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 撒母耳記下 1"><span class="reading__ref">撒母耳記下 1</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=John%206%3A43-51&amp;version=RCU17TS" data-ref="John 6:43-51" data-label-zh="約翰福音 6:43–51" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 約翰福音 6:43–51"><span class="reading__ref">約翰福音 6:43–51</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-10-10" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-10-09.html" aria-label="前一日：2026 年 10 月 9 日（星期五）">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-10-10" aria-label="2026 年 10 月 10 日（星期六）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>10月10日 週六</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-10-11.html" aria-label="後一日：2026 年 10 月 11 日（星期日）">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

@@ -118,23 +118,31 @@
       <a class="lang-toggle__btn" href="2026-11-24.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
       <a class="lang-toggle__btn" href="en/2026-11-24.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">閱讀譯本</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="閱讀設定">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">閱讀譯本</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="CUV">和合本</option>
       <option value="RCUV" selected>和合本修訂版</option>
       <option value="CNVT">新譯本</option>
       <option value="CSBT">中文標準譯本</option>
       <option value="WCB">環球聖經譯本</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="日期導覽">
-    <a class="day-nav__prev" href="2026-11-23.html">← 前一日</a>
-    <h1>2026 年 11 月 24 日（星期二）</h1>
-    <a class="day-nav__next" href="2026-11-25.html">後一日 →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-11-24" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-23.html" aria-label="前一日：2026 年 11 月 23 日（星期一）">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-11-24" aria-label="2026 年 11 月 24 日（星期二）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月24日 週二</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-11-25.html" aria-label="後一日：2026 年 11 月 25 日（星期三）">›</a>
+    </nav>
+<div class="day-share">
     <h2>每日經文</h2>
 <p class="verse" data-verse="ot">不可附和羣眾作惡；不可在訴訟中附和羣眾歪曲公正，作歪曲的見證；</p>
     <p class="ref">— 出埃及記 23:2</p>
@@ -150,13 +158,23 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>經文選讀</h2>
-    <p class="reading"><span class="reading__ref">詩篇 131</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20131&amp;version=RCU17TS" data-ref="Psalm 131" data-label-zh="詩篇 131" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 131">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">列王紀上 14</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Kings%2014&amp;version=RCU17TS" data-ref="1 Kings 14" data-label-zh="列王紀上 14" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 列王紀上 14">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">使徒行傳 1</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Acts%201&amp;version=RCU17TS" data-ref="Acts 1" data-label-zh="使徒行傳 1" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 使徒行傳 1">[閱讀]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20131&amp;version=RCU17TS" data-ref="Psalm 131" data-label-zh="詩篇 131" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 131"><span class="reading__ref">詩篇 131</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Kings%2014&amp;version=RCU17TS" data-ref="1 Kings 14" data-label-zh="列王紀上 14" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 列王紀上 14"><span class="reading__ref">列王紀上 14</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Acts%201&amp;version=RCU17TS" data-ref="Acts 1" data-label-zh="使徒行傳 1" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 使徒行傳 1"><span class="reading__ref">使徒行傳 1</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-11-24" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-23.html" aria-label="前一日：2026 年 11 月 23 日（星期一）">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-11-24" aria-label="2026 年 11 月 24 日（星期二）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月24日 週二</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-11-25.html" aria-label="後一日：2026 年 11 月 25 日（星期三）">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

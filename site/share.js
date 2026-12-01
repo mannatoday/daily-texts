@@ -110,10 +110,8 @@
   function showStatus(message) {
     var status = document.getElementById("share-status");
     if (!status) return;
-    status.hidden = false;
     status.textContent = message;
     window.setTimeout(function () {
-      status.hidden = true;
       status.textContent = "";
     }, 2200);
   }

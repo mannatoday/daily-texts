@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import re
+from datetime import date
 from functools import lru_cache
 from html import escape
 from pathlib import Path
@@ -20,7 +22,10 @@ from daily_texts.infrastructure.formatters._common import (
     biblegateway_url,
     date_title_en,
     date_title_zh,
+    format_date_en,
+    format_date_zh,
     lectionary_entries,
+    short_date,
     prayer_citation,
     prayer_media_url,
 )
@@ -270,7 +275,7 @@ def share_bar_html(lang: str) -> str:
         f'        <span class="share-btn__icon">{_SHARE_ICON}</span>\n'
         f'        <span class="share-btn__label">{label}</span>\n'
         "      </button>\n"
-        '      <span id="share-status" class="share-status" hidden></span>\n'
+        '      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>\n'
         "    </div>\n"
     )
 
@@ -455,13 +460,26 @@ class HtmlFormatter:
         version_picker = (
             _version_picker(page_lang, href_zh, href_en) if site_mode else ""
         )
+        bottom_nav = ""
+        nav_lang = page_lang if site_mode else "zh"
+        full_label = title_en if stylesheet_href and page_lang == "en" else title_zh
         if site_mode or prev_href or next_href:
             heading_block = _date_nav(
-                heading_html,
+                full_label,
+                day=content.date,
                 prev_href=prev_href,
                 next_href=next_href,
-                lang=page_lang if site_mode else "zh",
+                lang=nav_lang,
             )
+            if site_mode:
+                bottom_nav = _date_nav(
+                    full_label,
+                    day=content.date,
+                    prev_href=prev_href,
+                    next_href=next_href,
+                    lang=nav_lang,
+                    at_end=True,
+                )
         else:
             heading_block = f"    <h1>{heading_html}</h1>\n"
         footer = _site_footer(site_mode=site_mode, lang=page_lang if site_mode else "zh")
@@ -566,7 +584,7 @@ class HtmlFormatter:
   <div class="site-shell">
 {version_picker}  <main id="main">
     <article>
-{heading_block}{week_block}{texts}{lectionary_block}{source_block}    </article>
+{heading_block}{week_block}{texts}{lectionary_block}{bottom_nav}{source_block}    </article>
   </main>
 {footer}  </div>
 {data_block}</body>
@@ -624,11 +642,15 @@ def _version_picker(lang: str, href_zh: str, href_en: str) -> str:
         for code, option_label in versions
     )
     toggle = lang_toggle_html(lang, href_zh, href_en)
+    settings = ui(lang, "閱讀設定", "Reading settings")
     return f"""  <div class="version-picker">
-{toggle}    <label class="version-picker__label" for="bible-version">{escape(label)}</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+{toggle}    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="{settings}">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">{escape(label)}</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
 {options}
-    </select>
+      </select>
+    </div>
   </div>
 """
 
@@ -651,22 +673,27 @@ def _reading_row(zh_label: str, english_ref: str, *, with_link: bool, lang: str 
     url = biblegateway_url(cleaned, version=gw)
     ref = escape(cleaned if lang == "en" else zh_label)
     if lang == "en":
-        link_label = "[Read]"
         title = "Read on Bible Gateway"
         aria = f"Read {cleaned}"
     else:
-        link_label = "[閱讀]"
         title = "在 Bible Gateway 閱讀"
         aria = f"閱讀 {zh_label}"
+    icon = (
+        '<svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M14 5h5v5"/><path d="M19 5 10 14"/>'
+        '<path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/>'
+        "</svg>"
+    )
     return (
         f'    <p class="reading">'
-        f'<span class="reading__ref">{ref}</span>'
         f'<a class="reading__open" href="{escape(url, quote=True)}" '
         f'data-ref="{escape(cleaned, quote=True)}" '
         f'data-label-zh="{escape(zh_label, quote=True)}" '
         f'target="_blank" rel="noopener noreferrer" '
         f'title="{escape(title, quote=True)}" '
-        f'aria-label="{escape(aria, quote=True)}">{escape(link_label)}</a></p>'
+        f'aria-label="{escape(aria, quote=True)}">'
+        f'<span class="reading__ref">{ref}</span>{icon}</a></p>'
     )
 
 
@@ -674,39 +701,89 @@ def _nav_label(zh: str, en: str, *, lang: str, prefix: str = "", suffix: str = "
     return f"{prefix}{ui(lang, zh, en)}{suffix}"
 
 
-def day_nav_control(
-    href: str | None,
-    css: str,
-    label: str,
-) -> str:
-    """One previous/next control. A missing day stays in the row so the date stays centered."""
-    if href:
-        return f'    <a class="{css}" href="{escape(href, quote=True)}">{label}</a>\n'
-    return f'    <span class="{css}" aria-disabled="true">{label}</span>\n'
+_DAY_HREF = re.compile(r"(\d{4}-\d{2}-\d{2})\.html")
+_CAL_ICON = (
+    '<svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/>'
+    '<path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>'
+)
+
+
+def _href_day(href: str | None) -> date | None:
+    if not href:
+        return None
+    match = _DAY_HREF.search(href)
+    if match is None:
+        return None
+    return date.fromisoformat(match.group(1))
+
+
+def _day_edge(href: str | None, side: str, lang: str) -> str:
+    """A round previous/next target. The arrow is the visible label; the day is announced."""
+    arrow = "‹" if side == "prev" else "›"
+    css = f"day-nav__btn day-nav__{side}"
+    neighbor = _href_day(href)
+    if href and neighbor:
+        full = format_date_en(neighbor) if lang == "en" else format_date_zh(neighbor)
+        aria = (
+            f"Previous day: {full}"
+            if lang == "en" and side == "prev"
+            else f"Next day: {full}"
+            if lang == "en"
+            else f"前一日：{full}"
+            if side == "prev"
+            else f"後一日：{full}"
+        )
+        return (
+            f'    <a class="{css}" href="{escape(href, quote=True)}" '
+            f'aria-label="{escape(aria, quote=True)}">{arrow}</a>\n'
+        )
+    pending = "Not published yet" if lang == "en" else "尚未出版"
+    which = (
+        "Previous day" if lang == "en" and side == "prev"
+        else "Next day" if lang == "en"
+        else "前一日" if side == "prev"
+        else "後一日"
+    )
+    return (
+        f'    <span class="{css}" aria-disabled="true" title="{escape(pending, quote=True)}" '
+        f'aria-label="{escape(which + (", " if lang == "en" else "，") + pending, quote=True)}">'
+        f"{arrow}</span>\n"
+    )
 
 
 def _date_nav(
-    heading_html: str,
+    full_label: str,
     *,
+    day: date,
     prev_href: str | None,
     next_href: str | None,
     lang: str,
+    at_end: bool = False,
 ) -> str:
-    prev = day_nav_control(
-        prev_href,
-        "day-nav__prev",
-        _nav_label("前一日", "Previous", lang=lang, prefix="← "),
-    )
-    nxt = day_nav_control(
-        next_href,
-        "day-nav__next",
-        _nav_label("後一日", "Next", lang=lang, suffix=" →"),
-    )
+    """Three equal targets. The center opens that day on the calendar."""
+    prev = _day_edge(prev_href, "prev", lang)
+    nxt = _day_edge(next_href, "next", lang)
     label = ui(lang, "日期導覽", "Date")
+    classes = "day-nav day-nav--date day-nav--end" if at_end else "day-nav day-nav--date"
+    tag = "p" if at_end else "h1"
+    open_cal = (
+        f"{full_label}. Open calendar" if lang == "en" else f"{full_label}。打開日曆"
+    )
+    center = (
+        f'    <{tag} class="day-nav__title">\n'
+        f'      <a href="archive.html#{day.isoformat()}" '
+        f'aria-label="{escape(open_cal, quote=True)}">\n'
+        f"        {_CAL_ICON}\n"
+        f"        <span>{escape(short_date(day, lang))}</span>\n"
+        f"      </a>\n"
+        f"    </{tag}>\n"
+    )
     return (
-        f'    <nav class="day-nav day-nav--date" aria-label="{label}">\n'
+        f'    <nav class="{classes}" data-date="{day.isoformat()}" aria-label="{label}">\n'
         f"{prev}"
-        f"    <h1>{heading_html}</h1>\n"
+        f"{center}"
         f"{nxt}"
         "    </nav>\n"
     )

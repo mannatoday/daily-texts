@@ -118,23 +118,31 @@
       <a class="lang-toggle__btn" href="2026-11-15.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
       <a class="lang-toggle__btn" href="en/2026-11-15.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">閱讀譯本</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="閱讀設定">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">閱讀譯本</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="CUV">和合本</option>
       <option value="RCUV" selected>和合本修訂版</option>
       <option value="CNVT">新譯本</option>
       <option value="CSBT">中文標準譯本</option>
       <option value="WCB">環球聖經譯本</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="日期導覽">
-    <a class="day-nav__prev" href="2026-11-14.html">← 前一日</a>
-    <h1>2026 年 11 月 15 日（星期日）（教會年倒數第二主日）</h1>
-    <a class="day-nav__next" href="2026-11-16.html">後一日 →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-11-15" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-14.html" aria-label="前一日：2026 年 11 月 14 日（星期六）">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-11-15" aria-label="2026 年 11 月 15 日（星期日）（教會年倒數第二主日）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月15日 週日</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-11-16.html" aria-label="後一日：2026 年 11 月 16 日（星期一）">›</a>
+    </nav>
+<div class="day-share">
     <h2>每日經文</h2>
 <p class="verse" data-verse="ot">他們必不再作外邦人的掠物，地上的野獸也不再吞吃他們；他們卻要安然居住，無人使他們驚嚇。</p>
     <p class="ref">— 以西結書 34:28</p>
@@ -150,14 +158,24 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>經文選讀</h2>
-    <p class="reading"><span class="reading__ref">詩篇 90:1–8,9–11,12</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2090%3A1-8%2C%209-11%2C%2012&amp;version=RCU17TS" data-ref="Psalm 90:1-8, 9-11, 12" data-label-zh="詩篇 90:1–8,9–11,12" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 90:1–8,9–11,12">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">西番雅書 1:7,12–18</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Zephaniah%201%3A7%2C%2012-18&amp;version=RCU17TS" data-ref="Zephaniah 1:7, 12-18" data-label-zh="西番雅書 1:7,12–18" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 西番雅書 1:7,12–18">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">帖撒羅尼迦前書 5:1–11</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A1-11&amp;version=RCU17TS" data-ref="1 Thessalonians 5:1-11" data-label-zh="帖撒羅尼迦前書 5:1–11" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 帖撒羅尼迦前書 5:1–11">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">馬太福音 25:14–30</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Matthew%2025%3A14-30&amp;version=RCU17TS" data-ref="Matthew 25:14-30" data-label-zh="馬太福音 25:14–30" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 馬太福音 25:14–30">[閱讀]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2090%3A1-8%2C%209-11%2C%2012&amp;version=RCU17TS" data-ref="Psalm 90:1-8, 9-11, 12" data-label-zh="詩篇 90:1–8,9–11,12" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 90:1–8,9–11,12"><span class="reading__ref">詩篇 90:1–8,9–11,12</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Zephaniah%201%3A7%2C%2012-18&amp;version=RCU17TS" data-ref="Zephaniah 1:7, 12-18" data-label-zh="西番雅書 1:7,12–18" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 西番雅書 1:7,12–18"><span class="reading__ref">西番雅書 1:7,12–18</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A1-11&amp;version=RCU17TS" data-ref="1 Thessalonians 5:1-11" data-label-zh="帖撒羅尼迦前書 5:1–11" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 帖撒羅尼迦前書 5:1–11"><span class="reading__ref">帖撒羅尼迦前書 5:1–11</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Matthew%2025%3A14-30&amp;version=RCU17TS" data-ref="Matthew 25:14-30" data-label-zh="馬太福音 25:14–30" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 馬太福音 25:14–30"><span class="reading__ref">馬太福音 25:14–30</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-11-15" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-14.html" aria-label="前一日：2026 年 11 月 14 日（星期六）">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-11-15" aria-label="2026 年 11 月 15 日（星期日）（教會年倒數第二主日）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月15日 週日</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-11-16.html" aria-label="後一日：2026 年 11 月 16 日（星期一）">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

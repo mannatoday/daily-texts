@@ -118,20 +118,28 @@
       <a class="lang-toggle__btn" href="../2026-11-20.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh">中文</a>
       <a class="lang-toggle__btn" href="2026-11-20.html" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">Version</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="Reading settings">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">Version</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="NIV" selected>NIV</option>
       <option value="KJV">KJV</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="Date">
-    <a class="day-nav__prev" href="2026-11-19.html">← Previous</a>
-    <h1>Friday, November 20, 2026</h1>
-    <a class="day-nav__next" href="2026-11-21.html">Next →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-11-20" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-19.html" aria-label="Previous day: Thursday, November 19, 2026">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-11-20" aria-label="Friday, November 20, 2026. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Fri, Nov 20</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-11-21.html" aria-label="Next day: Saturday, November 21, 2026">›</a>
+    </nav>
+<div class="day-share">
     <h2>Verses of the Day</h2>
 <p class="verse" data-verse="ot">Now go; I will help you speak and will teach you what to say.”</p>
     <p class="ref">— Exodus 4:12</p>
@@ -142,13 +150,23 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>Readings</h2>
-    <p class="reading"><span class="reading__ref">Psalm 128</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20128&amp;version=NIV" data-ref="Psalm 128" data-label-zh="詩篇 128" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 128">[Read]</a></p>
-    <p class="reading"><span class="reading__ref">1 Kings 11</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Kings%2011&amp;version=NIV" data-ref="1 Kings 11" data-label-zh="列王紀上 11" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 1 Kings 11">[Read]</a></p>
-    <p class="reading"><span class="reading__ref">John 20:19-31</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=John%2020%3A19-31&amp;version=NIV" data-ref="John 20:19-31" data-label-zh="約翰福音 20:19–31" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read John 20:19-31">[Read]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20128&amp;version=NIV" data-ref="Psalm 128" data-label-zh="詩篇 128" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 128"><span class="reading__ref">Psalm 128</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Kings%2011&amp;version=NIV" data-ref="1 Kings 11" data-label-zh="列王紀上 11" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 1 Kings 11"><span class="reading__ref">1 Kings 11</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=John%2020%3A19-31&amp;version=NIV" data-ref="John 20:19-31" data-label-zh="約翰福音 20:19–31" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read John 20:19-31"><span class="reading__ref">John 20:19-31</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-11-20" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-19.html" aria-label="Previous day: Thursday, November 19, 2026">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-11-20" aria-label="Friday, November 20, 2026. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Fri, Nov 20</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-11-21.html" aria-label="Next day: Saturday, November 21, 2026">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

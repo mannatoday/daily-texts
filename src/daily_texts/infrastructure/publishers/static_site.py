@@ -739,7 +739,8 @@ def _calendar_cells(
                 classes += " cal-day--today"
                 current = ' aria-current="date"'
             lines.append(
-                f'            <a class="{classes}" href="{day.isoformat()}.html"'
+                f'            <a class="{classes}" id="{day.isoformat()}" '
+                f'href="{day.isoformat()}.html"'
                 f' data-date="{day.isoformat()}"'
                 f'{current} aria-label="{label}">{day_num}</a>'
             )
@@ -938,11 +939,16 @@ def _neighbors(day: date, days_newest_first: list[date]) -> tuple[str | None, st
     return prev_href, next_href
 
 
-_DATE_NAV = re.compile(
-    r'(<nav class="day-nav day-nav--date"[^>]*>)(.*?)(</nav>)',
-    re.DOTALL,
-)
-_DATE_HEADING = re.compile(r"<h1>.*?</h1>", re.DOTALL)
+_DAY_EDGE = {
+    "prev": re.compile(
+        r'(?:<a|<span) class="day-nav__btn day-nav__prev".*?(?:</a>|</span>)',
+        re.DOTALL,
+    ),
+    "next": re.compile(
+        r'(?:<a|<span) class="day-nav__btn day-nav__next".*?(?:</a>|</span>)',
+        re.DOTALL,
+    ),
+}
 
 
 def _replace_day_nav(
@@ -952,26 +958,12 @@ def _replace_day_nav(
     *,
     lang: str,
 ) -> str:
-    from daily_texts.infrastructure.formatters.html import _nav_label, day_nav_control
+    from daily_texts.infrastructure.formatters.html import _day_edge
 
-    match = _DATE_NAV.search(html)
-    if match is None:
-        return html
-    heading = _DATE_HEADING.search(match.group(2))
-    if heading is None:
-        return html
-    prev = day_nav_control(
-        prev_href,
-        "day-nav__prev",
-        _nav_label("前一日", "Previous", lang=lang, prefix="← "),
-    )
-    nxt = day_nav_control(
-        next_href,
-        "day-nav__next",
-        _nav_label("後一日", "Next", lang=lang, suffix=" →"),
-    )
-    inner = f"\n{prev}    {heading.group(0)}\n{nxt}"
-    return html[: match.start()] + match.group(1) + inner + match.group(3) + html[match.end() :]
+    prev = _day_edge(prev_href, "prev", lang).strip()
+    nxt = _day_edge(next_href, "next", lang).strip()
+    html = _DAY_EDGE["prev"].sub(prev, html)
+    return _DAY_EDGE["next"].sub(nxt, html)
 
 
 _VERSION_JS = """\
@@ -1224,6 +1216,23 @@ _VERSION_JS = """\
     applyNotice(version);
     remember(VERSION_KEY + "." + lang, version);
     syncUrl(version);
+    keepVersion(version);
+  }
+
+  function keepVersion(version) {
+    if (!version) return;
+    var links = document.querySelectorAll(".day-nav--date a[href], a.day-today");
+    Array.prototype.forEach.call(links, function (link) {
+      var href = link.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#") return;
+      try {
+        var url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        url.searchParams.set("version", version);
+        var file = url.pathname.split("/").pop() || href;
+        link.setAttribute("href", file + url.search + url.hash);
+      } catch (err) {}
+    });
   }
 
   if (window.__dailyTextsRedirect) {
@@ -1516,10 +1525,8 @@ _SHARE_JS = """\
   function showStatus(message) {
     var status = document.getElementById("share-status");
     if (!status) return;
-    status.hidden = false;
     status.textContent = message;
     window.setTimeout(function () {
-      status.hidden = true;
       status.textContent = "";
     }, 2200);
   }
@@ -1699,6 +1706,42 @@ _INSTALL_JS = """\
     var picker = document.querySelector(".version-picker");
     if (!picker || picker.querySelector(".reading-controls")) return;
     var english = englishPage();
+    var panel = picker.querySelector(".reading-settings");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "reading-settings";
+      panel.className = "reading-settings";
+      panel.hidden = true;
+      picker.appendChild(panel);
+    }
+    var opener = picker.querySelector(".aa-btn");
+    if (!opener) {
+      opener = document.createElement("button");
+      opener.type = "button";
+      opener.className = "aa-btn";
+      opener.textContent = "Aa";
+      opener.setAttribute("aria-controls", "reading-settings");
+      opener.setAttribute("aria-expanded", "false");
+      opener.setAttribute("aria-label", english ? "Reading settings" : "閱讀設定");
+      picker.insertBefore(opener, panel);
+    }
+    opener.addEventListener("click", function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      opener.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (event) {
+      if (!picker.contains(event.target)) {
+        panel.hidden = true;
+        opener.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        panel.hidden = true;
+        opener.setAttribute("aria-expanded", "false");
+      }
+    });
     var group = document.createElement("div");
     group.className = "reading-controls";
     group.setAttribute("role", "group");
@@ -1750,7 +1793,7 @@ _INSTALL_JS = """\
     group.appendChild(smaller);
     group.appendChild(larger);
     group.appendChild(themeBtn);
-    picker.appendChild(group);
+    panel.appendChild(group);
     paint();
 
     try {

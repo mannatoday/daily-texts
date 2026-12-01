@@ -118,20 +118,28 @@
       <a class="lang-toggle__btn" href="../2026-11-01.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh">中文</a>
       <a class="lang-toggle__btn" href="2026-11-01.html" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">Version</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="Reading settings">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">Version</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="NIV" selected>NIV</option>
       <option value="KJV">KJV</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="Date">
-    <a class="day-nav__prev" href="2026-10-31.html">← Previous</a>
-    <h1>Sunday, November 1, 2026 (Twenty-third Sunday after Pentecost)</h1>
-    <a class="day-nav__next" href="2026-11-02.html">Next →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-11-01" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-10-31.html" aria-label="Previous day: Saturday, October 31, 2026">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-11-01" aria-label="Sunday, November 1, 2026 (Twenty-third Sunday after Pentecost). Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Sun, Nov 1</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-11-02.html" aria-label="Next day: Monday, November 2, 2026">›</a>
+    </nav>
+<div class="day-share">
     <h2>Verses of the Day</h2>
 <p class="verse" data-verse="ot">Therefore Israel will be abandoned until the time when she who is in labor bears a son, and the rest of his brothers return to join the Israelites.</p>
     <p class="ref">— Micah 5:3</p>
@@ -142,14 +150,24 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">Share</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>Readings</h2>
-    <p class="reading"><span class="reading__ref">Psalm 43</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2043&amp;version=NIV" data-ref="Psalm 43" data-label-zh="詩篇 43" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 43">[Read]</a></p>
-    <p class="reading"><span class="reading__ref">Micah 3:5-12</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Micah%203%3A5-12&amp;version=NIV" data-ref="Micah 3:5-12" data-label-zh="彌迦書 3:5–12" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Micah 3:5-12">[Read]</a></p>
-    <p class="reading"><span class="reading__ref">1 Thessalonians 2:9-13</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%202%3A9-13&amp;version=NIV" data-ref="1 Thessalonians 2:9-13" data-label-zh="帖撒羅尼迦前書 2:9–13" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 1 Thessalonians 2:9-13">[Read]</a></p>
-    <p class="reading"><span class="reading__ref">Matthew 23:1-12</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Matthew%2023%3A1-12&amp;version=NIV" data-ref="Matthew 23:1-12" data-label-zh="馬太福音 23:1–12" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Matthew 23:1-12">[Read]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2043&amp;version=NIV" data-ref="Psalm 43" data-label-zh="詩篇 43" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 43"><span class="reading__ref">Psalm 43</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Micah%203%3A5-12&amp;version=NIV" data-ref="Micah 3:5-12" data-label-zh="彌迦書 3:5–12" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Micah 3:5-12"><span class="reading__ref">Micah 3:5-12</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Thessalonians%202%3A9-13&amp;version=NIV" data-ref="1 Thessalonians 2:9-13" data-label-zh="帖撒羅尼迦前書 2:9–13" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 1 Thessalonians 2:9-13"><span class="reading__ref">1 Thessalonians 2:9-13</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Matthew%2023%3A1-12&amp;version=NIV" data-ref="Matthew 23:1-12" data-label-zh="馬太福音 23:1–12" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Matthew 23:1-12"><span class="reading__ref">Matthew 23:1-12</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-11-01" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-10-31.html" aria-label="Previous day: Saturday, October 31, 2026">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-11-01" aria-label="Sunday, November 1, 2026 (Twenty-third Sunday after Pentecost). Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Sun, Nov 1</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-11-02.html" aria-label="Next day: Monday, November 2, 2026">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

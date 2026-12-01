@@ -51,6 +51,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "day-nav__home" not in html
     assert "前一日" in html
     assert "後一日" in html
+    assert "day-nav__btn" in html
+    assert "archive.html#2026-08-01" in html
+    assert "day-nav--end" in html
+    assert 'aria-live="polite"' in html
     assert "index.html" in html
     assert "原文連結" not in html
     assert "Moravian Daily Texts</a>" not in html
@@ -115,7 +119,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "icon-192.png" in manifest
     assert "icon.png" not in manifest
     assert "[閱讀 ·" not in html
-    assert "[閱讀]" in html
+    assert "reading__icon" in html
+    assert 'class="aa-btn"' in html
+    assert "[閱讀]" not in html
     assert 'data-ref=' in html
     assert "首頁" in html
     assert 'href="archive.html"' in html

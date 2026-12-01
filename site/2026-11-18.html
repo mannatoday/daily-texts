@@ -118,23 +118,31 @@
       <a class="lang-toggle__btn" href="2026-11-18.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
       <a class="lang-toggle__btn" href="en/2026-11-18.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </div>
-    <label class="version-picker__label" for="bible-version">閱讀譯本</label>
-    <select id="bible-version" class="version-picker__select" autocomplete="off">
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="閱讀設定">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">閱讀譯本</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
       <option value="CUV">和合本</option>
       <option value="RCUV" selected>和合本修訂版</option>
       <option value="CNVT">新譯本</option>
       <option value="CSBT">中文標準譯本</option>
       <option value="WCB">環球聖經譯本</option>
     </select>
+    </div>
   </div>
   <main id="main">
     <article>
-    <nav class="day-nav day-nav--date" aria-label="日期導覽">
-    <a class="day-nav__prev" href="2026-11-17.html">← 前一日</a>
-    <h1>2026 年 11 月 18 日（星期三）（懺悔祈禱日）</h1>
-    <a class="day-nav__next" href="2026-11-19.html">後一日 →</a>
-</nav>
-    <div class="day-share">
+        <nav class="day-nav day-nav--date" data-date="2026-11-18" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-17.html" aria-label="前一日：2026 年 11 月 17 日（星期二）">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-11-18" aria-label="2026 年 11 月 18 日（星期三）（懺悔祈禱日）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月18日 週三</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-11-19.html" aria-label="後一日：2026 年 11 月 19 日（星期四）">›</a>
+    </nav>
+<div class="day-share">
     <h2>每日經文</h2>
 <p class="verse" data-verse="ot">耶和華的僕人大衛的詩。交給聖詠團長。當耶和華救他脫離所有仇敵和掃羅之手的日子，他用這詩的歌詞向耶和華說話。 （#撒下22:1-51|） 耶和華我的力量啊，我愛你！</p>
     <p class="ref">— 詩篇 18:1</p>
@@ -150,14 +158,24 @@
         <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
         <span class="share-btn__label">分享</span>
       </button>
-      <span id="share-status" class="share-status" hidden></span>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
     </div>
     </div>
     <h2>經文選讀</h2>
-    <p class="reading"><span class="reading__ref">詩篇 130</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20130&amp;version=RCU17TS" data-ref="Psalm 130" data-label-zh="詩篇 130" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 130">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">約珥書 2:12–13,18–19</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Joel%202%3A12-13%2C%2018-19&amp;version=RCU17TS" data-ref="Joel 2:12-13, 18-19" data-label-zh="約珥書 2:12–13,18–19" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 約珥書 2:12–13,18–19">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">羅馬書 2:1–11</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Romans%202%3A1-11&amp;version=RCU17TS" data-ref="Romans 2:1-11" data-label-zh="羅馬書 2:1–11" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 羅馬書 2:1–11">[閱讀]</a></p>
-    <p class="reading"><span class="reading__ref">路加福音 15:11–32</span><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Luke%2015%3A11-32&amp;version=RCU17TS" data-ref="Luke 15:11-32" data-label-zh="路加福音 15:11–32" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 路加福音 15:11–32">[閱讀]</a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20130&amp;version=RCU17TS" data-ref="Psalm 130" data-label-zh="詩篇 130" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 130"><span class="reading__ref">詩篇 130</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Joel%202%3A12-13%2C%2018-19&amp;version=RCU17TS" data-ref="Joel 2:12-13, 18-19" data-label-zh="約珥書 2:12–13,18–19" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 約珥書 2:12–13,18–19"><span class="reading__ref">約珥書 2:12–13,18–19</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Romans%202%3A1-11&amp;version=RCU17TS" data-ref="Romans 2:1-11" data-label-zh="羅馬書 2:1–11" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 羅馬書 2:1–11"><span class="reading__ref">羅馬書 2:1–11</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Luke%2015%3A11-32&amp;version=RCU17TS" data-ref="Luke 15:11-32" data-label-zh="路加福音 15:11–32" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 路加福音 15:11–32"><span class="reading__ref">路加福音 15:11–32</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+        <nav class="day-nav day-nav--date day-nav--end" data-date="2026-11-18" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2026-11-17.html" aria-label="前一日：2026 年 11 月 17 日（星期二）">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-11-18" aria-label="2026 年 11 月 18 日（星期三）（懺悔祈禱日）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>11月18日 週三</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-11-19.html" aria-label="後一日：2026 年 11 月 19 日（星期四）">›</a>
+    </nav>
     </article>
   </main>
   <footer class="site-foot">

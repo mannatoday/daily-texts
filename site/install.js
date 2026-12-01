@@ -100,6 +100,42 @@
     var picker = document.querySelector(".version-picker");
     if (!picker || picker.querySelector(".reading-controls")) return;
     var english = englishPage();
+    var panel = picker.querySelector(".reading-settings");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "reading-settings";
+      panel.className = "reading-settings";
+      panel.hidden = true;
+      picker.appendChild(panel);
+    }
+    var opener = picker.querySelector(".aa-btn");
+    if (!opener) {
+      opener = document.createElement("button");
+      opener.type = "button";
+      opener.className = "aa-btn";
+      opener.textContent = "Aa";
+      opener.setAttribute("aria-controls", "reading-settings");
+      opener.setAttribute("aria-expanded", "false");
+      opener.setAttribute("aria-label", english ? "Reading settings" : "閱讀設定");
+      picker.insertBefore(opener, panel);
+    }
+    opener.addEventListener("click", function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      opener.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (event) {
+      if (!picker.contains(event.target)) {
+        panel.hidden = true;
+        opener.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        panel.hidden = true;
+        opener.setAttribute("aria-expanded", "false");
+      }
+    });
     var group = document.createElement("div");
     group.className = "reading-controls";
     group.setAttribute("role", "group");
@@ -151,7 +187,7 @@
     group.appendChild(smaller);
     group.appendChild(larger);
     group.appendChild(themeBtn);
-    picker.appendChild(group);
+    panel.appendChild(group);
     paint();
 
     try {
