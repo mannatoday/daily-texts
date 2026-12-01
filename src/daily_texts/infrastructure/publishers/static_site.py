@@ -2013,8 +2013,8 @@ def _page_nav(lang: str, current_zh: str, current_en: str) -> str:
 """
 
 
-# Leave empty until a feedback form URL is ready. The row is omitted while this is blank.
-_FEEDBACK_URL = ""
+# A blank URL omits the row. The form opens in a new tab.
+_FEEDBACK_URL = "https://forms.gle/nUYaKNCqsRAW6Da27"
 
 _MORE_ICON_HOME = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
@@ -2051,6 +2051,8 @@ _MORE_ICON_FEEDBACK = (
 
 
 def _more_row(href: str, icon: str, title: str, desc: str, extra: str = "") -> str:
+    if href.startswith(("http://", "https://")):
+        extra += ' target="_blank" rel="noopener noreferrer"'
     return (
         "      <li>\n"
         f'        <a class="more-row" href="{href}"{extra}>\n'

@@ -178,7 +178,12 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "加到主畫面" in more
     assert "匯出備份" in more
     assert "同一天留較新的" in more
-    assert "回饋" not in more
+    assert 'href="https://forms.gle/nUYaKNCqsRAW6Da27"' in more
+    assert 'target="_blank" rel="noopener noreferrer"' in more
+    assert "回饋或聯絡" in more
+    en_more = (tmp_path / "en" / "more.html").read_text(encoding="utf-8")
+    assert "Feedback" in en_more
+    assert "forms.gle/nUYaKNCqsRAW6Da27" in en_more
     assert "如何用於家庭靈修" in about
     assert "1731" in about
     assert "不是官方出版物" in sources
