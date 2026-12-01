@@ -85,6 +85,12 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     install_js = (tmp_path / "install.js").read_text(encoding="utf-8")
     assert "install_prompt" in install_js
     assert "reading-controls" in install_js
+    assert "practice.js" in install_js
+    assert (tmp_path / "practice.js").is_file()
+    practice = (tmp_path / "practice.js").read_text(encoding="utf-8")
+    assert "dailyTexts.notes" in practice
+    assert "dailyTexts.daysRead" in practice
+    assert "阿們" in practice
     assert "dailyTexts.textSize" in install_js
     assert "dailyTexts.theme" in html
     sw = (tmp_path / "sw.js").read_text(encoding="utf-8")

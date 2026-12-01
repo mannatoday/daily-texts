@@ -434,6 +434,117 @@ article > h1 + .day-share,
   padding-top: 0.95rem;
 }
 
+.day-steps {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.day-steps__btn,
+.day-flow-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-steps__btn {
+  min-height: 2.25rem;
+  padding: 0.15rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.day-steps__btn[aria-current="step"] {
+  color: var(--text);
+  border-color: var(--text-soft);
+}
+
+.day-steps__btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.day-flow-btn {
+  min-height: 2.5rem;
+  margin-top: 0.85rem;
+  padding: 0.15rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.day-flow-btn[aria-pressed="true"] {
+  background: var(--rule);
+  color: var(--text);
+}
+
+.day-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.5rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.day-note__hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.day-amen {
+  display: flex;
+  justify-content: center;
+}
+
+.day-readings {
+  margin-top: 2.2rem;
+}
+
+.day-readings__optional {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-soft);
+}
+
+.practice-streak {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+a.cal-day--read {
+  font-weight: 500;
+}
+
+a.cal-day--read::after {
+  content: "";
+  width: 0.28rem;
+  height: 0.28rem;
+  margin-left: 0.2rem;
+  border-radius: 50%;
+  background: var(--text-soft);
+}
+
 p.verse {
   margin: 0;
   font-family: var(--font-serif);
@@ -1255,6 +1366,11 @@ footer.site-foot {
   .home-screen-note,
   .tabbar,
   .reading__open,
+  .day-steps,
+  .day-note,
+  .day-amen,
+  .practice-streak,
+  .day-readings__optional,
   .about-blurb .more,
   footer.site-foot {
     display: none !important;

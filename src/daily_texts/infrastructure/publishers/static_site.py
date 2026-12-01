@@ -134,6 +134,7 @@ class StaticSitePublisher:
         self._write_icons()
         self._write_manifest()
         self._write_install_js()
+        self._write_practice_js()
         self._write_share_js()
         self._write_service_worker()
         self._write_about_page()
@@ -206,6 +207,13 @@ class StaticSitePublisher:
 
     def _write_install_js(self) -> None:
         (self._site_dir / "install.js").write_text(_INSTALL_JS, encoding="utf-8")
+
+    def _write_practice_js(self) -> None:
+        source = Path(__file__).with_name("practice.js")
+        (self._site_dir / "practice.js").write_text(
+            source.read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
 
     def _write_share_js(self) -> None:
         (self._site_dir / "share.js").write_text(_SHARE_JS, encoding="utf-8")
@@ -647,6 +655,7 @@ def _calendar_cells(
                 current = ' aria-current="date"'
             lines.append(
                 f'            <a class="{classes}" href="{day.isoformat()}.html"'
+                f' data-date="{day.isoformat()}"'
                 f'{current} aria-label="{label}">{day_num}</a>'
             )
     return "\n".join(lines)
@@ -1193,7 +1202,7 @@ _MANIFEST_JSON = f"""\
 # The same handler stores pages the reader has opened, plus the shell
 # (today, styles, scripts), so the installed app still opens offline.
 _SW_JS = """\
-var CACHE = "daily-texts-v2";
+var CACHE = "daily-texts-v3";
 var SHELL = [
   "index.html",
   "today.html",
@@ -1203,6 +1212,7 @@ var SHELL = [
   "styles.css",
   "version.js",
   "install.js",
+  "practice.js",
   "share.js",
   "site.webmanifest",
   "icon-32.png",
@@ -1688,7 +1698,22 @@ _INSTALL_JS = """\
     }
   }
 
+  function loadPractice() {
+    if (window.__dailyTextsPractice) return;
+    window.__dailyTextsPractice = true;
+    var src = "practice.js";
+    var manifest = document.querySelector('link[rel="manifest"]');
+    if (manifest && manifest.href) {
+      try { src = new URL("practice.js", manifest.href).href; } catch (err) {}
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   function start() {
+    loadPractice();
     mountReadingControls();
     var done = document.getElementById("install-done");
     var note = document.querySelector(".home-screen-note");
