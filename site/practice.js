@@ -180,7 +180,7 @@
       "placeholder",
       en
         ? "A note on your conversation with God, your day, and how you feel. It stays on your device. Only you can read it."
-        : "記錄每日與神對話、生活與心情筆記。只會存在你的裝置，只有你看到。"
+        : "記錄每日與神對話、生活與心情筆記。只會存在您的裝置，只有您能看到。"
     );
     area.setAttribute("aria-label", en ? "Reflect" : "默想");
     var saveStatus = document.createElement("p");
