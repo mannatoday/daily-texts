@@ -513,7 +513,7 @@ class HtmlFormatter:
 
         if site_mode:
             labels = (
-                _heading("神的話語", "The Word", lang=page_lang, site_mode=site_mode),
+                _heading("每日經文", "Verses of the Day", lang=page_lang, site_mode=site_mode),
                 "",
             )
         else:
