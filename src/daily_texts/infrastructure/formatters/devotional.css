@@ -397,7 +397,8 @@ article h2 {
 article > h1 + h2,
 article > h1 + .day-share > h2:first-of-type,
 .day-nav--date + h2,
-.day-nav--date + .day-share > h2:first-of-type {
+.day-nav--date + .day-share > h2:first-of-type,
+.day-steps + .day-share > h2:first-of-type {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
@@ -418,8 +419,42 @@ article > h1 + .day-share > h2:first-of-type,
 }
 
 article > h1 + .day-share,
-.day-nav--date + .day-share {
+.day-nav--date + .day-share,
+.day-steps + .day-share {
   margin-top: 0;
+}
+
+.day-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.day-steps__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.day-steps__item .practice-lamp {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.35rem;
+}
+
+.day-steps__item.is-lit {
+  color: var(--text);
+}
+
+.day-steps__arrow {
+  letter-spacing: 0;
+  color: var(--text-soft);
 }
 
 .day-share h2 {
@@ -1490,6 +1525,7 @@ footer.site-foot {
   .tabbar,
   .reading__open,
   .practice-lamp,
+  .day-steps,
   .day-note,
   .practice-streak,
   .notebook-tools,

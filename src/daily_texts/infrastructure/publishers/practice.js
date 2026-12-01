@@ -94,6 +94,38 @@
     var en = english();
     var refs = share.querySelectorAll("p.ref");
 
+    var stepNames = en
+      ? [{ key: "read", label: "Read" }, { key: "note", label: "Reflect" }]
+      : [
+          { key: "read", label: "讀經" },
+          { key: "note", label: "默想" },
+          { key: "pray", label: "禱告" },
+        ];
+    var stepList = document.createElement("ol");
+    stepList.className = "day-steps";
+    var stepEls = {};
+    stepNames.forEach(function (step, index) {
+      if (index) {
+        var arrow = document.createElement("li");
+        arrow.className = "day-steps__arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        stepList.appendChild(arrow);
+      }
+      var item = document.createElement("li");
+      item.className = "day-steps__item";
+      var dot = document.createElement("span");
+      dot.className = "practice-lamp";
+      dot.setAttribute("aria-hidden", "true");
+      item.appendChild(dot);
+      item.appendChild(document.createTextNode(step.label));
+      stepList.appendChild(item);
+      stepEls[step.key] = item;
+    });
+    var nav = document.querySelector(".day-nav--date");
+    if (nav) nav.insertAdjacentElement("afterend", stepList);
+    else article.insertBefore(stepList, article.firstChild);
+
     var note = document.createElement("section");
     note.className = "day-note";
     var noteLabel = document.createElement("h2");
@@ -165,11 +197,22 @@
       return (ref.textContent || "").replace(/^[\s—-]+|\s+$/g, "");
     }).join(" · ");
 
+    function paint(el, on) {
+      if (!el) return;
+      el.classList.toggle("is-lit", on);
+      var dot = el.querySelector(".practice-lamp");
+      if (dot) dot.classList.toggle("is-lit", on);
+    }
+
     function refresh() {
       var done = !!readMap(READ_KEY)[date];
-      if (noteLamp) noteLamp.classList.toggle("is-lit", hasText(area.value));
+      var noted = hasText(area.value) || done;
+      paint(stepEls.read, true);
+      paint(stepEls.note, noted);
+      paint(stepEls.pray, done);
+      if (wordLamp) wordLamp.classList.add("is-lit");
+      if (noteLamp) noteLamp.classList.toggle("is-lit", noted);
       if (prayLamp) prayLamp.classList.toggle("is-lit", done);
-      if (wordLamp) wordLamp.classList.toggle("is-lit", done);
       amenBtn.setAttribute("aria-pressed", done ? "true" : "false");
       var count = done ? streak(readMap(READ_KEY)) : 0;
       streakLine.textContent = streakLabel(count);
