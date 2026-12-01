@@ -451,21 +451,36 @@ article > h1 + .day-share,
   cursor: pointer;
 }
 
-.amen-btn {
+.share-bar .amen-btn,
+.share-bar .share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   min-height: 2.5rem;
-  padding: 0.15rem 1.35rem;
+  min-width: 6.5rem;
+  margin: 0;
+  padding: 0.15rem 1.15rem;
+  border: 1px solid var(--text-soft);
   border-radius: 999px;
-  border-color: var(--text-soft);
+  background: transparent;
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
   color: var(--text);
 }
 
-.amen-btn:hover,
-.amen-btn:focus-visible {
+.share-bar .share-btn__icon {
+  display: none;
+}
+
+.share-bar .amen-btn:hover,
+.share-bar .amen-btn:focus-visible,
+.share-bar .share-btn:hover,
+.share-bar .share-btn:focus-visible {
   border-color: var(--lamp);
+  color: var(--text);
 }
 
 .amen-btn[aria-pressed="true"] {

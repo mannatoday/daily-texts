@@ -265,10 +265,11 @@ _SHARE_ICON = (
 
 def share_bar_html(lang: str) -> str:
     """Day-level share control under the reading, not part of the prayer."""
-    label = ui(lang, "分享今日經文", "Share today’s reading")
+    label = ui(lang, "分享", "Share")
+    named = ui(lang, "分享今日經文", "Share today’s reading")
     return (
         '    <div class="share-bar">\n'
-        '      <button type="button" class="share-btn" id="share-day">\n'
+        f'      <button type="button" class="share-btn" id="share-day" aria-label="{named}">\n'
         f'        <span class="share-btn__icon">{_SHARE_ICON}</span>\n'
         f'        <span class="share-btn__label">{label}</span>\n'
         "      </button>\n"

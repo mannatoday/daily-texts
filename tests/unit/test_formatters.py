@@ -112,7 +112,8 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert 'id="share-day"' in out.content
     assert "share.js" in out.content
     assert 'class="day-share"' in out.content
-    assert "分享今日經文" in out.content
+    assert 'aria-label="分享今日經文"' in out.content
+    assert ">分享</span>" in out.content
     prayer_idx = out.content.index('class="prayer-block"')
     share_idx = out.content.index('id="share-day"')
     readings_idx = out.content.index("經文選讀")

@@ -127,8 +127,10 @@
     streakLine.className = "practice-streak";
     streakLine.hidden = true;
     if (shareBar) {
-      shareBar.insertBefore(amenBtn, shareBar.firstChild);
-      amenBtn.insertAdjacentElement("afterend", streakLine);
+      var shareBtn = shareBar.querySelector(".share-btn");
+      shareBar.insertBefore(amenBtn, shareBtn || shareBar.firstChild);
+      if (shareBtn) shareBtn.insertAdjacentElement("afterend", streakLine);
+      else amenBtn.insertAdjacentElement("afterend", streakLine);
     } else {
       var bar = document.createElement("div");
       bar.className = "share-bar";
