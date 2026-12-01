@@ -593,7 +593,7 @@ class HtmlFormatter:
 <body>
   <a class="skip-link" href="#main">{skip}</a>
   <div class="site-shell">
-{version_picker}  <main id="main">
+{(_site_bar(page_lang, version_picker) if site_mode else "")}  <main id="main">
     <article>
 {heading_block}{week_block}{texts}{lectionary_block}{bottom_nav}{source_block}    </article>
   </main>
@@ -636,6 +636,23 @@ def _verse_line(watchword: LocalizedWatchword, role: str, *, lang: str = "zh") -
 def _heading(zh: str, en: str, *, site_mode: bool, lang: str = "zh") -> str:
     inner = ui(lang, zh, en) if site_mode else escape(zh)
     return f"    <h2>{inner}</h2>\n"
+
+
+def _site_bar(lang: str, picker: str) -> str:
+    """Small brand beside the language and reading controls. The date stays the h1."""
+    if lang == "en":
+        name, sub = "Moravian Daily Texts", "Unofficial English edition"
+    else:
+        name, sub = "摩拉維亞每日箴言", "Moravian Daily Texts · 中文整理"
+    return (
+        '  <header class="site-bar">\n'
+        '    <a class="site-brand" href="index.html">\n'
+        f'      <span class="site-brand__name">{escape(name)}</span>\n'
+        f'      <span class="site-brand__sub">{escape(sub)}</span>\n'
+        "    </a>\n"
+        f"{picker}"
+        "  </header>\n"
+    )
 
 
 def _version_picker(lang: str, href_zh: str, href_en: str) -> str:

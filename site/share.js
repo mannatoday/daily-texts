@@ -107,6 +107,12 @@
     return lines.join("\n");
   }
 
+  function shareCredit(english) {
+    return english
+      ? "— Moravian Daily Texts · mannatoday.github.io/daily-texts"
+      : "— 摩拉維亞每日箴言 · mannatoday.github.io/daily-texts";
+  }
+
   function showStatus(message) {
     var status = document.getElementById("share-status");
     if (!status) return;
@@ -164,8 +170,10 @@
       var url = pageUrl(day);
       var title = shareTitle(day, english);
       var body = shareText(day, english);
-      var text = body ? body + "\n\n" + url : url;
-      var payload = { title: title, text: body, url: url };
+      var credit = shareCredit(english);
+      var shared = body ? body + "\n\n" + credit : credit;
+      var text = (body ? body + "\n\n" : "") + url + "\n" + credit;
+      var payload = { title: title, text: shared, url: url };
 
       if (typeof navigator.share === "function") {
         navigator.share(payload).then(function () {

@@ -65,10 +65,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "摩拉維亞每日箴言｜每日靈修經文" in index
     assert "家庭祭壇" in index
     assert "8 月 1 日每日靈修經文。舊約耶利米書 9:7，新約路加福音 22:40。" in html
-    assert "Moravian Daily Texts • 中文版" in index
+    assert "Moravian Daily Texts · 中文整理" in index
     assert "以神的話開始每一天" in index
     brand_idx = index.index("摩拉維亞每日箴言")
-    subtitle_idx = index.index("Moravian Daily Texts • 中文版")
+    subtitle_idx = index.index("Moravian Daily Texts · 中文整理")
     lede_idx = index.index("以神的話開始每一天")
     assert brand_idx < subtitle_idx < lede_idx
     assert 'href="styles.css"' in index
@@ -86,6 +86,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'data-verse="ot"' in html
     share_js = (tmp_path / "share.js").read_text(encoding="utf-8")
     assert "navigator.share" in share_js
+    assert "mannatoday.github.io/daily-texts" in share_js
     assert "trackShare" in share_js
     version_js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "language_switch" in version_js
@@ -182,7 +183,16 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "歷日檔案" not in html
     assert 'class="today-open"' in index
     assert "我要熬煉他們。" in index
-    assert "禱文與經文選讀" in index
+    assert "開始今日靈修" in index
+    assert 'class="today-open__go"' in index
+    assert 'class="site-brand"' in html
+    assert "Unofficial English edition" not in html
+    en_index = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    assert "Unofficial English edition" in en_index
+    assert "Begin today" in en_index and "devotion" in en_index
+    assert "Moravian Daily Texts • English" not in en_index
+    assert "以神的話開始每一天" in index
+    assert "以神的話開始每一天" not in html
     assert 'href="today.html"' in index
     assert "最近三天" in index
     assert 'href="archive.html"' in index
