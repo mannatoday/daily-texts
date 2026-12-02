@@ -2379,8 +2379,8 @@ def _notes_html(lang: str) -> str:
         '    <p class="notebook-keep" hidden>'
         + pick(
             lang,
-            '加到主畫面，默想才比較不會被 Safari 清掉。<a href="install.html">怎麼加</a>',
-            'Add this to the Home Screen so Safari is less likely to clear your notes. <a href="install.html">How</a>',
+            '<a href="install.html">如何把這個網站變成手機 App</a>',
+            '<a href="install.html">How to turn this site into a phone app</a>',
         )
         + "</p>\n"
         '    <div class="notebook-tools">\n'
