@@ -155,6 +155,13 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     manifest = (tmp_path / "site.webmanifest").read_text(encoding="utf-8")
     assert "icon-192.png" in manifest
     assert "icon.png" not in manifest
+    assert '"name": "摩拉維亞每日箴言"' in manifest
+    assert '"short_name": "摩拉維亞每日箴言"' in manifest
+    assert '"lang": "zh-Hant"' in manifest
+    assert '"short_name": "每日箴言"' not in manifest
+    assert 'name="application-name" content="摩拉維亞每日箴言"' in html
+    assert 'name="apple-mobile-web-app-title" content="摩拉維亞每日箴言"' in html
+    assert 'content="每日箴言"' not in html
     assert "[閱讀 ·" not in html
     assert "reading__icon" in html
     assert 'class="aa-btn"' in html
@@ -185,7 +192,17 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     guide = (tmp_path / "install.html").read_text(encoding="utf-8")
     assert "如何把這個網站變成手機 App" in guide
     assert "加入主畫面" in guide
+    assert "命名為「摩拉維亞每日箴言」" in guide
+    assert "通知寫著摩拉維亞每日箴言已安裝" in guide
+    assert "手機桌面上的摩拉維亞每日箴言圖示" in guide
+    assert 'alt="通知寫著每日箴言已安裝"' not in guide
+    assert 'alt="手機桌面上的每日箴言圖示"' not in guide
     assert "安裝應用程式" in guide
+    en_guide = (tmp_path / "en" / "install.html").read_text(encoding="utf-8")
+    assert "Name it Daily Texts, then tap Add at the top right." in en_guide
+    assert "摩拉維亞每日箴言" not in en_guide
+    assert 'name="apple-mobile-web-app-title" content="Daily Texts"' in en_guide
+    assert 'name="application-name"' not in en_guide
     assert "進入「加到手機主頁」" not in guide
     assert "點最下方" not in guide
     assert "install/step1.jpg" not in guide
@@ -265,6 +282,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     en_page = (tmp_path / "en" / "2026-08-01.html").read_text(encoding="utf-8")
     assert '<html lang="en"' in en_page
     assert "I will refine them." in en_page
+    assert 'name="apple-mobile-web-app-title" content="Daily Texts"' in en_page
+    assert 'name="application-name"' not in en_page
+    assert "摩拉維亞每日箴言" not in en_page
     assert "<h2>Verses of the Day</h2>" in en_page
     assert 'class="prayer"' not in en_page
     assert (
