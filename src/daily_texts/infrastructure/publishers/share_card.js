@@ -665,25 +665,19 @@
     }, 60000);
   }
 
-  function cardFile(canvas, spec) {
-    var name = "daily-texts-" + (spec.dateStamp || "today") + ".png";
-    return new Promise(function (resolve) {
-      if (!canvas || !canvas.toBlob) {
-        resolve(null);
-        return;
-      }
-      canvas.toBlob(function (blob) {
-        if (!blob) {
-          resolve(null);
-          return;
-        }
-        resolve({
-          blob: blob,
-          name: name,
-          file: new File([blob], name, { type: "image/png" })
-        });
-      }, "image/png");
-    });
+  function canvasFileSync(canvas, name) {
+    if (!canvas || !canvas.toDataURL) return null;
+    var dataUrl = canvas.toDataURL("image/png");
+    var comma = dataUrl.indexOf(",");
+    if (comma < 0) return null;
+    var binary = atob(dataUrl.slice(comma + 1));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return {
+      blob: new Blob([bytes], { type: "image/png" }),
+      name: name,
+      file: new File([bytes], name, { type: "image/png" })
+    };
   }
 
   var drawing = 0;
@@ -758,7 +752,12 @@
       go.setAttribute("data-share-mode", "image_download");
     }
     var system = document.getElementById("share-card-system");
-    if (system) system.hidden = !canShareFile();
+    var shareable = canShareFile();
+    if (system) {
+      system.hidden = !shareable;
+      system.classList.toggle("share-panel__action--primary", shareable);
+    }
+    if (go) go.classList.toggle("share-panel__action--primary", !shareable);
     canvas._shareSpec = spec;
   }
 
@@ -774,47 +773,52 @@
     };
   }
 
+  function fileForCard(ctx) {
+    var name = "daily-texts-" + (ctx.spec.dateStamp || "today") + ".png";
+    return canvasFileSync(ctx.canvas, name);
+  }
+
   function downloadCard() {
     var ctx = cardContext();
-    cardFile(ctx.canvas, ctx.spec).then(function (item) {
-      if (!item) {
-        showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
-        return;
-      }
-      downloadBlob(item.blob, item.name);
-      trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
-      showStatus(ctx.english ? "Downloaded" : "已下載");
-    });
+    var item = fileForCard(ctx);
+    if (!item) {
+      showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
+      return;
+    }
+    downloadBlob(item.blob, item.name);
+    trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+    showStatus(ctx.english ? "Downloaded" : "已下載");
   }
 
   function shareImageFile() {
     var ctx = cardContext();
-    cardFile(ctx.canvas, ctx.spec).then(function (item) {
-      if (!item) {
-        showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
-        return;
-      }
-      var payload = { files: [item.file], title: ctx.spec.brand, text: ctx.spec.shareUrl };
-      var shared = false;
-      try {
-        shared = !!(navigator.canShare && navigator.canShare(payload));
-      } catch (err) {
-        shared = false;
-      }
-      if (!shared) {
-        downloadBlob(item.blob, item.name);
-        trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
-        showStatus(ctx.english ? "Downloaded" : "已下載");
-        return;
-      }
-      navigator.share(payload).then(function () {
-        trackShare("image_share", ctx.english, { theme: ctx.theme, size: ctx.size });
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        downloadBlob(item.blob, item.name);
-        trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
-        showStatus(ctx.english ? "Downloaded" : "已下載");
-      });
+    var item = fileForCard(ctx);
+    if (!item) {
+      showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
+      return;
+    }
+    // Files only. A page URL in the same share makes Facebook post the link
+    // and drop the picture. The sheet itself lists Facebook on the phone.
+    var payload = { files: [item.file] };
+    var shared = false;
+    try {
+      shared = !!(navigator.canShare && navigator.canShare(payload) && navigator.share);
+    } catch (err) {
+      shared = false;
+    }
+    if (!shared) {
+      downloadBlob(item.blob, item.name);
+      trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+      showStatus(ctx.english ? "Downloaded" : "已下載");
+      return;
+    }
+    navigator.share(payload).then(function () {
+      trackShare("image_share", ctx.english, { theme: ctx.theme, size: ctx.size });
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      downloadBlob(item.blob, item.name);
+      trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+      showStatus(ctx.english ? "Downloaded" : "已下載");
     });
   }
 
@@ -833,7 +837,7 @@
       system.className = "share-panel__action";
       system.hidden = true;
       system.textContent = isEnglish() ? "Share image" : "分享圖片";
-      go.insertAdjacentElement("afterend", system);
+      go.insertAdjacentElement("beforebegin", system);
       system.addEventListener("click", shareImageFile);
     }
     card.addEventListener("change", function () {
