@@ -195,32 +195,6 @@
     copyFallback(item.text, item.english);
   }
 
-  function shareFacebook() {
-    var item = sharePayload();
-    var href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(item.url);
-    var opened = window.open(href, "facebook-share", "noopener,noreferrer,width=640,height=720");
-    if (!opened) {
-      copyFallback(item.url, item.english);
-      showStatus(item.english ? "Link copied. Paste it on Facebook." : "已複製連結，可貼到 Facebook");
-      return;
-    }
-    trackShare("facebook", item.english);
-  }
-
-  function ensureFacebook(panel) {
-    if (!panel || panel.querySelector("[data-share='facebook']")) return;
-    var actions = document.getElementById("share-actions");
-    if (!actions) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "share-panel__action";
-    btn.setAttribute("data-share", "facebook");
-    btn.textContent = isEnglish() ? "Share on Facebook" : "分享到 Facebook";
-    var imageBtn = actions.querySelector("[data-share='image']");
-    if (imageBtn) actions.insertBefore(btn, imageBtn);
-    else actions.appendChild(btn);
-  }
-
   var cardLoading = null;
 
   function cardScriptUrl() {
@@ -266,9 +240,7 @@
       return;
     }
 
-    ensureFacebook(panel);
     btn.addEventListener("click", function () {
-      ensureFacebook(panel);
       panel.showModal();
       btn.setAttribute("aria-expanded", "true");
       var first = panel.querySelector("[data-share='link']");
@@ -294,10 +266,6 @@
       var item = sharePayload();
       if (kind === "link") {
         shareLink();
-        return;
-      }
-      if (kind === "facebook") {
-        shareFacebook();
         return;
       }
       if (kind === "copy") {
