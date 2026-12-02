@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-97bc2386b42d";
+var CACHE = "daily-texts-061e34796fc3";
 var SHELL = [
   "index.html",
   "today.html",
@@ -30,6 +30,8 @@ var SHELL = [
   "en/archive.html",
   "en/notes.html",
   "en/install.html",
+  "2026-12-01.html",
+  "en/2026-12-01.html",
   "2026-12-02.html",
   "en/2026-12-02.html"
 ];

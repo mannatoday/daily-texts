@@ -91,7 +91,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "mannatoday.github.io/daily-texts" in share_js
     assert "trackShare" in share_js
     assert "分享連結" in html
-    assert "分享圖片" in html
+    assert "分享到 Facebook" in html
+    assert "下載圖卡" in html
     assert "複製文字" in html
     assert 'id="share-panel"' in html
     assert (tmp_path / "share-card.js").is_file()
