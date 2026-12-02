@@ -653,12 +653,37 @@
     var url = URL.createObjectURL(blob);
     link.href = url;
     link.download = name;
+    link.rel = "noopener";
+    link.style.display = "none";
+    // Outside the modal. A download started from inside <dialog> is dropped
+    // by desktop Chrome and Safari.
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
     setTimeout(function () {
+      if (link.parentNode) link.parentNode.removeChild(link);
       URL.revokeObjectURL(url);
-    }, 1000);
+    }, 60000);
+  }
+
+  function cardFile(canvas, spec) {
+    var name = "daily-texts-" + (spec.dateStamp || "today") + ".png";
+    return new Promise(function (resolve) {
+      if (!canvas || !canvas.toBlob) {
+        resolve(null);
+        return;
+      }
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          resolve(null);
+          return;
+        }
+        resolve({
+          blob: blob,
+          name: name,
+          file: new File([blob], name, { type: "image/png" })
+        });
+      }, "image/png");
+    });
   }
 
   var drawing = 0;
@@ -729,51 +754,68 @@
     canvas.setAttribute("aria-label", description);
     if (note) note.textContent = noteText(spec, layout);
     if (go) {
-      var shareable = canShareFile();
-      go.textContent = shareable
-        ? spec.english
-          ? "Share image"
-          : "分享圖片"
-        : spec.english
-          ? "Download image"
-          : "下載圖片";
-      go.setAttribute("data-share-mode", shareable ? "image_share" : "image_download");
+      go.textContent = spec.english ? "Download card" : "下載圖卡";
+      go.setAttribute("data-share-mode", "image_download");
     }
+    var system = document.getElementById("share-card-system");
+    if (system) system.hidden = !canShareFile();
     canvas._shareSpec = spec;
   }
 
-  function shareImage() {
+  function cardContext() {
     var canvas = document.getElementById("share-card-canvas");
     var spec = (canvas && canvas._shareSpec) || cardSpec();
-    var english = spec.english;
-    var theme = spec.dark ? "dark" : "light";
-    var size = spec.height > 1500 ? "story" : "card";
-    var name = "daily-texts-" + spec.dateStamp + ".png";
-    canvas.toBlob(function (blob) {
-      if (!blob) return;
-      var file = new File([blob], name, { type: "image/png" });
-      var payload = { files: [file], title: spec.brand, text: spec.shareUrl };
+    return {
+      canvas: canvas,
+      spec: spec,
+      english: !!spec.english,
+      theme: spec.dark ? "dark" : "light",
+      size: spec.height > 1500 ? "story" : "card"
+    };
+  }
+
+  function downloadCard() {
+    var ctx = cardContext();
+    cardFile(ctx.canvas, ctx.spec).then(function (item) {
+      if (!item) {
+        showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
+        return;
+      }
+      downloadBlob(item.blob, item.name);
+      trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+      showStatus(ctx.english ? "Downloaded" : "已下載");
+    });
+  }
+
+  function shareImageFile() {
+    var ctx = cardContext();
+    cardFile(ctx.canvas, ctx.spec).then(function (item) {
+      if (!item) {
+        showStatus(ctx.english ? "Could not prepare the image" : "圖卡沒有準備好");
+        return;
+      }
+      var payload = { files: [item.file], title: ctx.spec.brand, text: ctx.spec.shareUrl };
       var shared = false;
       try {
         shared = !!(navigator.canShare && navigator.canShare(payload));
       } catch (err) {
         shared = false;
       }
-      if (shared) {
-        navigator.share(payload).then(function () {
-          trackShare("image_share", english, { theme: theme, size: size });
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          downloadBlob(blob, name);
-          trackShare("image_download", english, { theme: theme, size: size });
-          showStatus(english ? "Downloaded" : "已下載");
-        });
+      if (!shared) {
+        downloadBlob(item.blob, item.name);
+        trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+        showStatus(ctx.english ? "Downloaded" : "已下載");
         return;
       }
-      downloadBlob(blob, name);
-      trackShare("image_download", english, { theme: theme, size: size });
-      showStatus(english ? "Downloaded" : "已下載");
-    }, "image/png");
+      navigator.share(payload).then(function () {
+        trackShare("image_share", ctx.english, { theme: ctx.theme, size: ctx.size });
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadBlob(item.blob, item.name);
+        trackShare("image_download", ctx.english, { theme: ctx.theme, size: ctx.size });
+        showStatus(ctx.english ? "Downloaded" : "已下載");
+      });
+    });
   }
 
   function bind() {
@@ -784,6 +826,16 @@
     bind.done = true;
     var back = document.getElementById("share-card-back");
     var go = document.getElementById("share-card-go");
+    if (go && !document.getElementById("share-card-system")) {
+      var system = document.createElement("button");
+      system.type = "button";
+      system.id = "share-card-system";
+      system.className = "share-panel__action";
+      system.hidden = true;
+      system.textContent = isEnglish() ? "Share image" : "分享圖片";
+      go.insertAdjacentElement("afterend", system);
+      system.addEventListener("click", shareImageFile);
+    }
     card.addEventListener("change", function () {
       refresh();
     });
@@ -794,7 +846,7 @@
         if (actions) actions.hidden = false;
       });
     }
-    if (go) go.addEventListener("click", shareImage);
+    if (go) go.addEventListener("click", downloadCard);
   }
 
   function open() {

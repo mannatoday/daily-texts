@@ -324,6 +324,7 @@ def share_bar_html(lang: str) -> str:
     title = ui(lang, "分享", "Share")
     close = ui(lang, "關閉", "Close")
     link = ui(lang, "分享連結", "Share link")
+    facebook = ui(lang, "分享到 Facebook", "Share on Facebook")
     image = ui(lang, "分享圖片", "Share image")
     copy = ui(lang, "複製文字", "Copy text")
     back = ui(lang, "返回", "Back")
@@ -337,7 +338,7 @@ def share_bar_html(lang: str) -> str:
     size = ui(lang, "尺寸", "Size")
     story = ui(lang, "限動", "Story")
     version = ui(lang, "用我正在讀的譯本", "Use the version I'm reading")
-    go = ui(lang, "分享圖片", "Share image")
+    go = ui(lang, "下載圖卡", "Download card")
     picks = "share-card-content"
     return (
         '    <div class="share-bar">\n'
@@ -358,6 +359,7 @@ def share_bar_html(lang: str) -> str:
         "        </div>\n"
         '        <div class="share-panel__actions" id="share-actions">\n'
         f'          <button type="button" class="share-panel__action" data-share="link">{link}</button>\n'
+        f'          <button type="button" class="share-panel__action" data-share="facebook">{facebook}</button>\n'
         f'          <button type="button" class="share-panel__action" data-share="image">{image}</button>\n'
         f'          <button type="button" class="share-panel__action" data-share="copy">{copy}</button>\n'
         "        </div>\n"
