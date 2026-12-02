@@ -6,6 +6,7 @@
 
 ### Changed
 
+- 中文主畫面與 PWA 名稱統一為「摩拉維亞每日箴言」：`site.webmanifest` 的 `name` 與 `short_name`、繁體中文頁的 `apple-mobile-web-app-title` 與 `application-name`，以及安裝說明裡的圖示名稱。英文頁維持 Daily Texts。
 - 關於、隱私與版權來源、加到手機主頁的返回連到「更多」。隱私與版權來源不再說明使用次數。
 
 ### Added

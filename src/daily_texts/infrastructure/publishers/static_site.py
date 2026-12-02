@@ -16,6 +16,8 @@ from daily_texts.infrastructure.formatters.html import (
     GOOGLE_TAG,
     ICON_VERSION,
     LANG_BOOT_SCRIPT,
+    PWA_NAME_EN,
+    PWA_NAME_ZH,
     HtmlFormatter,
     deferred_script,
     html_root_tag,
@@ -1323,8 +1325,8 @@ _VERSION_JS = """\
 # start_url points at today.html so the installed shortcut always opens the latest day.
 _MANIFEST_JSON = f"""\
 {{
-  "name": "摩拉維亞每日箴言",
-  "short_name": "每日箴言",
+  "name": "{PWA_NAME_ZH}",
+  "short_name": "{PWA_NAME_ZH}",
   "lang": "zh-Hant",
   "description": "摩拉維亞每日箴言 · Moravian Daily Texts 中文版",
   "start_url": "today.html",
@@ -2423,9 +2425,14 @@ def _install_html(lang: str) -> str:
         alts = (
             "Chrome 右上角選單，安裝或建立捷徑被標出",
             "安裝視窗，安裝按鈕被標出",
-            "通知寫著每日箴言已安裝",
-            "手機桌面上的每日箴言圖示",
+            f"通知寫著{PWA_NAME_ZH}已安裝",
+            f"手機桌面上的{PWA_NAME_ZH}圖示",
         )
+    name_step = ui(
+        lang,
+        f"命名為「{PWA_NAME_ZH}」，點擊右上角「新增」即可。",
+        f"Name it {PWA_NAME_EN}, then tap Add at the top right.",
+    )
     body = f"""\
       <h1>{ui(lang, "如何把這個網站變成手機 App？", "How do I turn this website into a phone app?")}</h1>
       <p class="lede">{ui(lang, "為了方便每天家庭靈修時快速打開，建議你將它設定到手機桌面上。", "Add it to the home screen so the family devotion is quick to open each day.")}</p>
@@ -2438,7 +2445,7 @@ def _install_html(lang: str) -> str:
           <li class="install-step"><p>{ui(lang, "用 Safari 瀏覽器打開這個網址。", "Open this site in Safari.")}</p></li>
           <li class="install-step"><p>{ui(lang, "點擊畫面下方的「分享」圖示（一個正方形帶有向上箭頭）。", "Tap the Share icon at the bottom of the screen (a square with an arrow pointing up).")}</p></li>
           <li class="install-step"><p>{ui(lang, "往下滑動，選擇「加入主畫面」（Add to Home Screen）。", "Scroll down and choose “Add to Home Screen”.")}</p></li>
-          <li class="install-step"><p>{ui(lang, "命名為「摩拉維亞每日箴言」，點擊右上角「新增」即可。", "Name it 摩拉維亞每日箴言, then tap Add at the top right.")}</p></li>
+          <li class="install-step"><p>{name_step}</p></li>
         </ol>
       </section>
 

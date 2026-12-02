@@ -106,18 +106,30 @@ READING_BOOT_SCRIPT = """\
 """
 
 
+# Home-screen / PWA label. Chinese uses the full site name. English keeps its own.
+PWA_NAME_ZH = "摩拉維亞每日箴言"
+PWA_NAME_EN = "Daily Texts"
+
+
 # "Add to Home Screen" (PWA) support. Paths are relative so they work under the
 # GitHub Pages subpath (…/daily-texts/). English pages live in /en/ and pass
 # prefix="../". The manifest stays at the site root, so start_url remains today.html.
+# iOS reads apple-mobile-web-app-title. application-name is the same label on
+# zh-Hant pages. English pages keep Daily Texts and do not gain application-name.
 def pwa_head_tags(prefix: str = "", *, lang: str = "zh") -> str:
-    title = "Daily Texts" if lang == "en" else "每日箴言"
+    if lang == "en":
+        title = PWA_NAME_EN
+        application_name = ""
+    else:
+        title = PWA_NAME_ZH
+        application_name = f'  <meta name="application-name" content="{title}" />\n'
     return f"""\
   <link rel="manifest" href="{prefix}site.webmanifest" />
 {icon_link_tags(prefix)}  <meta name="theme-color" content="#f7f6f2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="{title}" />
+{application_name}  <meta name="apple-mobile-web-app-title" content="{title}" />
 {READING_BOOT_SCRIPT}"""
 
 

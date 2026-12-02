@@ -140,6 +140,9 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert "經文引自《環球聖經譯本》，版權屬於環球聖經公會。" in out.content
     assert 'lang="zh-Hant"' in out.content
     assert 'data-page-lang="zh"' in out.content
+    assert 'name="application-name" content="摩拉維亞每日箴言"' in out.content
+    assert 'name="apple-mobile-web-app-title" content="摩拉維亞每日箴言"' in out.content
+    assert 'content="每日箴言"' not in out.content
 
 
 def test_html_formatter_english_site_page_bakes_english_verse() -> None:
@@ -182,6 +185,9 @@ def test_html_formatter_english_site_page_bakes_english_verse() -> None:
     assert 'value="NIV" selected' in select
     assert "和合本" not in select
     assert 'href="../2026-08-01.html"' in html
+    assert 'name="apple-mobile-web-app-title" content="Daily Texts"' in html
+    assert 'name="application-name"' not in html
+    assert "摩拉維亞每日箴言" not in html
 
 
 def test_plain_text_formatter() -> None:
