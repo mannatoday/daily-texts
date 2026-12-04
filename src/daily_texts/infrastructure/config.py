@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     kjv_api_base: str = "https://bible-api.com"
     api_bible_api_key: str = ""
     api_bible_api_base: str = "https://api.scripture.api.bible/v1"
+    # Traditional OCCBT (CC BY-SA 4.0). Keyless USFM zip; empty path downloads it.
+    # Daily publish does not call this: BIBLE_OFFLINE reads the verse cache.
+    occbt_usfm_url: str = "https://ebible.org/Scriptures/cmncbt_usfm.zip"
+    occbt_usfm_path: str = ""
 
     # Verse text is cached locally so daily publishing can replay offline.
     # Daily Publish sets BIBLE_OFFLINE=true: cache hits only, never the network.

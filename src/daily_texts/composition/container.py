@@ -20,6 +20,7 @@ from daily_texts.infrastructure.bible.english import (
     RoutingBibleService,
 )
 from daily_texts.infrastructure.bible.fhl_rcuv import FhlRcuvBibleService
+from daily_texts.infrastructure.bible.occbt import OccbtBibleService
 from daily_texts.infrastructure.config import Settings
 from daily_texts.infrastructure.formatters.html import HtmlFormatter
 from daily_texts.infrastructure.formatters.json_formatter import JsonFormatter
@@ -72,6 +73,7 @@ def build_container(settings: Settings | None = None) -> Container:
             EsvBibleService(http_client, settings),
             KjvBibleService(http_client, settings),
             ApiBibleService(http_client, settings),
+            OccbtBibleService(http_client, settings),
         ),
         settings.verse_cache_path,
         offline=settings.bible_offline,

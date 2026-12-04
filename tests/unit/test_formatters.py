@@ -103,7 +103,9 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert out.content.index("舊約") < out.content.index('data-verse="ot"')
     assert out.content.index("新約") < out.content.index('data-verse="nt"')
     assert "和合舊約。" in out.content  # embedded in day-data JSON
-    assert "CCBT" not in out.content
+    assert 'value="OCCBT">當代譯本</option>' in out.content
+    assert 'value="RCUV" selected' in out.content
+    assert '"CCBT"' not in out.content
     assert "bible-version-hint" not in out.content
     assert "[閱讀 ·" not in out.content
     assert "reading__icon" in out.content

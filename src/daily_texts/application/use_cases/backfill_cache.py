@@ -10,8 +10,8 @@ from daily_texts.domain.bible_versions import (
     DEFAULT_ENGLISH_VERSION,
     ENGLISH_LOOKUP_VERSIONS,
     ENGLISH_VERSIONS,
-    FHL_VERSION_CODES,
     SITE_VERSIONS,
+    lookup_version,
 )
 from daily_texts.domain.exceptions import BibleLookupError
 from daily_texts.infrastructure.bible.cache import CachingBibleService
@@ -23,12 +23,10 @@ def _lookup_version(site_code: str) -> str | None:
     """Resolve a site version code to the string passed to BibleService.lookup.
 
     Mirrors ``FetchAndLocalizeDailyText._lookup_all_versions`` so the cache keys
-    the backfill writes are the exact keys the daily run reads.
+    the backfill writes are the exact keys the daily run reads. OCCBT uses the
+    open-text key, not an FHL code.
     """
-    english = ENGLISH_LOOKUP_VERSIONS.get(site_code)
-    if english:
-        return english
-    return FHL_VERSION_CODES.get(site_code)
+    return lookup_version(site_code)
 
 
 def _site_codes() -> list[str]:

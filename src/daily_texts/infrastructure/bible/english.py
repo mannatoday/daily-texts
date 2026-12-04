@@ -8,6 +8,7 @@ from urllib.parse import quote
 import httpx
 
 from daily_texts.application.ports.bible import BibleService
+from daily_texts.domain.bible_versions import NON_FHL_VERSION_CODES
 from daily_texts.domain.exceptions import BibleLookupError
 from daily_texts.infrastructure.config import Settings
 from daily_texts.infrastructure.http import request_with_retries
@@ -125,7 +126,7 @@ def split_comma_references(reference: str) -> list[str]:
 
 
 class RoutingBibleService:
-    """Send Chinese lookups to FHL and English lookups to their sources."""
+    """Send each version to its source. OCCBT is the open Chinese text, not FHL."""
 
     def __init__(
         self,
@@ -133,11 +134,13 @@ class RoutingBibleService:
         esv: EsvBibleService,
         kjv: KjvBibleService,
         api_bible: ApiBibleService,
+        occbt: BibleService,
     ) -> None:
         self._fhl = fhl
         self._esv = esv
         self._kjv = kjv
         self._api_bible = api_bible
+        self._occbt = occbt
 
     async def lookup(self, reference: str, *, version: str = "rcuv") -> str:
         parts = split_comma_references(reference)
@@ -154,6 +157,8 @@ class RoutingBibleService:
             return await self._kjv.lookup(reference)
         if key in ApiBibleService.VERSIONS:
             return await self._api_bible.lookup(reference, version=key)
+        if key in NON_FHL_VERSION_CODES.values():
+            return await self._occbt.lookup(reference, version=key)
         return await self._fhl.lookup(reference, version=version)
 
     def fums_token(self, version: str, reference: str) -> str:

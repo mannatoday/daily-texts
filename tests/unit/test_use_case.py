@@ -54,10 +54,12 @@ async def test_use_case_writes_outputs(tmp_path: Path) -> None:
     assert result.localized.ot.translations["CNVT"] == "ZH:ncv:Jeremiah 9:7"
     assert result.localized.ot.translations["CSBT"] == "ZH:csb:Jeremiah 9:7"
     assert result.localized.ot.translations["WCB"] == "ZH:wcb:Jeremiah 9:7"
+    assert result.localized.ot.translations["OCCBT"] == "ZH:occbt:Jeremiah 9:7"
     assert result.localized.ot.translations["NIV"] == "ZH:niv:Jeremiah 9:7"
     assert result.localized.ot.translations["KJV"] == "ZH:kjv:Jeremiah 9:7"
     assert "ESV" not in result.localized.ot.translations
     assert "CCBT" not in result.localized.ot.translations
+    assert "OCCBT" in result.localized.ot.translations
     assert result.localized.prayer_zh == "Hear our prayer. Amen."
     assert result.localized.metadata["translation"]["provider"] == "fallback"
     assert result.localized.metadata["translation"]["kept_english"] is True
