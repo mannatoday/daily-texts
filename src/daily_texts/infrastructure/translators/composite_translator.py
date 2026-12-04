@@ -6,6 +6,7 @@ from typing import Any
 
 from daily_texts.application.ports.translator import TextTranslator
 from daily_texts.domain.exceptions import TranslationError
+from daily_texts.infrastructure.redact import redact_secrets
 
 logger = logging.getLogger(__name__)
 
@@ -93,9 +94,9 @@ class CompositeTranslator:
                 )
                 return result
             except TranslationError as exc:
-                logger.warning("Translator %s failed: %s", name, exc)
-                failed.append({"name": name, "error": str(exc)})
-                errors.append(f"{name}: {exc}")
+                logger.warning("Translator %s failed: %s", name, redact_secrets(str(exc)))
+                failed.append({"name": name, "status": "failed"})
+                errors.append(name)
 
         self.last_report = {
             "provider": None,

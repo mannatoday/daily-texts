@@ -14,6 +14,7 @@ from daily_texts.infrastructure.formatters._common import (
     date_title_zh,
     lectionary_entries,
 )
+from daily_texts.infrastructure.redact import public_translation_report
 
 
 def watchword_payload(watchword: LocalizedWatchword | None) -> dict | None:
@@ -56,5 +57,7 @@ def day_payload(content: LocalizedDailyText) -> dict:
     }
     translation = content.metadata.get("translation")
     if isinstance(translation, dict) and translation:
-        payload["translation"] = translation
+        public = public_translation_report(translation)
+        if public:
+            payload["translation"] = public
     return payload

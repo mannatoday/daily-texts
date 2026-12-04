@@ -51,17 +51,14 @@ jobs:
       SITE_DIR: ./site
       OUTPUT_DIR: ./output
       INCLUDE_SOURCE_LINK: "false"
-      # No Ollama on runners. Prefer Google Translate (free tier) then paid LLMs.
+      # No Ollama on runners. Try OpenAI, then Anthropic.
       # Without any key, fallback keeps the English prayer.
       TRANSLATOR: composite
-      TRANSLATORS: google,openai,anthropic,fallback
+      TRANSLATORS: openai,anthropic,fallback
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       OPENAI_MODEL: gpt-4o-mini
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_MODEL: claude-haiku-4-5
-      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      # Backward-compatible if the old secret name is still present.
-      GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
       ESV_API_KEY: ${{ secrets.ESV_API_KEY }}
       API_BIBLE_API_KEY: ${{ secrets.API_BIBLE_API_KEY }}
       # Verse text is pre-filled in src/.../verse_cache_2026.json by a one-time
@@ -183,9 +180,7 @@ jobs:
               print(f"skipped: {', '.join(report['skipped'])}")
           if report.get("failed"):
               for item in report["failed"]:
-                  print(f"failed: {item.get('name')}: {item.get('error')}")
-          if report.get("error"):
-              print(f"error: {report['error']}")
+                  print(f"failed: {item.get('name')}: {item.get('status') or 'failed'}")
           preview = prayer.replace("\n", " ")
           if len(preview) > 120:
               preview = preview[:117] + "..."

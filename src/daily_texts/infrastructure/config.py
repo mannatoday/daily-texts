@@ -1,17 +1,19 @@
 from __future__ import annotations
 
+import logging
 from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import AliasChoices, BeforeValidator, Field
+from pydantic import BeforeValidator, Field
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+logger = logging.getLogger(__name__)
 
 ProviderName = Literal["moravian_html", "email", "dataset"]
 TranslatorName = Literal[
     "openai",
     "anthropic",
-    "google",
     "local",
     "fallback",
     "noop",
@@ -36,8 +38,31 @@ def _split_csv_ints(value: object) -> list[int]:
     raise TypeError(f"Expected str or list, got {type(value)!r}")
 
 
+def _split_translators(value: object) -> list[str]:
+    kept: list[str] = []
+    for name in _split_csv(value):
+        if name.lower() == "google":
+            logger.warning(
+                "Ignoring removed translator 'google' in TRANSLATORS; "
+                "Google Translate is no longer used"
+            )
+            continue
+        kept.append(name)
+    return kept
+
+
+def _normalize_translator(value: object) -> object:
+    if isinstance(value, str) and value.strip().lower() == "google":
+        logger.warning(
+            "Ignoring removed translator 'google'; using the composite chain instead"
+        )
+        return "composite"
+    return value
+
+
 CsvFormats = Annotated[list[FormatName], NoDecode, BeforeValidator(_split_csv)]
 CsvStrings = Annotated[list[str], NoDecode, BeforeValidator(_split_csv)]
+CsvTranslators = Annotated[list[str], NoDecode, BeforeValidator(_split_translators)]
 CsvInts = Annotated[list[int], NoDecode, BeforeValidator(_split_csv_ints)]
 
 
@@ -83,23 +108,18 @@ class Settings(BaseSettings):
     )
 
     # Preferred: ordered chain used by CompositeTranslator.
-    # Example: google,openai,anthropic,fallback
-    translators: CsvStrings = Field(
-        default_factory=lambda: ["local", "openai", "anthropic", "google", "fallback"]
+    # Example: local,openai,anthropic,fallback
+    translators: CsvTranslators = Field(
+        default_factory=lambda: ["local", "openai", "anthropic", "fallback"]
     )
     # Legacy single-translator override. If set (and not "composite"), uses that only.
-    translator: TranslatorName = "composite"
+    translator: Annotated[TranslatorName, BeforeValidator(_normalize_translator)] = "composite"
 
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
 
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-haiku-4-5"
-
-    google_api_key: str = Field(
-        default="",
-        validation_alias=AliasChoices("GOOGLE_API_KEY", "GOOGLE_TRANSLATE_API_KEY"),
-    )
 
     local_translator_base_url: str = ""
     local_translator_model: str = "qwen2.5:7b"
