@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 _DAY_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
 # Public GitHub Pages base (project site). Used for sitemap.xml and robots.txt.
 _SITE_BASE_URL = "https://mannatoday.github.io/daily-texts"
-# Sized icons and the share card, generated from inputs/icon.png.
+# Sized icons and the share card, copied from inputs/brand.
 _BRAND_DIR = Path(__file__).resolve().parents[2] / "inputs" / "brand"
 _BRAND_FILES = (
     "icon-32.png",
@@ -49,7 +49,6 @@ _BRAND_FILES = (
 # Phone screenshots for the add-to-home guide (repo install/*.jpg).
 _INSTALL_SHOTS = Path(__file__).resolve().parents[4] / "install"
 _INSTALL_SHOT_NAMES = (
-    "step1.jpg",
     "step2.jpg",
     "step3.jpg",
     "almostdone.jpg",

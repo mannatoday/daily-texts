@@ -137,11 +137,6 @@ def deferred_script(prefix: str, name: str) -> str:
     return f'  <script src="{prefix}{name}" defer></script>\n'
 
 
-# Kept for callers that still want the Chinese-root script tags.
-INSTALL_SCRIPT_TAG = deferred_script("", "install.js")
-SHARE_SCRIPT_TAG = deferred_script("", "share.js")
-VERSION_SCRIPT_TAG = deferred_script("", "version.js")
-
 # GA4. One tag per page, immediately after <head>.
 # ?notrack=1 stores dailyTexts.notrack and does not load gtag on this browser.
 # ?notrack=0 clears it. ?internal=1 still marks traffic_type=internal when the tag loads.
@@ -257,14 +252,6 @@ def pick(lang: str, zh: str, en: str) -> str:
 
 def ui(lang: str, zh: str, en: str) -> str:
     return escape(pick(lang, zh, en))
-
-
-def bilingual(zh: str, en: str) -> str:
-    """Chinese text with an English alternate. Kept for non-site callers."""
-    return (
-        f'<span class="i18n-zh">{escape(zh)}</span>'
-        f'<span class="i18n-en">{escape(en)}</span>'
-    )
 
 
 def html_root_tag(lang: str, href_zh: str, href_en: str) -> str:
@@ -878,10 +865,6 @@ def _reading_row(zh_label: str, english_ref: str, *, with_link: bool, lang: str 
         f'aria-label="{escape(aria, quote=True)}">'
         f'<span class="reading__ref">{ref}</span>{icon}</a></p>'
     )
-
-
-def _nav_label(zh: str, en: str, *, lang: str, prefix: str = "", suffix: str = "") -> str:
-    return f"{prefix}{ui(lang, zh, en)}{suffix}"
 
 
 _DAY_HREF = re.compile(r"(\d{4}-\d{2}-\d{2})\.html")

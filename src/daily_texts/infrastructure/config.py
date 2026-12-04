@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import logging
 from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
@@ -8,17 +7,7 @@ from typing import Annotated, Literal
 from pydantic import BeforeValidator, Field
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-logger = logging.getLogger(__name__)
-
-ProviderName = Literal["moravian_html", "email", "dataset"]
-TranslatorName = Literal[
-    "openai",
-    "anthropic",
-    "local",
-    "fallback",
-    "noop",
-    "composite",
-]
+ProviderName = Literal["moravian_html", "dataset"]
 FormatName = Literal["markdown", "html", "text", "json"]
 
 
@@ -38,31 +27,8 @@ def _split_csv_ints(value: object) -> list[int]:
     raise TypeError(f"Expected str or list, got {type(value)!r}")
 
 
-def _split_translators(value: object) -> list[str]:
-    kept: list[str] = []
-    for name in _split_csv(value):
-        if name.lower() == "google":
-            logger.warning(
-                "Ignoring removed translator 'google' in TRANSLATORS; "
-                "Google Translate is no longer used"
-            )
-            continue
-        kept.append(name)
-    return kept
-
-
-def _normalize_translator(value: object) -> object:
-    if isinstance(value, str) and value.strip().lower() == "google":
-        logger.warning(
-            "Ignoring removed translator 'google'; using the composite chain instead"
-        )
-        return "composite"
-    return value
-
-
 CsvFormats = Annotated[list[FormatName], NoDecode, BeforeValidator(_split_csv)]
 CsvStrings = Annotated[list[str], NoDecode, BeforeValidator(_split_csv)]
-CsvTranslators = Annotated[list[str], NoDecode, BeforeValidator(_split_translators)]
 CsvInts = Annotated[list[int], NoDecode, BeforeValidator(_split_csv_ints)]
 
 
@@ -74,9 +40,8 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
-    provider: ProviderName = "moravian_html"
+    provider: ProviderName = "dataset"
     moravian_url: str = "https://www.moravian.org/the-daily-texts/"
-    moravian_widget_selector: str = "#text-2 .textwidget"
 
     output_dir: Path = Path("./output")
     formats: CsvFormats = Field(
@@ -107,23 +72,13 @@ class Settings(BaseSettings):
         / "verse_cache_2026.json"
     )
 
-    # Preferred: ordered chain used by CompositeTranslator.
-    # Example: local,openai,anthropic,fallback
-    translators: CsvTranslators = Field(
-        default_factory=lambda: ["local", "openai", "anthropic", "fallback"]
-    )
-    # Legacy single-translator override. If set (and not "composite"), uses that only.
-    translator: Annotated[TranslatorName, BeforeValidator(_normalize_translator)] = "composite"
-
+    # Used only by `daily-texts draft-en-prayers`. Daily publish does not
+    # translate Chinese; a day without Chinese keeps its original text.
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
 
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-haiku-4-5"
-
-    local_translator_base_url: str = ""
-    local_translator_model: str = "qwen2.5:7b"
-    local_translator_api_key: str = "local"
 
     schedule_timezone: str = "Asia/Taipei"
     schedule_hour: int = 3

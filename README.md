@@ -4,15 +4,15 @@
 以神的話開始每一天
 
 
-自動抓取 [Moravian Daily Texts](https://www.moravian.org/the-daily-texts/)，將經文對應為繁體中文聖經（RCUV／和合本相關資源），翻譯當日禱告，並輸出 Markdown、HTML、純文字、JSON；可選擇產生靜態網站並部署到 GitHub Pages。
+從本地資料集產生 [Moravian Daily Texts](https://www.moravian.org/the-daily-texts/) 的每日頁：經文來自 `verse_cache_2026.json`，中文禱文來自 `sources.csv` 的 `text_zh_excerpt`，並輸出 Markdown、HTML、純文字、JSON；可選擇產生靜態網站並部署到 GitHub Pages。
 
 > 本專案為個人靈修整理用途，**非官方出版物**。
 
 ## 功能摘要
 
-- 擷取當日舊約／新約守望經文、禱告與讀經進度（經文選讀）
-- 經文查詢：信望愛 FHL API（`rcuv`）
-- 禱告翻譯：可串接本機 Ollama、OpenAI、Anthropic、Google（複合備援）
+- 每日舊約／新約守望經文、禱文與讀經進度（經文選讀）來自資料集（`PROVIDER=dataset`）
+- 經文：`verse_cache_2026.json`（每日發布設 `BIBLE_OFFLINE=true`，不打 Bible API）
+- 中文禱文：`sources.csv` 的 `text_zh_excerpt`。沒有中文的日子保留原文，不連網翻譯
 - 輸出：`output/{YYYY-MM-DD}/daily-text.{md,html,txt,json}`
 - 靜態站：`site/`（每日頁、首頁、歷日檔案、關於頁）→ GitHub Pages。中文在既有網址，英文在 `en/`。
 - 靜態站譯本切換（頁面右上，中文預設 RCUV、英文預設 NIV）：同一語言內以 `?version=` 切換經文，並以 localStorage 記住偏好
@@ -20,7 +20,7 @@
 ## 系統需求
 
 - Python **3.11+**
-- 可選：Ollama（本機翻譯）、OpenAI／Anthropic／Google API 金鑰
+- 可選：OpenAI 或 Anthropic API 金鑰，只給 `daily-texts draft-en-prayers` 起草英文禱文。每日發布不用。
 
 ## 安裝
 
@@ -35,38 +35,16 @@ pip install -e ".[dev]"
 cp .env.example .env
 ```
 
-編輯 `.env`：至少設定翻譯相關選項（見下方）。離線測試可設：
-
-```bash
-TRANSLATOR=noop
-# 或
-TRANSLATOR=fallback
-```
-
-### 本機翻譯（建議）
-
-```bash
-ollama serve
-ollama pull qwen2.5:7b
-```
-
-`.env` 範例：
-
-```env
-TRANSLATOR=composite
-TRANSLATORS=local,openai,anthropic,fallback
-LOCAL_TRANSLATOR_BASE_URL=http://127.0.0.1:11434/v1
-LOCAL_TRANSLATOR_MODEL=qwen2.5:7b
-```
+編輯 `.env`。預設 `PROVIDER=dataset`。每日發布另設 `BIBLE_OFFLINE=true`，經文只讀快取。
 
 ## 使用方式
 
 ```bash
-# 抓取「今日」每日經文（依 Moravian 網站當日內容）
+# 依資料集產生「今日」每日經文
 daily-texts fetch
 
-# 指定日期（會與網站 widget 日期比對）
-daily-texts fetch --date 2026-08-01
+# 指定日期（須存在於 days CSV）
+daily-texts fetch --date 2026-10-14
 
 # 覆蓋既有 output
 daily-texts fetch --force
@@ -110,10 +88,9 @@ daily-texts run-scheduler
 特性：
 
 - **冪等**：今日頁已在 master 則 retry cron 跳過；內容未變則不 commit
-- **翻譯失敗不中斷**：禱告維持英文（複合鏈末端 `fallback` + use case 備援）。Actions 鏈為 `openai,anthropic,fallback`（無 Ollama）；請至少設一個翻譯 Secret，否則禱告會是英文。
-- **翻譯可追蹤**：`-v` 會印出鏈路（ready／skipped／failed）與最終 provider；`daily-text.json` 與站點 `#day-data` 含 `translation` 欄位；workflow 有「Prayer translation summary」步驟。
-- **網路重試**：Moravian／FHL 等 HTTP 請求依 `HTTP_MAX_RETRIES` 重試
-- 日期比對：`--expect-date`（台灣當日 `Asia/Taipei`）＋`--fail-on-skip`；若網站尚未換日，當次失敗、由後面的 cron 重試
+- **禱文不翻譯**：中文來自資料集（`already_zh`）。沒有中文的日子保留原文，不連網。workflow 的「Prayer translation summary」只印狀態。
+- **離線經文**：`BIBLE_OFFLINE=true`，正文來自 `verse_cache_2026.json`。補快取用一次 `daily-texts backfill`（那時才打 Bible API，依 `HTTP_MAX_RETRIES` 重試）
+- 日期比對：`--expect-date`（台灣當日 `Asia/Taipei`）＋`--fail-on-skip`；資料集沒有該日則當次失敗、由後面的 cron 重試
 - **排程標籤**：log／commit message 會標示 `schedule:0 19 * * *`、`schedule:0 21 * * *`、`schedule:0 23 * * *` 或 `manual`
 
 ### 2. Daily Watchdog（三次發布都失敗才告警）
@@ -131,12 +108,11 @@ daily-texts run-scheduler
 
 | Secret | 用途 |
 |--------|------|
-| `OPENAI_API_KEY` | 禱告翻譯（可選） |
-| `ANTHROPIC_API_KEY` | 備援翻譯（可選） |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_TO` | Watchdog 失敗時寄信（三者都設才會寄） |
 | `MAIL_FROM` / `MAIL_SERVER` / `MAIL_PORT` | 郵件可選；預設 from＝username、`smtp.gmail.com:465` |
+| `ESV_API_KEY` / `API_BIBLE_API_KEY` | 只給 `daily-texts backfill` 補經文快取。每日發布設 `BIBLE_OFFLINE=true`，不使用 |
 
-未設定翻譯金鑰時仍會發布：禱告保留英文原文。未設定郵件 Secrets 時，Watchdog 只讓 workflow 失敗（可搭配 GitHub 失敗通知）。
+`OPENAI_API_KEY` 與 `ANTHROPIC_API_KEY` 不再給每日發布使用。本機 `draft-en-prayers` 仍會讀這兩個環境變數。未設定郵件 Secrets 時，Watchdog 只讓 workflow 失敗（可搭配 GitHub 失敗通知）。
 
 ### 4. GitHub Pages 部署（不變）
 
@@ -166,11 +142,11 @@ git push origin master
 
 | 變數 | 說明 |
 |------|------|
-| `PROVIDER` | 每日發布用 `dataset`（`.github/workflows/daily-publish.yml`）。本機未設定時仍是 `moravian_html`。 |
+| `PROVIDER` | 預設 `dataset`。可改 `moravian_html` 從 Moravian 網頁抓當日（不走每日發布）。 |
 | `FORMATS` | 預設 `markdown,html,text,json` |
-| `PUBLISHERS` | `null`、`static_site`；其餘 `line`／`email`／`telegram`／`website` 為 stub |
+| `PUBLISHERS` | `null` 或 `static_site` |
 | `SITE_DIR` | 靜態站目錄，預設 `./site` |
-| `TRANSLATOR` / `TRANSLATORS` | 單一翻譯器或複合鏈 |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | 只給 `draft-en-prayers`。每日發布不讀。 |
 | `SCHEDULE_TIMEZONE` / `SCHEDULE_HOUR` / `SCHEDULE_RETRY_HOURS` | 本機 `run-scheduler` 排程（可選） |
 | `HTTP_MAX_RETRIES` / `HTTP_RETRY_BACKOFF_SECONDS` | HTTP 重試（預設 3 次、1s 指數退避） |
 
@@ -179,21 +155,11 @@ git push origin master
 Clean Architecture（ports & adapters）：
 
 ```text
-Provider → BibleService + Translator → Formatters → output/
-                                         └→ Publishers（如 StaticSitePublisher → site/）
+Provider (dataset) → BibleService (verse cache) → Formatters → output/
+                                                      └→ StaticSitePublisher → site/
 ```
 
-Publisher 概念分組：
-
-```text
-PublisherRegistry
-├── File outputs（formatters → output/）
-│     Markdown / HTML / Text / JSON
-├── StaticSitePublisher   → GitHub Pages
-├── WebsitePublisher      （stub，未來 S3／CMS）
-├── EmailPublisher        （stub）
-└── LinePublisher         （stub）
-```
+沒有中文禱文時，管線保留原文，不連網。`draft-en-prayers` 是另一條指令，用 OpenAI 或 Anthropic 起草英文禱文，不在每日發布裡。
 
 ## 測試
 
