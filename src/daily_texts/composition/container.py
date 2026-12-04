@@ -41,7 +41,6 @@ from daily_texts.infrastructure.publishers.website import WebsitePublisher
 from daily_texts.infrastructure.translators.anthropic_translator import AnthropicTranslator
 from daily_texts.infrastructure.translators.composite_translator import CompositeTranslator
 from daily_texts.infrastructure.translators.fallback_translator import FallbackTranslator
-from daily_texts.infrastructure.translators.google_translator import GoogleTranslator
 from daily_texts.infrastructure.translators.local_translator import LocalTranslator
 from daily_texts.infrastructure.translators.openai_translator import OpenAITranslator
 
@@ -135,8 +134,6 @@ def _build_translator(settings: Settings) -> TextTranslator:
         return OpenAITranslator(settings)
     if settings.translator == "anthropic":
         return AnthropicTranslator(settings)
-    if settings.translator == "google":
-        return GoogleTranslator(settings)
     if settings.translator == "local":
         return LocalTranslator(settings)
     if settings.translator == "composite":
@@ -148,12 +145,16 @@ def _build_translator_chain(settings: Settings) -> list[TextTranslator]:
     chain: list[TextTranslator] = []
     for name in settings.translators:
         key = "fallback" if name == "noop" else name
+        if key.lower() == "google":
+            logger.warning(
+                "Ignoring removed translator 'google' in TRANSLATORS; "
+                "Google Translate is no longer used"
+            )
+            continue
         if key == "openai":
             chain.append(OpenAITranslator(settings))
         elif key == "anthropic":
             chain.append(AnthropicTranslator(settings))
-        elif key == "google":
-            chain.append(GoogleTranslator(settings))
         elif key == "local":
             chain.append(LocalTranslator(settings))
         elif key == "fallback":

@@ -45,7 +45,7 @@ async def test_composite_uses_first_success() -> None:
     assert third.calls == 0
     assert composite.last_report["provider"] == "anthropic"
     assert composite.last_report["status"] == "ok"
-    assert composite.last_report["failed"][0]["name"] == "openai"
+    assert composite.last_report["failed"] == [{"name": "openai", "status": "failed"}]
     assert composite.last_report["kept_english"] is False
 
 
@@ -76,4 +76,7 @@ async def test_composite_all_fail_raises() -> None:
         await composite.translate("Amen.")
     assert composite.last_report["status"] == "all_failed"
     assert composite.last_report["provider"] is None
-    assert len(composite.last_report["failed"]) == 2
+    assert composite.last_report["failed"] == [
+        {"name": "openai", "status": "failed"},
+        {"name": "anthropic", "status": "failed"},
+    ]

@@ -36,7 +36,7 @@ def _sample() -> LocalizedDailyText:
         source_url="https://www.moravian.org/the-daily-texts/",
         metadata={
             "translation": {
-                "provider": "google",
+                "provider": "dataset",
                 "status": "ok",
                 "kept_english": False,
                 "source_chars": 5,
@@ -61,7 +61,7 @@ def test_json_formatter_shape() -> None:
     assert payload["prayer"] == "阿們。"
     assert payload["readings"][0]["reference_zh"] == "詩篇 91:1–8"
     assert payload["source_url"] == "https://www.moravian.org/the-daily-texts/"
-    assert payload["translation"]["provider"] == "google"
+    assert payload["translation"]["provider"] == "dataset"
     assert payload["translation"]["status"] == "ok"
 
 

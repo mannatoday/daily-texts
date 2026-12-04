@@ -123,8 +123,10 @@ async def test_use_case_falls_back_when_translation_fails(tmp_path: Path) -> Non
     result = await uc.run(force=True)
     assert not result.skipped
     assert result.localized.prayer_zh == "Hear our prayer. Amen."
-    assert result.localized.metadata["translation"]["status"] == "failed_kept_english"
-    assert "quota exceeded" in result.localized.metadata["translation"]["error"]
+    report = result.localized.metadata["translation"]
+    assert report["status"] == "failed_kept_english"
+    assert "error" not in report
+    assert "quota exceeded" not in str(report)
 
 
 @pytest.mark.asyncio

@@ -22,7 +22,7 @@ from daily_texts.domain.bible_versions import (
 from daily_texts.domain.exceptions import BibleLookupError, TranslationError
 from daily_texts.domain.models import LocalizedDailyText, LocalizedWatchword, RawDailyText
 from daily_texts.domain.references import localize_reference
-
+from daily_texts.infrastructure.redact import public_translation_report, redact_secrets
 
 logger = logging.getLogger(__name__)
 
@@ -141,7 +141,7 @@ class FetchAndLocalizeDailyText:
             week = await self._localize_watchword(raw.week_watchword)
 
         metadata = dict(raw.metadata)
-        metadata["translation"] = translation_report
+        metadata["translation"] = public_translation_report(translation_report)
 
         return LocalizedDailyText(
             date=raw.date,
@@ -261,11 +261,13 @@ class FetchAndLocalizeDailyText:
             )
             return prayer_zh, report
         except TranslationError as exc:
-            logger.warning("Prayer translation failed: %s; keeping English", exc)
+            logger.warning(
+                "Prayer translation failed: %s; keeping English",
+                redact_secrets(str(exc)),
+            )
             report = {
                 "provider": None,
                 "status": "failed_kept_english",
-                "error": str(exc),
                 "source_chars": len(prayer_en),
                 "result_chars": len(prayer_en),
                 "kept_english": True,
@@ -273,6 +275,7 @@ class FetchAndLocalizeDailyText:
             prior = getattr(self._translator, "last_report", None)
             if isinstance(prior, dict) and prior:
                 report = {**prior, **report}
+            report.pop("error", None)
             return prayer_en, report
 
     def _day_dir(self, day: date) -> Path:

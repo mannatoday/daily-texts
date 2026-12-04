@@ -54,7 +54,7 @@ ollama pull qwen2.5:7b
 
 ```env
 TRANSLATOR=composite
-TRANSLATORS=local,openai,anthropic,google,fallback
+TRANSLATORS=local,openai,anthropic,fallback
 LOCAL_TRANSLATOR_BASE_URL=http://127.0.0.1:11434/v1
 LOCAL_TRANSLATOR_MODEL=qwen2.5:7b
 ```
@@ -110,7 +110,7 @@ daily-texts run-scheduler
 特性：
 
 - **冪等**：今日頁已在 master 則 retry cron 跳過；內容未變則不 commit
-- **翻譯失敗不中斷**：禱告維持英文（複合鏈末端 `fallback` + use case 備援）。Actions 鏈為 `google,openai,anthropic,fallback`（無 Ollama）；請至少設一個翻譯 Secret，否則禱告會是英文。
+- **翻譯失敗不中斷**：禱告維持英文（複合鏈末端 `fallback` + use case 備援）。Actions 鏈為 `openai,anthropic,fallback`（無 Ollama）；請至少設一個翻譯 Secret，否則禱告會是英文。
 - **翻譯可追蹤**：`-v` 會印出鏈路（ready／skipped／failed）與最終 provider；`daily-text.json` 與站點 `#day-data` 含 `translation` 欄位；workflow 有「Prayer translation summary」步驟。
 - **網路重試**：Moravian／FHL 等 HTTP 請求依 `HTTP_MAX_RETRIES` 重試
 - 日期比對：`--expect-date`（台灣當日 `Asia/Taipei`）＋`--fail-on-skip`；若網站尚未換日，當次失敗、由後面的 cron 重試
@@ -133,7 +133,6 @@ daily-texts run-scheduler
 |--------|------|
 | `OPENAI_API_KEY` | 禱告翻譯（可選） |
 | `ANTHROPIC_API_KEY` | 備援翻譯（可選） |
-| `GOOGLE_API_KEY` | **建議**：Cloud Translation API key（舊名 `GOOGLE_TRANSLATE_API_KEY` 仍可讀） |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_TO` | Watchdog 失敗時寄信（三者都設才會寄） |
 | `MAIL_FROM` / `MAIL_SERVER` / `MAIL_PORT` | 郵件可選；預設 from＝username、`smtp.gmail.com:465` |
 
