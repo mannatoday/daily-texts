@@ -60,3 +60,13 @@ async def test_dataset_provider_uses_lectionary_on_a_sunday() -> None:
 async def test_dataset_provider_rejects_unknown_date() -> None:
     with pytest.raises(ProviderError, match="2025-01-01"):
         await DatasetProvider().fetch(date(2025, 1, 1))
+
+
+@pytest.mark.asyncio
+async def test_dataset_provider_reads_next_year_table() -> None:
+    raw = await DatasetProvider().fetch(date(2027, 1, 6))
+    assert raw.nt.reference == "Matthew 2:2"
+    assert raw.metadata["church_year_label"] == "顯現日"
+    assert raw.metadata["third_text_id"] == "hh-dix-star"
+    assert raw.psalm
+    assert raw.source_url == "dataset://days_2027/2027-01-06"

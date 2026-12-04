@@ -1,0 +1,366 @@
+date,weekday,track,church_day,ot_ref,nt_ref,third_text_id,plan_year
+2027-01-01,Fri,sunday,Neujahr,Ezekiel 7:19,Matthew 19:21,hh-havergal-gold,2027
+2027-01-02,Sat,weekday,,Psalm 105:5,Romans 11:33,hh-cowper-wonders,2027
+2027-01-03,Sun,sunday,2. Sonntag nach Weihnachten,Job 1:21,James 5:11,hh-rodigast-ordains,2027
+2027-01-04,Mon,weekday,,Proverbs 18:10,2 Corinthians 1:10,hh-luther-fortress,2027
+2027-01-05,Tue,weekday,,Jeremiah 1:8,John 16:33,hh-wesley-lover,2027
+2027-01-06,Wed,sunday,Epiphanias,Ecclesiastes 3:1,Matthew 2:2,hh-dix-star,2027
+2027-01-07,Thu,weekday,,Daniel 2:47,Acts 14:15,pl-puritan,2027
+2027-01-08,Fri,weekday,,Jeremiah 12:3,John 21:17,hh-featherston-love,2027
+2027-01-09,Sat,weekday,,Psalm 32:2,1 John 1:9,pl-ephrem,2027
+2027-01-10,Sun,sunday,1. Sonntag nach Epiphanias,Jeremiah 31:16,Luke 7:14-15,hh-moore-disconsolate,2027
+2027-01-11,Mon,weekday,,Psalm 36:5,Matthew 6:10,hh-wesley-lovedivine,2027
+2027-01-12,Tue,weekday,,Psalm 67:1,1 Thessalonians 5:23,hh-hatch-wholly,2027
+2027-01-13,Wed,weekday,,Psalm 19:11,John 15:12,pl-bcp-charity,2027
+2027-01-14,Thu,weekday,,Psalm 36:9,2 Corinthians 4:6,hh-how-word-1,2027
+2027-01-15,Fri,weekday,,Isaiah 43:13,1 Peter 1:17,hh-sandell-arms,2027
+2027-01-16,Sat,weekday,,Exodus 20:13,Romans 13:10,pl-francis-peace,2027
+2027-01-17,Sun,sunday,2. Sonntag nach Epiphanias,Jeremiah 8:4,1 Thessalonians 5:14,q1-rise-again,2027
+2027-01-18,Mon,weekday,,Exodus 33:18,John 1:14,q1-show-glory,2027
+2027-01-19,Tue,weekday,,Job 33:28,Romans 7:24-25,q1-body-of-death,2027
+2027-01-20,Wed,weekday,,Psalm 109:31,John 8:10-11,q1-no-condemn,2027
+2027-01-21,Thu,weekday,,Exodus 3:7,Luke 18:7-8,wc-wu-ps130,2027
+2027-01-22,Fri,weekday,,Isaiah 44:25,Galatians 4:9,q1-known-by-you,2027
+2027-01-23,Sat,weekday,,Deuteronomy 26:15,Luke 7:16,q1-look-down,2027
+2027-01-24,Sun,sunday,3. Sonntag nach Epiphanias,Psalm 51:2,Romans 6:4,q1-wash-new,2027
+2027-01-25,Mon,weekday,,Psalm 48:8,Luke 19:41-42,q1-city-peace,2027
+2027-01-26,Tue,weekday,,Proverbs 3:26,Ephesians 4:14,q1-keep-feet,2027
+2027-01-27,Wed,weekday,,Isaiah 57:11,Matthew 26:75,q1-remember-weep,2027
+2027-01-28,Thu,weekday,,Psalm 118:26,Matthew 16:16,q1-you-are-christ,2027
+2027-01-29,Fri,weekday,,Psalm 25:1-2,Hebrews 4:16,wc-wu-psalms,2027
+2027-01-30,Sat,weekday,,Joshua 1:8,Galatians 5:14,q1-meditate-neighbor,2027
+2027-01-31,Sun,sunday,Letzter Sonntag nach Epiphanias,Isaiah 43:5,Matthew 14:30-31,q1-lord-save-me,2027
+2027-02-01,Mon,weekday,,Jeremiah 2:27,Philippians 4:6,q1-pray-first,2027
+2027-02-02,Tue,weekday,,Psalm 65:5,Acts 1:8,q1-ends-of-earth,2027
+2027-02-03,Wed,weekday,,Psalm 65:3,1 John 2:12,q1-you-forgive,2027
+2027-02-04,Thu,weekday,,Isaiah 51:12,Acts 18:9-10,q1-i-comfort,2027
+2027-02-05,Fri,weekday,,Psalm 119:73,1 Timothy 1:5,q1-hands-love,2027
+2027-02-06,Sat,weekday,,1 Kings 8:56,John 1:45,q1-word-kept,2027
+2027-02-07,Sun,sunday,"Sonntag vor der Passionszeit – Estomihi (Sei mir ein starker Fels! Psalm 31,3)",1 Chronicles 16:35,Luke 17:15,q1-gather-praise,2027
+2027-02-08,Mon,weekday,,Jeremiah 31:10,John 10:11,q1-good-shepherd,2027
+2027-02-09,Tue,weekday,,Genesis 2:3,Mark 2:27,q1-sabbath-rest,2027
+2027-02-10,Wed,weekday,,Isaiah 45:9,Ephesians 2:10,q1-earthen,2027
+2027-02-11,Thu,weekday,,Ezekiel 34:11,John 10:10,q1-seek-flock,2027
+2027-02-12,Fri,weekday,,Deuteronomy 10:12,Luke 10:28,q1-what-asked,2027
+2027-02-13,Sat,weekday,,Psalm 119:77,Matthew 8:3,q1-i-am-willing,2027
+2027-02-14,Sun,sunday,"1. Sonntag der Passionszeit – Invokavit (Er ruft mich an, darum will ich ihn erhören. Psalm 91,15)",Isaiah 26:4,Hebrews 10:35,q1-everlasting-rock,2027
+2027-02-15,Mon,weekday,,Isaiah 64:6,1 Corinthians 6:11,q1-filthy-washed,2027
+2027-02-16,Tue,weekday,,Zechariah 13:9,Acts 14:22,wc-zhao-prayer,2027
+2027-02-17,Wed,weekday,,Proverbs 3:7,James 3:17,q1-wisdom-above,2027
+2027-02-18,Thu,weekday,,2 Chronicles 20:17,Matthew 10:19-20,q1-stand-and-see,2027
+2027-02-19,Fri,weekday,,Psalm 86:9,"Revelation 7:9,10",q1-nations-worship,2027
+2027-02-20,Sat,weekday,,Hosea 2:1,John 1:12,q1-my-people,2027
+2027-02-21,Sun,sunday,"2. Sonntag der Passionszeit – Reminiszere (Gedenke, HERR, an deine Barmherzigkeit! Psalm 25,6)",Leviticus 19:18,Colossians 4:18,q1-remember-chains,2027
+2027-02-22,Mon,weekday,,Ezra 8:21,Acts 21:5,q1-level-road,2027
+2027-02-23,Tue,weekday,,Leviticus 19:14,James 2:13,q1-no-stumbling,2027
+2027-02-24,Wed,weekday,,Psalm 109:26,Matthew 11:28,hc-whatfriend,2027
+2027-02-25,Thu,weekday,,Psalm 27:5,Acts 2:46,q1-hide-me,2027
+2027-02-26,Fri,weekday,,Jeremiah 16:20,Philippians 2:11,q1-christ-is-lord,2027
+2027-02-27,Sat,weekday,,Isaiah 2:12,1 Peter 5:5,q1-humble-day,2027
+2027-02-28,Sun,sunday,"3. Sonntag der Passionszeit – Okuli (Meine Augen sehen stets auf den HERRN. Psalm 25,15)",Isaiah 42:1,Matthew 17:5,q1-listen-son,2027
+2027-03-01,Mon,weekday,,Ezekiel 18:17,1 Peter 1:18-19,q1-not-by-gold,2027
+2027-03-02,Tue,weekday,,Proverbs 16:8,Hebrews 13:5,q1-enough,2027
+2027-03-03,Wed,weekday,,Psalm 100:5,Ephesians 1:3,tx-nowthank,2027
+2027-03-04,Thu,weekday,,Psalm 109:21,Mark 10:47,q1-have-mercy,2027
+2027-03-05,Fri,weekday,,Psalm 84:3,Luke 2:37,q1-sparrow-home,2027
+2027-03-06,Sat,weekday,,Psalm 48:14,Acts 4:12,q1-no-other-name,2027
+2027-03-07,Sun,sunday,"4. Sonntag der Passionszeit – Lätare (Freuet euch mit Jerusalem! Jesaja 66,10)",Isaiah 40:5,John 15:8,q1-glory-fruit,2027
+2027-03-08,Mon,weekday,,Joshua 24:24,John 12:26,hh-zinzendorf-lead,2027
+2027-03-09,Tue,weekday,,Jeremiah 12:1,Matthew 20:15,q1-you-are-just,2027
+2027-03-10,Wed,weekday,,Jeremiah 31:34,1 John 3:5,q1-remember-no-more,2027
+2027-03-11,Thu,weekday,,Psalm 118:24,Matthew 21:9,q1-this-day,2027
+2027-03-12,Fri,weekday,,Amos 8:11-12,Romans 10:17,pl-bcp-scripture,2027
+2027-03-13,Sat,weekday,,Malachi 3:6,Hebrews 13:8,q1-same-yesterday,2027
+2027-03-14,Sun,sunday,"5. Sonntag der Passionszeit – Judika (Schaffe mir Recht, Gott! Psalm 43,1)",1 Samuel 1:15,Matthew 15:22,q1-pour-out,2027
+2027-03-15,Mon,weekday,,Deuteronomy 32:4,Mark 10:18,q1-only-god-good,2027
+2027-03-16,Tue,weekday,,2 Chronicles 14:11,2 Timothy 3:11,q1-help-us,2027
+2027-03-17,Wed,weekday,,Psalm 118:21,Luke 18:43,q1-you-heard,2027
+2027-03-18,Thu,weekday,,Exodus 33:13,1 Corinthians 13:12,q1-show-your-way,2027
+2027-03-19,Fri,weekday,,"Isaiah 40:6,8",1 Peter 1:23,q1-grass-word,2027
+2027-03-20,Sat,weekday,,Isaiah 43:2,Matthew 28:20,q1-through-water,2027
+2027-03-21,Sun,sunday,6. Sonntag der Passionszeit – Palmsonntag,Genesis 16:13,Matthew 9:22,q1-you-see,2027
+2027-03-22,Mon,weekday,,Psalm 3:5,Mark 4:38,q1-asleep-boat,2027
+2027-03-23,Tue,weekday,,Jeremiah 31:13,John 14:19,q1-mourning-joy,2027
+2027-03-24,Wed,weekday,,Psalm 33:17-18,"Matthew 26:52,53-54",q1-not-the-sword,2027
+2027-03-25,Thu,sunday,Gründonnerstag,Genesis 26:3,1 Corinthians 10:16,q1-stranger-table,2027
+2027-03-26,Fri,sunday,Karfreitag,Nehemiah 9:31,2 Corinthians 5:19,hh-zinzendorf,2027
+2027-03-27,Sat,weekday,,Joshua 1:9,Mark 15:46,hh-gerhardt,2027
+2027-03-28,Sun,sunday,Osterfest,Psalm 25:12,John 20:18,q1-i-have-seen,2027
+2027-03-29,Mon,sunday,Ostermontag,Psalm 111:2,"1 Corinthians 15:42,44",hh-wesley-easter,2027
+2027-03-30,Tue,weekday,,1 Chronicles 28:20,Matthew 16:18,tx-foundation,2027
+2027-03-31,Wed,weekday,,1 Samuel 16:7,Galatians 2:6,q1-sees-heart,2027
+2027-04-01,Thu,weekday,,Leviticus 22:32,Matthew 6:24,,2027
+2027-04-02,Fri,weekday,,Psalm 77:11-12,Acts 4:30,,2027
+2027-04-03,Sat,weekday,,Psalm 81:1,Acts 16:25,,2027
+2027-04-04,Sun,sunday,"1. Sonntag nach Ostern – Quasimodogeniti (Wie die neugeborenen Kindlein. 1.Petrus 2,2)",Psalm 138:2,Revelation 19:6-7,,2027
+2027-04-05,Mon,weekday,,Genesis 3:8,John 3:21,,2027
+2027-04-06,Tue,weekday,,Isaiah 41:9,Romans 11:29,,2027
+2027-04-07,Wed,weekday,,Psalm 95:7-8,Mark 16:10-11,,2027
+2027-04-08,Thu,weekday,,Malachi 2:10,Romans 15:7,,2027
+2027-04-09,Fri,weekday,,Isaiah 40:1,"2 Corinthians 1:3,4",,2027
+2027-04-10,Sat,weekday,,Ezekiel 20:11,Romans 2:13,,2027
+2027-04-11,Sun,sunday,"2. Sonntag nach Ostern – Miserikordias Domini (Die Erde ist voll der Güte des HERRN. Psalm 33,5)",Deuteronomy 16:19,James 2:9,,2027
+2027-04-12,Mon,weekday,,"Genesis 28:16,17",John 21:12,,2027
+2027-04-13,Tue,weekday,,Isaiah 65:18,Acts 14:17,,2027
+2027-04-14,Wed,weekday,,Psalm 27:1,Romans 1:16,,2027
+2027-04-15,Thu,weekday,,Nahum 2:1,John 20:21,,2027
+2027-04-16,Fri,weekday,,Isaiah 12:1,1 Corinthians 15:9-10,,2027
+2027-04-17,Sat,weekday,,Isaiah 57:15,Luke 18:13,,2027
+2027-04-18,Sun,sunday,"3. Sonntag nach Ostern – Jubilate (Jauchzet Gott, alle Lande! Psalm 66,1)",Isaiah 61:10,Colossians 3:9-10,,2027
+2027-04-19,Mon,weekday,,Genesis 17:9,John 15:4,,2027
+2027-04-20,Tue,weekday,,Psalm 16:11,Matthew 19:17,,2027
+2027-04-21,Wed,weekday,,Psalm 71:8,Ephesians 1:5-6,,2027
+2027-04-22,Thu,weekday,,Psalm 8:5,Matthew 5:48,,2027
+2027-04-23,Fri,weekday,,Psalm 103:12,Luke 15:20,,2027
+2027-04-24,Sat,weekday,,Proverbs 19:17,James 2:17,,2027
+2027-04-25,Sun,sunday,"4. Sonntag nach Ostern – Kantate (Singet dem HERRN ein neues Lied! Psalm 98,1)",Psalm 121:1-2,Hebrews 5:7,,2027
+2027-04-26,Mon,weekday,,Isaiah 47:13-14,Colossians 2:8,,2027
+2027-04-27,Tue,weekday,,1 Kings 8:61,Matthew 6:21,,2027
+2027-04-28,Wed,weekday,,Psalm 16:11,1 Peter 4:13,,2027
+2027-04-29,Thu,weekday,,Psalm 22:11,Matthew 8:25,,2027
+2027-04-30,Fri,weekday,,Psalm 63:6,1 Thessalonians 5:17,,2027
+2027-05-01,Sat,weekday,,Psalm 97:1,Revelation 5:13,,2027
+2027-05-02,Sun,sunday,5. Sonntag nach Ostern – Rogate (Betet!),Psalm 66:20,John 14:14,,2027
+2027-05-03,Mon,weekday,,Isaiah 35:5,Luke 4:21,,2027
+2027-05-04,Tue,weekday,,1 Samuel 14:6,Luke 19:5,,2027
+2027-05-05,Wed,weekday,,"2 Chronicles 5:13,14",Colossians 3:16,,2027
+2027-05-06,Thu,sunday,Christi Himmelfahrt,Isaiah 29:24,Ephesians 1:18,,2027
+2027-05-07,Fri,weekday,,Leviticus 20:8,Matthew 5:17,,2027
+2027-05-08,Sat,weekday,,Judges 10:15,1 John 2:2,,2027
+2027-05-09,Sun,sunday,"6. Sonntag nach Ostern – Exaudi (HERR, höre meine Stimme! Psalm 27,7)",Job 9:2-3,1 Peter 5:6,,2027
+2027-05-10,Mon,weekday,,Deuteronomy 7:9,1 Timothy 2:5,,2027
+2027-05-11,Tue,weekday,,Exodus 15:26,Matthew 15:30,,2027
+2027-05-12,Wed,weekday,,Psalm 74:2,Acts 2:47,,2027
+2027-05-13,Thu,weekday,,Ezekiel 18:25,Romans 9:20,,2027
+2027-05-14,Fri,weekday,,1 Samuel 10:6,Acts 9:28,,2027
+2027-05-15,Sat,weekday,,Psalm 4:7,2 Corinthians 9:8,,2027
+2027-05-16,Sun,sunday,Pfingstfest,Isaiah 66:13,John 14:16-17,,2027
+2027-05-17,Mon,sunday,Pfingstmontag,Job 5:18,1 Peter 5:7,,2027
+2027-05-18,Tue,weekday,,Lamentations 3:57,Acts 4:31,,2027
+2027-05-19,Wed,weekday,,Genesis 39:9,1 Peter 2:12,,2027
+2027-05-20,Thu,weekday,,Psalm 55:22,Matthew 26:39,,2027
+2027-05-21,Fri,weekday,,Psalm 103:8,Luke 6:36,,2027
+2027-05-22,Sat,weekday,,Ezra 3:11,Ephesians 2:20,,2027
+2027-05-23,Sun,sunday,Trinitatis (Dreieinigkeit),Isaiah 59:19,Ephesians 1:22,,2027
+2027-05-24,Mon,weekday,,Exodus 3:5,James 4:10,,2027
+2027-05-25,Tue,weekday,,Exodus 34:21,Acts 13:44,,2027
+2027-05-26,Wed,weekday,,Genesis 2:15,Matthew 5:5,,2027
+2027-05-27,Thu,weekday,,1 Samuel 17:18,Galatians 6:10,,2027
+2027-05-28,Fri,weekday,,Isaiah 40:26,Matthew 9:28,,2027
+2027-05-29,Sat,weekday,,Psalm 33:11,Ephesians 1:9-10,,2027
+2027-05-30,Sun,sunday,1. Sonntag nach Trinitatis,Psalm 145:3,Mark 2:12,,2027
+2027-05-31,Mon,weekday,,Genesis 1:28,1 Corinthians 3:9,,2027
+2027-06-01,Tue,weekday,,Jeremiah 31:25,Matthew 14:19-20,,2027
+2027-06-02,Wed,weekday,,1 Samuel 7:12,Acts 12:11,,2027
+2027-06-03,Thu,weekday,,Isaiah 35:4,John 20:27-28,,2027
+2027-06-04,Fri,weekday,,"1 Kings 2:1-2,3",John 15:9,,2027
+2027-06-05,Sat,weekday,,Jeremiah 1:19,Luke 4:29-30,,2027
+2027-06-06,Sun,sunday,2. Sonntag nach Trinitatis,Psalm 119:130,John 17:8,,2027
+2027-06-07,Mon,weekday,,Psalm 12:1,Hebrews 10:23,,2027
+2027-06-08,Tue,weekday,,Isaiah 9:4,James 3:18,,2027
+2027-06-09,Wed,weekday,,Psalm 10:1,John 11:21-22,,2027
+2027-06-10,Thu,weekday,,Leviticus 25:14,1 Timothy 6:9,,2027
+2027-06-11,Fri,weekday,,Psalm 84:11,John 8:12,,2027
+2027-06-12,Sat,weekday,,Psalm 23:4,2 Corinthians 4:8,,2027
+2027-06-13,Sun,sunday,3. Sonntag nach Trinitatis,Micah 1:2,Romans 3:22-24,,2027
+2027-06-14,Mon,weekday,,Psalm 119:24,Matthew 5:16,,2027
+2027-06-15,Tue,weekday,,Zephaniah 3:12,Luke 12:32,,2027
+2027-06-16,Wed,weekday,,Jeremiah 15:19,2 Corinthians 13:11,,2027
+2027-06-17,Thu,weekday,,Jeremiah 5:24,Matthew 5:45,,2027
+2027-06-18,Fri,weekday,,Zephaniah 3:19,Matthew 24:31,,2027
+2027-06-19,Sat,weekday,,1 Kings 8:27,1 Corinthians 3:16,,2027
+2027-06-20,Sun,sunday,4. Sonntag nach Trinitatis,Psalm 84:4,Hebrews 10:25,,2027
+2027-06-21,Mon,weekday,,Jeremiah 29:7,1 Timothy 2:1-2,,2027
+2027-06-22,Tue,weekday,,Psalm 7:1,Acts 5:38-39,,2027
+2027-06-23,Wed,weekday,,Psalm 33:16,John 19:11,,2027
+2027-06-24,Thu,sunday,Johannistag,Isaiah 61:11,Matthew 21:32,,2027
+2027-06-25,Fri,weekday,,Psalm 44:21,"Revelation 2:18,19",,2027
+2027-06-26,Sat,weekday,,Nehemiah 9:20,John 14:26,,2027
+2027-06-27,Sun,sunday,5. Sonntag nach Trinitatis,Isaiah 26:8,Romans 8:1,,2027
+2027-06-28,Mon,weekday,,Deuteronomy 6:16,Matthew 4:5-6,,2027
+2027-06-29,Tue,weekday,,Genesis 1:1,Revelation 14:7,,2027
+2027-06-30,Wed,weekday,,Psalm 31:22,Mark 10:49,,2027
+2027-07-01,Thu,weekday,,Psalm 42:1,Matthew 27:46,,2027
+2027-07-02,Fri,weekday,,Zephaniah 1:7,Matthew 24:44,,2027
+2027-07-03,Sat,weekday,,Jeremiah 14:8,Luke 24:29,,2027
+2027-07-04,Sun,sunday,6. Sonntag nach Trinitatis,Psalm 145:18,Jude 1:20,,2027
+2027-07-05,Mon,weekday,,Isaiah 48:17,John 3:34,,2027
+2027-07-06,Tue,weekday,,"Deuteronomy 30:2,3",1 Peter 2:19,,2027
+2027-07-07,Wed,weekday,,Isaiah 29:14,Acts 13:23,,2027
+2027-07-08,Thu,weekday,,Psalm 74:22,Mark 1:15,,2027
+2027-07-09,Fri,weekday,,Haggai 2:4,Colossians 3:23,,2027
+2027-07-10,Sat,weekday,,Jeremiah 32:40,1 Corinthians 11:25,,2027
+2027-07-11,Sun,sunday,7. Sonntag nach Trinitatis,Proverbs 15:16,1 Timothy 6:7,,2027
+2027-07-12,Mon,weekday,,Psalm 147:1,Ephesians 5:20,,2027
+2027-07-13,Tue,weekday,,Ezekiel 20:41-42,Romans 4:20-21,,2027
+2027-07-14,Wed,weekday,,Deuteronomy 2:7,Luke 22:35,,2027
+2027-07-15,Thu,weekday,,Psalm 48:10,Matthew 28:18-20,,2027
+2027-07-16,Fri,weekday,,Psalm 99:5,Matthew 6:9,,2027
+2027-07-17,Sat,weekday,,Deuteronomy 13:1,Matthew 7:21,,2027
+2027-07-18,Sun,sunday,8. Sonntag nach Trinitatis,1 Kings 18:30,1 Peter 2:5,,2027
+2027-07-19,Mon,weekday,,"Isaiah 61:1,2",Luke 7:13,,2027
+2027-07-20,Tue,weekday,,Psalm 103:14,Philippians 3:21,,2027
+2027-07-21,Wed,weekday,,Jeremiah 51:50,Revelation 21:10-11,,2027
+2027-07-22,Thu,weekday,,Psalm 19:7,Colossians 2:3,,2027
+2027-07-23,Fri,weekday,,Deuteronomy 23:6,Romans 5:10,,2027
+2027-07-24,Sat,weekday,,Genesis 35:3,Hebrews 13:15,,2027
+2027-07-25,Sun,sunday,9. Sonntag nach Trinitatis,Leviticus 26:12,Luke 17:21,,2027
+2027-07-26,Mon,weekday,,Psalm 63:7,2 Corinthians 1:3,,2027
+2027-07-27,Tue,weekday,,Psalm 105:1,Galatians 3:26,,2027
+2027-07-28,Wed,weekday,,Isaiah 45:15,1 Corinthians 13:12,,2027
+2027-07-29,Thu,weekday,,1 Samuel 2:10,Revelation 16:7,,2027
+2027-07-30,Fri,weekday,,Psalm 54:6,"Acts 3:6,8",,2027
+2027-07-31,Sat,weekday,,Ecclesiastes 12:1,Ephesians 6:4,,2027
+2027-08-01,Sun,sunday,10. Sonntag nach Trinitatis (Israelsonntag),Jeremiah 24:6,Romans 11:2,,2027
+2027-08-02,Mon,weekday,,Jeremiah 23:28,Hebrews 4:12,,2027
+2027-08-03,Tue,weekday,,Zechariah 8:21,"John 12:20,21",,2027
+2027-08-04,Wed,weekday,,Deuteronomy 13:4,Matthew 6:13,,2027
+2027-08-05,Thu,weekday,,Psalm 86:5,Matthew 14:36,,2027
+2027-08-06,Fri,weekday,,Genesis 28:15,Luke 2:28-30,,2027
+2027-08-07,Sat,weekday,,Exodus 3:11-12,Matthew 10:16,,2027
+2027-08-08,Sun,sunday,11. Sonntag nach Trinitatis,Psalm 30:2,Matthew 9:29-30,,2027
+2027-08-09,Mon,weekday,,Psalm 38:9,2 Corinthians 7:10,,2027
+2027-08-10,Tue,weekday,,Joshua 22:5,Matthew 13:43,,2027
+2027-08-11,Wed,weekday,,Zechariah 8:17,Ephesians 4:29,,2027
+2027-08-12,Thu,weekday,,Psalm 119:19,Romans 14:8,,2027
+2027-08-13,Fri,weekday,,Exodus 33:20,Colossians 1:15,,2027
+2027-08-14,Sat,weekday,,Joshua 24:15,Matthew 24:4-5,,2027
+2027-08-15,Sun,sunday,12. Sonntag nach Trinitatis,"Exodus 32:11,12",Matthew 1:21,,2027
+2027-08-16,Mon,weekday,,Judges 5:31,Acts 6:15,,2027
+2027-08-17,Tue,weekday,,Psalm 103:10,"Luke 15:22,23-24",,2027
+2027-08-18,Wed,weekday,,Psalm 25:7,Romans 6:17,,2027
+2027-08-19,Thu,weekday,,Psalm 41:4,Matthew 9:6,,2027
+2027-08-20,Fri,weekday,,Deuteronomy 3:24,Revelation 4:11,,2027
+2027-08-21,Sat,weekday,,1 Samuel 26:23,Matthew 10:32,,2027
+2027-08-22,Sun,sunday,13. Sonntag nach Trinitatis,Isaiah 35:3,2 Thessalonians 2:16-17,,2027
+2027-08-23,Mon,weekday,,Zechariah 9:9,2 Corinthians 8:9,,2027
+2027-08-24,Tue,weekday,,"Psalm 148:3,5",Acts 17:24,,2027
+2027-08-25,Wed,weekday,,Psalm 91:9,John 6:68-69,,2027
+2027-08-26,Thu,weekday,,Isaiah 14:27,Matthew 6:27,,2027
+2027-08-27,Fri,weekday,,Psalm 34:4,2 Timothy 4:17,,2027
+2027-08-28,Sat,weekday,,Isaiah 52:9,Hebrews 2:4,,2027
+2027-08-29,Sun,sunday,14. Sonntag nach Trinitatis,Psalm 90:12,Romans 8:11,,2027
+2027-08-30,Mon,weekday,,Ezra 3:11,1 Peter 4:11,,2027
+2027-08-31,Tue,weekday,,Psalm 119:26,Mark 10:20-21,,2027
+2027-09-01,Wed,weekday,,Jeremiah 31:33,Matthew 26:27-28,,2027
+2027-09-02,Thu,weekday,,1 Samuel 17:37,Acts 13:2-3,,2027
+2027-09-03,Fri,weekday,,Lamentations 3:24,Romans 8:35,,2027
+2027-09-04,Sat,weekday,,Leviticus 19:32,Romans 13:7,,2027
+2027-09-05,Sun,sunday,15. Sonntag nach Trinitatis,Psalm 96:3,Acts 16:9-10,,2027
+2027-09-06,Mon,weekday,,Nehemiah 8:8,Mark 12:37,,2027
+2027-09-07,Tue,weekday,,2 Samuel 22:3,Matthew 10:30-31,,2027
+2027-09-08,Wed,weekday,,Deuteronomy 14:1,Ephesians 5:1,,2027
+2027-09-09,Thu,weekday,,Ezra 8:22,2 John 1:9,,2027
+2027-09-10,Fri,weekday,,"Psalm 5:1,2",Romans 8:15,,2027
+2027-09-11,Sat,weekday,,Job 14:1-2,James 4:15,,2027
+2027-09-12,Sun,sunday,16. Sonntag nach Trinitatis,Psalm 127:2,2 Corinthians 9:6,,2027
+2027-09-13,Mon,weekday,,Genesis 1:3,Hebrews 11:3,,2027
+2027-09-14,Tue,weekday,,Proverbs 3:9,1 Timothy 6:18,,2027
+2027-09-15,Wed,weekday,,Psalm 77:9,1 Thessalonians 5:9,,2027
+2027-09-16,Thu,weekday,,Genesis 2:18,John 19:26-27,,2027
+2027-09-17,Fri,weekday,,Psalm 57:1,Ephesians 6:16-17,,2027
+2027-09-18,Sat,weekday,,Isaiah 25:8,Revelation 21:4,,2027
+2027-09-19,Sun,sunday,17. Sonntag nach Trinitatis,Psalm 34:8,Luke 14:17,,2027
+2027-09-20,Mon,weekday,,Zechariah 3:4,Ephesians 4:23-24,,2027
+2027-09-21,Tue,weekday,,"Psalm 103:2,3",Galatians 1:4-5,,2027
+2027-09-22,Wed,weekday,,Psalm 63:8,Revelation 1:17-18,,2027
+2027-09-23,Thu,weekday,,Psalm 118:28,Luke 1:46-48,,2027
+2027-09-24,Fri,weekday,,Psalm 5:8,John 16:13,,2027
+2027-09-25,Sat,weekday,,1 Kings 3:11-12,Luke 21:15,,2027
+2027-09-26,Sun,sunday,18. Sonntag nach Trinitatis,Psalm 57:1,Luke 17:5,,2027
+2027-09-27,Mon,weekday,,Psalm 39:4,Hebrews 2:1,,2027
+2027-09-28,Tue,weekday,,Leviticus 19:34,Hebrews 13:16,,2027
+2027-09-29,Wed,sunday,Michaelistag,Psalm 50:15,Acts 5:19-20,,2027
+2027-09-30,Thu,weekday,,Lamentations 3:22-23,1 Timothy 1:16,,2027
+2027-10-01,Fri,weekday,,Ezekiel 20:44,Romans 9:16,,2027
+2027-10-02,Sat,weekday,,Genesis 28:16,John 1:33-34,,2027
+2027-10-03,Sun,sunday,Erntedankfest,Isaiah 53:11,1 John 2:1,,2027
+2027-10-04,Mon,weekday,,Daniel 6:23,2 Corinthians 4:9-10,,2027
+2027-10-05,Tue,weekday,,Genesis 1:31,Matthew 6:28-29,,2027
+2027-10-06,Wed,weekday,,Jeremiah 20:11,2 Thessalonians 3:3,,2027
+2027-10-07,Thu,weekday,,Psalm 56:13,Acts 9:40-41,,2027
+2027-10-08,Fri,weekday,,Isaiah 9:2,John 4:36,,2027
+2027-10-09,Sat,weekday,,Nehemiah 9:33,Titus 2:11-12,,2027
+2027-10-10,Sun,sunday,20. Sonntag nach Trinitatis,Malachi 3:17,Ephesians 1:14,,2027
+2027-10-11,Mon,weekday,,Exodus 3:14,1 John 4:8,,2027
+2027-10-12,Tue,weekday,,Psalm 40:8,John 8:31,,2027
+2027-10-13,Wed,weekday,,Psalm 42:8,Romans 12:12,,2027
+2027-10-14,Thu,weekday,,Psalm 39:5,Luke 12:20-21,,2027
+2027-10-15,Fri,weekday,,Psalm 40:17,John 5:5-6,,2027
+2027-10-16,Sat,weekday,,Ecclesiastes 4:12,Matthew 18:20,,2027
+2027-10-17,Sun,sunday,21. Sonntag nach Trinitatis,Proverbs 21:2,"Ephesians 3:16,17",,2027
+2027-10-18,Mon,weekday,,Psalm 150:6,Ephesians 5:19,,2027
+2027-10-19,Tue,weekday,,Exodus 23:25,Philippians 4:19,,2027
+2027-10-20,Wed,weekday,,"Psalm 118:15,16",Revelation 15:3,,2027
+2027-10-21,Thu,weekday,,Isaiah 55:5,Acts 10:34-35,,2027
+2027-10-22,Fri,weekday,,Isaiah 61:1,Matthew 10:7-8,,2027
+2027-10-23,Sat,weekday,,Jeremiah 32:19,Acts 17:27,,2027
+2027-10-24,Sun,sunday,22. Sonntag nach Trinitatis,Isaiah 48:18,1 Corinthians 14:33,,2027
+2027-10-25,Mon,weekday,,Psalm 98:2,Romans 5:11,,2027
+2027-10-26,Tue,weekday,,Psalm 124:8,1 John 5:14,,2027
+2027-10-27,Wed,weekday,,Exodus 23:9,"Matthew 25:37,38,40",,2027
+2027-10-28,Thu,weekday,,Psalm 34:3,Jude 1:25,,2027
+2027-10-29,Fri,weekday,,Psalm 13:2,Acts 7:56,,2027
+2027-10-30,Sat,weekday,,Isaiah 50:10,John 8:12,,2027
+2027-10-31,Sun,sunday,Reformationstag,Psalm 60:12,2 Timothy 2:7,,2027
+2027-11-01,Mon,weekday,,Ezekiel 36:11,2 Peter 1:3,,2027
+2027-11-02,Tue,weekday,,Isaiah 43:21,Mark 16:20,,2027
+2027-11-03,Wed,weekday,,Isaiah 33:2,John 14:27,,2027
+2027-11-04,Thu,weekday,,Jeremiah 18:6,Hebrews 13:21,,2027
+2027-11-05,Fri,weekday,,Psalm 17:7,2 Corinthians 11:32-33,,2027
+2027-11-06,Sat,weekday,,1 Chronicles 16:31,Ephesians 1:21,,2027
+2027-11-07,Sun,sunday,Drittletzter Sonntag des Kirchenjahres,Exodus 6:7,John 10:16,,2027
+2027-11-08,Mon,weekday,,Psalm 147:15,Matthew 9:35,,2027
+2027-11-09,Tue,weekday,,Ezekiel 34:23,1 Peter 2:25,,2027
+2027-11-10,Wed,weekday,,Psalm 42:6,John 12:27,,2027
+2027-11-11,Thu,weekday,,Isaiah 1:17,James 1:22,,2027
+2027-11-12,Fri,weekday,,Psalm 118:18,1 Peter 4:19,,2027
+2027-11-13,Sat,weekday,,Jonah 2:8,Hebrews 4:15,,2027
+2027-11-14,Sun,sunday,Vorletzter Sonntag des Kirchenjahres,Exodus 24:7,Matthew 7:24,,2027
+2027-11-15,Mon,weekday,,Psalm 115:11,Romans 5:2,,2027
+2027-11-16,Tue,weekday,,Psalm 80:19,Romans 15:13,,2027
+2027-11-17,Wed,sunday,Buss- und Bettag,Psalm 9:10,Acts 10:4,,2027
+2027-11-18,Thu,weekday,,2 Kings 5:17,1 Thessalonians 1:9,,2027
+2027-11-19,Fri,weekday,,Proverbs 11:24,Mark 12:42-43,,2027
+2027-11-20,Sat,weekday,,Psalm 119:2,2 Timothy 3:16,,2027
+2027-11-21,Sun,sunday,Letzter Sonntag des Kirchenjahres – Ewigkeitssonntag,Isaiah 53:12,Galatians 3:13,,2027
+2027-11-22,Mon,weekday,,Ecclesiastes 8:8,Revelation 1:18,,2027
+2027-11-23,Tue,weekday,,Psalm 126:1,Acts 12:9,,2027
+2027-11-24,Wed,weekday,,2 Chronicles 18:13,Philippians 4:8,,2027
+2027-11-25,Thu,weekday,,Psalm 73:28,Galatians 6:14,,2027
+2027-11-26,Fri,weekday,,Proverbs 10:28,2 Timothy 2:12,,2027
+2027-11-27,Sat,weekday,,Isaiah 45:24,Romans 14:12,,2027
+2027-11-28,Sun,sunday,1. Sonntag im Advent,Psalm 143:8,John 12:12-13,,2027
+2027-11-29,Mon,weekday,,Psalm 46:7,Matthew 19:13,,2027
+2027-11-30,Tue,weekday,,Exodus 23:1,1 John 2:21,,2027
+2027-12-01,Wed,weekday,,Psalm 119:147,James 5:16,,2027
+2027-12-02,Thu,weekday,,Psalm 105:40-42,Matthew 15:36-37,,2027
+2027-12-03,Fri,weekday,,Zephaniah 2:3,1 Peter 3:14,,2027
+2027-12-04,Sat,weekday,,Nehemiah 8:10,Matthew 13:44,,2027
+2027-12-05,Sun,sunday,2. Sonntag im Advent,Proverbs 20:22,1 Corinthians 4:12-13,,2027
+2027-12-06,Mon,weekday,,Exodus 23:20,Matthew 1:20,,2027
+2027-12-07,Tue,weekday,,Job 28:24,John 1:48,,2027
+2027-12-08,Wed,weekday,,Jeremiah 29:11,Luke 2:14,,2027
+2027-12-09,Thu,weekday,,Hosea 14:9,Matthew 5:19,,2027
+2027-12-10,Fri,weekday,,Psalm 139:1-2,2 Corinthians 5:9,,2027
+2027-12-11,Sat,weekday,,Isaiah 44:3,Mark 1:8,,2027
+2027-12-12,Sun,sunday,3. Sonntag im Advent,Daniel 3:28,Matthew 2:13,,2027
+2027-12-13,Mon,weekday,,Jeremiah 5:25,Acts 3:26,,2027
+2027-12-14,Tue,weekday,,Isaiah 51:16,1 John 5:18,,2027
+2027-12-15,Wed,weekday,,Psalm 130:4,Luke 24:46-47,,2027
+2027-12-16,Thu,weekday,,Jeremiah 33:8,1 John 1:7,,2027
+2027-12-17,Fri,weekday,,Numbers 14:17,"Luke 1:49,52",,2027
+2027-12-18,Sat,weekday,,Hosea 10:12,2 Corinthians 5:17,,2027
+2027-12-19,Sun,sunday,4. Sonntag im Advent,Jeremiah 32:41,Luke 1:32-33,,2027
+2027-12-20,Mon,weekday,,Jeremiah 9:22-23,1 Corinthians 1:30-31,,2027
+2027-12-21,Tue,weekday,,Isaiah 31:1,Luke 22:49,,2027
+2027-12-22,Wed,weekday,,Exodus 33:14,John 14:6,,2027
+2027-12-23,Thu,weekday,,Isaiah 5:21,Romans 1:22-23,,2027
+2027-12-24,Fri,sunday,Heiliger Abend,Jeremiah 15:20,Luke 2:11,,2027
+2027-12-25,Sat,sunday,Weihnachtsfest,Isaiah 11:9,Luke 2:17-18,,2027
+2027-12-26,Sun,sunday,2. Weihnachtstag,Isaiah 65:24,Matthew 7:7,,2027
+2027-12-27,Mon,weekday,,1 Chronicles 29:13,Romans 16:27,,2027
+2027-12-28,Tue,weekday,,Exodus 3:6,Hebrews 1:3,,2027
+2027-12-29,Wed,weekday,,Psalm 55:16,1 Timothy 1:1,,2027
+2027-12-30,Thu,weekday,,Ezekiel 36:9,Luke 1:78-79,,2027
+2027-12-31,Fri,sunday,Altjahresabend,2 Kings 19:15,Revelation 11:15,,2027

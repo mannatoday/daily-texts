@@ -42,7 +42,7 @@ async def test_lookup_uses_previous_verse_when_number_is_missing() -> None:
                 200,
                 json={"status": "success", "record": []},
             )
-        assert sec == "19-21"
+        assert sec == "19-22"
         return httpx.Response(
             200,
             json={
@@ -68,7 +68,7 @@ async def test_lookup_ignores_footnote_letter_and_uses_merged_verse() -> None:
                 200,
                 json={"status": "success", "record": [_row(20, "a")]},
             )
-        assert sec == "19-21"
+        assert sec == "19-22"
         return httpx.Response(
             200,
             json={
@@ -97,7 +97,7 @@ async def test_lookup_uses_previous_verse_for_hebrew_numbering_offset() -> None:
         sec = request.url.params["sec"]
         if sec == "25":
             return httpx.Response(200, json={"status": "success", "record": []})
-        assert sec == "24-26"
+        assert sec == "24-27"
         return httpx.Response(
             200,
             json={"status": "success", "record": [{"chap": 31, "sec": 24, "bible_text": last_verse}]},
@@ -108,6 +108,32 @@ async def test_lookup_uses_previous_verse_for_hebrew_numbering_offset() -> None:
         "Psalm 31:25", version="rcuv"
     )
     assert text == last_verse
+    await client.aclose()
+
+
+@pytest.mark.asyncio
+async def test_lookup_fails_on_a_hole_inside_the_chapter() -> None:
+    # 中文標準譯本 Psalm 105 has no 5 or 6 but resumes at 7, so verse 4 is
+    # not the text of verse 5.
+    def handler(request: httpx.Request) -> httpx.Response:
+        sec = request.url.params["sec"]
+        if sec == "5":
+            return httpx.Response(200, json={"status": "success", "record": []})
+        assert sec == "4-7"
+        return httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "record": [
+                    {"chap": 105, "sec": 4, "bible_text": "你們當尋求耶和華和他的力量，"},
+                    {"chap": 105, "sec": 7, "bible_text": "他是耶和華我們的神，"},
+                ],
+            },
+        )
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    with pytest.raises(BibleLookupError, match="no verses"):
+        await FhlRcuvBibleService(client, _settings()).lookup("Psalm 105:5", version="csb")
     await client.aclose()
 
 

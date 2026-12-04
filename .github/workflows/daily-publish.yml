@@ -55,7 +55,7 @@ jobs:
       # its original text. This job does not call a translator.
       ESV_API_KEY: ${{ secrets.ESV_API_KEY }}
       API_BIBLE_API_KEY: ${{ secrets.API_BIBLE_API_KEY }}
-      # Verse text is pre-filled in src/.../verse_cache_2026.json by a one-time
+      # Verse text is pre-filled in src/.../verse_cache_<year>.json by a one-time
       # `daily-texts backfill`. Daily publishing replays from that cache only and
       # never calls the Bible APIs, so API.Bible rate limits can't blank a day.
       BIBLE_OFFLINE: "true"

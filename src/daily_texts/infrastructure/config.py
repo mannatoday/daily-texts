@@ -30,6 +30,7 @@ def _split_csv_ints(value: object) -> list[int]:
 CsvFormats = Annotated[list[FormatName], NoDecode, BeforeValidator(_split_csv)]
 CsvStrings = Annotated[list[str], NoDecode, BeforeValidator(_split_csv)]
 CsvInts = Annotated[list[int], NoDecode, BeforeValidator(_split_csv_ints)]
+CsvPaths = Annotated[list[Path], NoDecode, BeforeValidator(_split_csv)]
 
 
 class Settings(BaseSettings):
@@ -65,11 +66,20 @@ class Settings(BaseSettings):
     # Daily Publish sets BIBLE_OFFLINE=true: cache hits only, never the network.
     # The one-time backfill runs with it false to populate the cache.
     bible_offline: bool = False
+    # New lookups are written to verse_cache_path; earlier years stay read-only.
     verse_cache_path: Path = (
         Path(__file__).resolve().parents[1]
         / "inputs"
         / "dataset"
-        / "verse_cache_2026.json"
+        / "verse_cache_2027.json"
+    )
+    verse_cache_fallback_paths: CsvPaths = Field(
+        default_factory=lambda: [
+            Path(__file__).resolve().parents[1]
+            / "inputs"
+            / "dataset"
+            / "verse_cache_2026.json"
+        ]
     )
 
     # Used only by `daily-texts draft-en-prayers`. Daily publish does not

@@ -1,0 +1,91 @@
+date,track,psalm,ot_reading,nt_reading,epistle,plan_id
+2027-01-01,sunday,Psalm 8,Numbers 6:22-27,Luke 2:15-21,Galatians 4:4-7,rcl
+2027-01-02,weekday,Psalm 1,2 Kings 17:24-41,Acts 11,,moravian-projected
+2027-01-03,sunday,Psalm 147:12-20,Jeremiah 31:7-14,John 1:1-18,Ephesians 1:3-14,rcl
+2027-01-04,weekday,Psalm 2,2 Kings 18:1-16,Acts 12,,moravian-projected
+2027-01-05,weekday,Psalm 3,2 Kings 18:17-37,Acts 13:1-25,,moravian-projected
+2027-01-06,sunday,"Psalm 72:1-7, 10-14",Isaiah 60:1-6,Matthew 2:1-12,Ephesians 3:1-12,rcl
+2027-01-07,weekday,Psalm 4,2 Kings 19:1-19,Acts 13:26-52,,moravian-projected
+2027-01-08,weekday,Psalm 5,2 Kings 19:20-37,Acts 14,,moravian-projected
+2027-01-09,weekday,Psalm 6,2 Kings 20,Acts 15:1-21,,moravian-projected
+2027-01-10,sunday,Psalm 29,Genesis 1:1-5,Mark 1:4-11,Acts 19:1-7,rcl
+2027-01-11,weekday,Psalm 7,2 Kings 21,Acts 15:22-41,,moravian-projected
+2027-01-12,weekday,Psalm 8,2 Kings 22,Acts 16:1-15,,moravian-projected
+2027-01-13,weekday,Psalm 9,2 Kings 23:1-20,Acts 16:16-40,,moravian-projected
+2027-01-14,weekday,Psalm 10,2 Kings 23:21-37,Acts 17,,moravian-projected
+2027-01-15,weekday,Psalm 11,2 Kings 24,Acts 18,,moravian-projected
+2027-01-16,weekday,Psalm 12,2 Kings 25,Acts 19:1-20,,moravian-projected
+2027-01-17,sunday,"Psalm 139:1-6, 13-18",1 Samuel 3:1-10,John 1:43-51,1 Corinthians 6:12-20,rcl
+2027-01-18,weekday,Psalm 13,1 Chronicles 1,Acts 19:21-41,,moravian-projected
+2027-01-19,weekday,Psalm 14,1 Chronicles 2,Acts 20:1-16,,moravian-projected
+2027-01-20,weekday,Psalm 15,1 Chronicles 3,Acts 20:17-38,,moravian-projected
+2027-01-21,weekday,Psalm 16,1 Chronicles 4,Acts 21:1-16,,moravian-projected
+2027-01-22,weekday,Psalm 17,1 Chronicles 5,Acts 21:17-40,,moravian-projected
+2027-01-23,weekday,Psalm 18:1-25,1 Chronicles 6,Acts 22,,moravian-projected
+2027-01-24,sunday,Psalm 62:5-12,"Jonah 3:1-5, 10",Mark 1:14-20,1 Corinthians 7:29-31,rcl
+2027-01-25,weekday,Psalm 18:26-50,1 Chronicles 7,Acts 23,,moravian-projected
+2027-01-26,weekday,Psalm 19,1 Chronicles 8,Acts 24,,moravian-projected
+2027-01-27,weekday,Psalm 20,1 Chronicles 9,Acts 25,,moravian-projected
+2027-01-28,weekday,Psalm 21,1 Chronicles 10,Acts 26,,moravian-projected
+2027-01-29,weekday,Psalm 22,1 Chronicles 11,Acts 27:1-26,,moravian-projected
+2027-01-30,weekday,Psalm 23,1 Chronicles 12,Acts 27:27-44,,moravian-projected
+2027-01-31,sunday,Psalm 111,Deuteronomy 18:15-20,Mark 1:21-28,1 Corinthians 8:1-13,rcl
+2027-02-01,weekday,Psalm 24,1 Chronicles 13,Acts 28,,moravian-projected
+2027-02-02,weekday,Psalm 25,1 Chronicles 14,Romans 1,,moravian-projected
+2027-02-03,weekday,Psalm 26,1 Chronicles 15,Romans 2,,moravian-projected
+2027-02-04,weekday,Psalm 27,1 Chronicles 16,Romans 3,,moravian-projected
+2027-02-05,weekday,Psalm 28,1 Chronicles 17,Romans 4,,moravian-projected
+2027-02-06,weekday,Psalm 29,1 Chronicles 18,Romans 5,,moravian-projected
+2027-02-07,sunday,Psalm 50:1-6,2 Kings 2:1-12,Mark 9:2-9,2 Corinthians 4:3-6,rcl
+2027-02-08,weekday,Psalm 30,1 Chronicles 19,Romans 6,,moravian-projected
+2027-02-09,weekday,Psalm 31,1 Chronicles 20,Romans 7,,moravian-projected
+2027-02-10,weekday,Psalm 32,1 Chronicles 21,Romans 8,,moravian-projected
+2027-02-11,weekday,Psalm 33,1 Chronicles 22,Romans 9,,moravian-projected
+2027-02-12,weekday,Psalm 34,1 Chronicles 23,Romans 10,,moravian-projected
+2027-02-13,weekday,Psalm 35,1 Chronicles 24,Romans 11,,moravian-projected
+2027-02-14,sunday,Psalm 25:1-10,Genesis 9:8-17,Mark 1:9-15,1 Peter 3:18-22,rcl
+2027-02-15,weekday,Psalm 36,1 Chronicles 25,Romans 12,,moravian-projected
+2027-02-16,weekday,Psalm 37:1-20,1 Chronicles 26,Romans 13,,moravian-projected
+2027-02-17,weekday,Psalm 37:21-40,1 Chronicles 27,Romans 14,,moravian-projected
+2027-02-18,weekday,Psalm 38,1 Chronicles 28,Romans 15,,moravian-projected
+2027-02-19,weekday,Psalm 39,1 Chronicles 29,Romans 16,,moravian-projected
+2027-02-20,weekday,Psalm 40,2 Chronicles 1,1 Corinthians 1,,moravian-projected
+2027-02-21,sunday,Psalm 22:23-31,"Genesis 17:1-7, 15-16",Mark 8:31-38,Romans 4:13-25,rcl
+2027-02-22,weekday,Psalm 41,2 Chronicles 2,1 Corinthians 2,,moravian-projected
+2027-02-23,weekday,Psalm 42,2 Chronicles 3,1 Corinthians 3,,moravian-projected
+2027-02-24,weekday,Psalm 43,2 Chronicles 4,1 Corinthians 4,,moravian-projected
+2027-02-25,weekday,Psalm 44,2 Chronicles 5,1 Corinthians 5,,moravian-projected
+2027-02-26,weekday,Psalm 45,2 Chronicles 6,1 Corinthians 6,,moravian-projected
+2027-02-27,weekday,Psalm 46,2 Chronicles 7,1 Corinthians 7,,moravian-projected
+2027-02-28,sunday,Psalm 19,Exodus 20:1-17,John 2:13-22,1 Corinthians 1:18-25,rcl
+2027-03-01,weekday,Psalm 47,2 Chronicles 8,1 Corinthians 8,,moravian-projected
+2027-03-02,weekday,Psalm 48,2 Chronicles 9,1 Corinthians 9,,moravian-projected
+2027-03-03,weekday,Psalm 49,2 Chronicles 10,1 Corinthians 10,,moravian-projected
+2027-03-04,weekday,Psalm 50,2 Chronicles 11,1 Corinthians 11,,moravian-projected
+2027-03-05,weekday,Psalm 51,2 Chronicles 12,1 Corinthians 12,,moravian-projected
+2027-03-06,weekday,Psalm 52,2 Chronicles 13,1 Corinthians 13,,moravian-projected
+2027-03-07,sunday,"Psalm 107:1-3, 17-22",Numbers 21:4-9,John 3:14-21,Ephesians 2:1-10,rcl
+2027-03-08,weekday,Psalm 53,2 Chronicles 14,1 Corinthians 14,,moravian-projected
+2027-03-09,weekday,Psalm 54,2 Chronicles 15,1 Corinthians 15,,moravian-projected
+2027-03-10,weekday,Psalm 55,2 Chronicles 16,1 Corinthians 16,,moravian-projected
+2027-03-11,weekday,Psalm 56,2 Chronicles 17,2 Corinthians 1,,moravian-projected
+2027-03-12,weekday,Psalm 57,2 Chronicles 18,2 Corinthians 2,,moravian-projected
+2027-03-13,weekday,Psalm 58,2 Chronicles 19,2 Corinthians 3,,moravian-projected
+2027-03-14,sunday,Psalm 51:1-12,Jeremiah 31:31-34,John 12:20-33,Hebrews 5:5-10,rcl
+2027-03-15,weekday,Psalm 59,2 Chronicles 20,2 Corinthians 4,,moravian-projected
+2027-03-16,weekday,Psalm 60,2 Chronicles 21,2 Corinthians 5,,moravian-projected
+2027-03-17,weekday,Psalm 61,2 Chronicles 22,2 Corinthians 6,,moravian-projected
+2027-03-18,weekday,Psalm 62,2 Chronicles 23,2 Corinthians 7,,moravian-projected
+2027-03-19,weekday,Psalm 63,2 Chronicles 24,2 Corinthians 8,,moravian-projected
+2027-03-20,weekday,Psalm 64,2 Chronicles 25,2 Corinthians 9,,moravian-projected
+2027-03-21,sunday,Psalm 31:9-16,Isaiah 50:4-9a,Mark 15:1-39,Philippians 2:5-11,rcl
+2027-03-22,weekday,Psalm 65,2 Chronicles 26,2 Corinthians 10,,moravian-projected
+2027-03-23,weekday,Psalm 66,2 Chronicles 27,2 Corinthians 11,,moravian-projected
+2027-03-24,weekday,Psalm 67,2 Chronicles 28,2 Corinthians 12,,moravian-projected
+2027-03-25,sunday,"Psalm 116:1-2, 12-19",Exodus 12:1-14,"John 13:1-17, 31-35",1 Corinthians 11:23-26,rcl
+2027-03-26,sunday,Psalm 22,Isaiah 52:13-53:12,John 18:1-19:42,Hebrews 10:16-25,rcl
+2027-03-27,weekday,Psalm 68:1-17,2 Chronicles 29,2 Corinthians 13,,moravian-projected
+2027-03-28,sunday,"Psalm 118:1-2, 14-24",Isaiah 25:6-9,John 20:1-18,1 Corinthians 15:1-11,rcl
+2027-03-29,sunday,Psalm 16,Exodus 15:1-18,Luke 24:13-35,1 Corinthians 15:12-20,rcl
+2027-03-30,weekday,Psalm 68:18-35,2 Chronicles 30,Galatians 1,,moravian-projected
+2027-03-31,weekday,Psalm 69:1-18,2 Chronicles 31,Galatians 2,,moravian-projected

@@ -1,4 +1,4 @@
-"""Build a daily text from the offline Oct–Dec tables.
+"""Build a daily text from the offline yearly tables.
 
 Watchword references come from the days CSV. Chinese verse text is filled later
 by the existing Bible lookup. Lectionary references come from the lectionary
@@ -19,8 +19,13 @@ from daily_texts.infrastructure.prayers.citation import ADAPTED_CITATION, englis
 from daily_texts.infrastructure.prayers.review import HYMN_GENRES, load_rows
 
 _PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-_DAYS_CSV = _PACKAGE_ROOT / "inputs" / "dataset" / "days_2026_q4.csv"
-_LECTIONARY_CSV = _PACKAGE_ROOT / "inputs" / "dataset" / "lectionary_2026_q4.csv"
+_DATASET_DIR = _PACKAGE_ROOT / "inputs" / "dataset"
+# Each year's table is a separate file; a date may appear in only one of them.
+_DAYS_CSVS = (_DATASET_DIR / "days_2026_q4.csv", _DATASET_DIR / "days_2027.csv")
+_LECTIONARY_CSVS = (
+    _DATASET_DIR / "lectionary_2026_q4.csv",
+    _DATASET_DIR / "lectionary_2027_q1.csv",
+)
 _SOURCES_CSV = _PACKAGE_ROOT / "inputs" / "third_text" / "sources.csv"
 _REVIEW_EN_CSV = _PACKAGE_ROOT / "inputs" / "third_text" / "review_en.csv"
 _CJK = re.compile(r"[\u4e00-\u9fff]")
@@ -38,9 +43,11 @@ class DatasetProvider:
         lectionary_path: Path | None = None,
         review_path: Path | None = None,
     ) -> None:
-        self._days = _load_csv(days_path or _DAYS_CSV, "date")
+        self._days = _load_tables((days_path,) if days_path else _DAYS_CSVS, "date")
         self._sources = _load_csv(sources_path or _SOURCES_CSV, "id")
-        self._lectionary = _load_csv(lectionary_path or _LECTIONARY_CSV, "date")
+        self._lectionary = _load_tables(
+            (lectionary_path,) if lectionary_path else _LECTIONARY_CSVS, "date"
+        )
         review_file = _REVIEW_EN_CSV if review_path is None else review_path
         self._review_en = load_rows(review_file)
 
@@ -89,7 +96,7 @@ class DatasetProvider:
             nt=Watchword(reference=row["nt_ref"].strip(), text_en=""),
             week_watchword=None,
             prayer_en=prayer,
-            source_url=f"dataset://days_2026_q4/{day.isoformat()}",
+            source_url=f"dataset://{row['_table']}/{day.isoformat()}",
             metadata=metadata,
         )
 
@@ -171,6 +178,18 @@ def _prayer_text(source_id: str, source: dict[str, str] | None) -> tuple[str, st
         return excerpt, "en"
     label = source_id or "未配對"
     return f"（第三段待補原文：{label}）", "zh"
+
+
+def _load_tables(paths: tuple[Path, ...], key: str) -> dict[str, dict[str, str]]:
+    merged: dict[str, dict[str, str]] = {}
+    for path in paths:
+        for row_key, row in _load_csv(path, key).items():
+            if row_key in merged:
+                raise ProviderError(
+                    f"{key} {row_key} is in both {merged[row_key]['_table']} and {path.stem}"
+                )
+            merged[row_key] = {**row, "_table": path.stem}
+    return merged
 
 
 @lru_cache(maxsize=8)

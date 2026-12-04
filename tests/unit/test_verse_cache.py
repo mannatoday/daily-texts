@@ -89,3 +89,15 @@ def test_has_text_reports_presence(tmp_path: Path) -> None:
     path = tmp_path / "cache.json"
     service = CachingBibleService(FakeInner(), path)
     assert service.has_text("niv", "John 1:1") is False
+
+
+@pytest.mark.asyncio
+async def test_offline_reads_fallback_year_but_writes_only_primary(tmp_path: Path) -> None:
+    old = tmp_path / "verse_cache_2026.json"
+    old.write_text('{"rcuv": {"Psalm 23:1": {"text": "耶和華是我的牧者"}}}', encoding="utf-8")
+    primary = tmp_path / "verse_cache_2027.json"
+    service = CachingBibleService(FakeInner(), primary, offline=True, fallback_paths=(old,))
+
+    assert await service.lookup("Psalm 23:1", version="rcuv") == "耶和華是我的牧者"
+    service.save()
+    assert not primary.exists()

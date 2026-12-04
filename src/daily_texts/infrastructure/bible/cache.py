@@ -29,21 +29,25 @@ class CachingBibleService:
         cache_path: Path,
         *,
         offline: bool = False,
+        fallback_paths: tuple[Path, ...] = (),
     ) -> None:
         self._inner = inner
         self._cache_path = Path(cache_path)
         self._offline = offline
         self._dirty = False
         # version -> reference -> {"text": str, "fums": str}
-        self._cache: dict[str, dict[str, dict[str, str]]] = self._load()
+        # Only this file is written back; fallback files are read-only.
+        self._cache: dict[str, dict[str, dict[str, str]]] = self._load(self._cache_path)
+        self._fallbacks = [self._load(Path(path)) for path in fallback_paths]
 
-    def _load(self) -> dict[str, dict[str, dict[str, str]]]:
-        if not self._cache_path.is_file():
+    @staticmethod
+    def _load(path: Path) -> dict[str, dict[str, dict[str, str]]]:
+        if not path.is_file():
             return {}
         try:
-            raw = json.loads(self._cache_path.read_text(encoding="utf-8"))
+            raw = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
-            logger.warning("Could not read verse cache %s: %s", self._cache_path, exc)
+            logger.warning("Could not read verse cache %s: %s", path, exc)
             return {}
         if not isinstance(raw, dict):
             return {}
@@ -66,6 +70,10 @@ class CachingBibleService:
 
     def _lookup_cached(self, version: str, reference: str) -> dict[str, str] | None:
         version_key, reference_key = _key(version, reference)
+        for cache in (self._cache, *self._fallbacks):
+            entry = cache.get(version_key, {}).get(reference_key)
+            if entry is not None and entry.get("text"):
+                return entry
         return self._cache.get(version_key, {}).get(reference_key)
 
     def has_text(self, version: str, reference: str) -> bool:

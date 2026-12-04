@@ -75,6 +75,7 @@ def build_container(settings: Settings | None = None) -> Container:
         ),
         settings.verse_cache_path,
         offline=settings.bible_offline,
+        fallback_paths=tuple(settings.verse_cache_fallback_paths),
     )
     translator = _build_translator(settings)
     formatters = _build_formatters(settings)

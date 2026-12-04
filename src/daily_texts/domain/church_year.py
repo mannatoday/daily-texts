@@ -16,11 +16,22 @@ _NAMED_DAYS = {
     "weihnachtsfest": "聖誕節",
     "2. weihnachtstag": "聖誕節次日",
     "altjahresabend": "除夕",
+    "neujahr": "元旦",
+    "epiphanias": "顯現日",
+    "letzter sonntag nach epiphanias": "顯現日後最後主日",
+    "6. sonntag der passionszeit - palmsonntag": "棕枝主日",
+    "gründonnerstag": "濯足節",
+    "karfreitag": "受難日",
+    "osterfest": "復活節",
+    "ostermontag": "復活節次日",
 }
 
 _TRINITY = re.compile(r"^(\d+)\. sonntag nach trinitatis$")
 _ADVENT = re.compile(r"^(\d+)\. sonntag im advent$")
 _AFTER_CHRISTMAS = re.compile(r"^(\d+)\. sonntag nach weihnachten$")
+_AFTER_EPIPHANY = re.compile(r"^(\d+)\. sonntag nach epiphanias$")
+_BEFORE_LENT = re.compile(r"^sonntag vor der passionszeit( - .*)?$")
+_LENT = re.compile(r"^(\d+)\. sonntag der passionszeit( - .*)?$")
 
 _NAMED_DAYS_EN = {
     "erntedankfest": "Harvest Thanksgiving",
@@ -35,6 +46,14 @@ _NAMED_DAYS_EN = {
     "weihnachtsfest": "Christmas Day",
     "2. weihnachtstag": "Second Day of Christmas",
     "altjahresabend": "New Year's Eve",
+    "neujahr": "New Year's Day",
+    "epiphanias": "Epiphany",
+    "letzter sonntag nach epiphanias": "Last Sunday after Epiphany",
+    "6. sonntag der passionszeit - palmsonntag": "Palm Sunday",
+    "gründonnerstag": "Maundy Thursday",
+    "karfreitag": "Good Friday",
+    "osterfest": "Easter Day",
+    "ostermontag": "Easter Monday",
 }
 
 _EN_ORDINALS = (
@@ -83,6 +102,17 @@ def church_day_label_zh(church_day: str) -> str:
     if after_christmas:
         return f"聖誕後第{_ordinal(int(after_christmas.group(1)))}主日"
 
+    after_epiphany = _AFTER_EPIPHANY.match(cleaned)
+    if after_epiphany:
+        return f"顯現日後第{_ordinal(int(after_epiphany.group(1)))}主日"
+
+    if _BEFORE_LENT.match(cleaned):
+        return "大齋期前主日"
+
+    lent = _LENT.match(cleaned)
+    if lent:
+        return f"大齋期第{_ordinal(int(lent.group(1)))}主日"
+
     return church_day.strip()
 
 
@@ -112,6 +142,17 @@ def church_day_label_en(church_day: str) -> str:
     if after_christmas:
         return f"{_en_ordinal(int(after_christmas.group(1)))} Sunday after Christmas"
 
+    after_epiphany = _AFTER_EPIPHANY.match(cleaned)
+    if after_epiphany:
+        return f"{_en_ordinal(int(after_epiphany.group(1)))} Sunday after Epiphany"
+
+    if _BEFORE_LENT.match(cleaned):
+        return "Sunday before Lent"
+
+    lent = _LENT.match(cleaned)
+    if lent:
+        return f"{_en_ordinal(int(lent.group(1)))} Sunday in Lent"
+
     return church_day.strip()
 
 
@@ -130,6 +171,7 @@ def _normalize(value: str) -> str:
     text = value.strip().lower()
     text = text.replace("–", "-").replace("—", "-")
     text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s*\([^()]*\)$", "", text)
     return text
 
 

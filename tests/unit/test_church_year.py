@@ -16,6 +16,26 @@ def test_named_feasts_and_advent() -> None:
     )
 
 
+def test_new_year_epiphany_and_lent() -> None:
+    assert church_day_label_zh("Neujahr") == "元旦"
+    assert church_day_label_en("Neujahr") == "New Year's Day"
+    assert church_day_label_zh("Epiphanias") == "顯現日"
+    assert church_day_label_en("Epiphanias") == "Epiphany"
+    assert church_day_label_zh("2. Sonntag nach Epiphanias") == "顯現日後第二主日"
+    assert church_day_label_en("Letzter Sonntag nach Epiphanias") == "Last Sunday after Epiphany"
+    estomihi = "Sonntag vor der Passionszeit – Estomihi (Sei mir ein starker Fels! Psalm 31,3)"
+    assert church_day_label_zh(estomihi) == "大齋期前主日"
+    invokavit = (
+        "1. Sonntag der Passionszeit – Invokavit "
+        "(Er ruft mich an, darum will ich ihn erhören. Psalm 91,15)"
+    )
+    assert church_day_label_zh(invokavit) == "大齋期第一主日"
+    assert church_day_label_en(invokavit) == "First Sunday in Lent"
+    assert church_day_label_zh("6. Sonntag der Passionszeit – Palmsonntag") == "棕枝主日"
+    assert church_day_label_en("Karfreitag") == "Good Friday"
+    assert church_day_label_zh("Osterfest") == "復活節"
+
+
 def test_blank_church_day_adds_nothing() -> None:
     assert church_day_label_zh("") == ""
     assert church_day_label_zh("   ") == ""

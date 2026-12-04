@@ -118,7 +118,7 @@ class FhlRcuvBibleService:
                     url,
                     chineses=parsed.chineses,
                     chapter=parsed.chapter,
-                    sec=f"{number - 1}-{number + 1}",
+                    sec=f"{number - 1}-{number + 2}",
                     version=version,
                 )
             except (httpx.HTTPError, ValueError) as exc:
@@ -127,14 +127,21 @@ class FhlRcuvBibleService:
                 ) from exc
             previous = window.get(number - 1, "")
             current = window.get(number, "")
+            following = window.get(number + 1, "")
+            chapter_ends = not any(
+                _usable_verse(text) for sec, text in window.items() if sec > number
+            )
             # The verse number has no text of its own. Either this edition
             # merged it into the previous verse (e.g. 新譯本／環球譯本 fold
             # 1 John 3:20 into 3:19), or the reference uses Hebrew/German
             # versification that runs one past the Chinese numbering (e.g.
             # Psalms whose superscription is counted, so Psalm 31:25 maps to
             # the Chinese 31:24 and no following verse exists). In both cases
-            # the text lives in the previous verse.
-            if _usable_verse(previous) and not _usable_verse(current):
+            # the text lives in the previous verse. A hole followed by later
+            # verses (中文標準譯本 Psalm 105 skips 5–6 and resumes at 7) is
+            # missing data, not a merge, so it stays a lookup error.
+            merged = _usable_verse(following) or chapter_ends
+            if _usable_verse(previous) and not _usable_verse(current) and merged:
                 return previous.strip()
 
         raise BibleLookupError(f"FHL API returned no verses for {reference}")
