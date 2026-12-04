@@ -51,14 +51,8 @@ jobs:
       SITE_DIR: ./site
       OUTPUT_DIR: ./output
       INCLUDE_SOURCE_LINK: "false"
-      # No Ollama on runners. Try OpenAI, then Anthropic.
-      # Without any key, fallback keeps the English prayer.
-      TRANSLATOR: composite
-      TRANSLATORS: openai,anthropic,fallback
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      OPENAI_MODEL: gpt-4o-mini
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      ANTHROPIC_MODEL: claude-haiku-4-5
+      # Chinese prayers come from sources.csv. A day without Chinese keeps
+      # its original text. This job does not call a translator.
       ESV_API_KEY: ${{ secrets.ESV_API_KEY }}
       API_BIBLE_API_KEY: ${{ secrets.API_BIBLE_API_KEY }}
       # Verse text is pre-filled in src/.../verse_cache_2026.json by a one-time
@@ -67,7 +61,8 @@ jobs:
       BIBLE_OFFLINE: "true"
       HTTP_MAX_RETRIES: "3"
       HTTP_RETRY_BACKOFF_SECONDS: "1.0"
-      # Browser-like UA: Cloudflare often omits the Daily Text widget for bot UAs.
+      # Daily publish reads the dataset and verse cache and does not fetch
+      # the Moravian page. The user agent is for an optional moravian_html run.
       HTTP_USER_AGENT: "Mozilla/5.0 (compatible; daily-texts/1.0; +https://github.com/mannatoday/daily-texts)"
 
     steps:
@@ -196,7 +191,7 @@ jobs:
               "failed_kept_english",
               "all_failed",
           }:
-              print("WARNING: prayer appears to be English fallback; check API keys/quota.")
+              print("WARNING: this day had no Chinese prayer; the original text was kept.")
               sys.exit(0)
           print("OK: prayer looks translated.")
           PY

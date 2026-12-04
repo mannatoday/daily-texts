@@ -321,18 +321,6 @@ html[data-page-lang="en"] .lang-toggle__btn[data-set-lang="en"] {
   color: var(--text);
 }
 
-.i18n-en {
-  display: none;
-}
-
-html[data-lang="en"] .i18n-zh {
-  display: none;
-}
-
-html[data-lang="en"] .i18n-en {
-  display: revert;
-}
-
 html[data-lang="en"] .prayer-block {
   display: none;
 }
@@ -506,19 +494,6 @@ a.day-today {
   align-items: center;
   min-height: var(--tap);
   text-decoration: none;
-}
-
-/* The rule above is more specific than .i18n-en, so spell out the language hide. */
-.day-nav .i18n-en {
-  display: none;
-}
-
-html[data-lang="en"] .day-nav .i18n-zh {
-  display: none;
-}
-
-html[data-lang="en"] .day-nav .i18n-en {
-  display: inline-flex;
 }
 
 .day-nav a {

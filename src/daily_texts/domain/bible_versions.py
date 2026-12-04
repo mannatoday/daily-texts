@@ -21,9 +21,6 @@ ENGLISH_VERSIONS: list[tuple[str, str]] = [
     ("KJV", "KJV"),
 ]
 
-SITE_VERSION_LABELS: dict[str, str] = dict(SITE_VERSIONS)
-ENGLISH_VERSION_LABELS: dict[str, str] = dict(ENGLISH_VERSIONS)
-
 # Site code → FHL qb.php version parameter.
 FHL_VERSION_CODES: dict[str, str | None] = {
     "CUV": "unv",
@@ -67,7 +64,3 @@ VERSION_NOTICES: dict[str, str] = {
 
 def gateway_version(site_code: str) -> str:
     return GATEWAY_VERSION_CODES.get(site_code, GATEWAY_VERSION_CODES[DEFAULT_VERSION])
-
-
-def fhl_version(site_code: str) -> str | None:
-    return FHL_VERSION_CODES.get(site_code)

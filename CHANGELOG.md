@@ -15,12 +15,14 @@
 - 靜態站使用次數：完成當天、存下默想、匯出備份、打開日曆會送出不含內容的計數。網址加上 `?notrack=1` 後，這台裝置不再載入 Google Analytics；`?notrack=0` 恢復。
 - 靜態站中英分頁：中文留在既有網址，英文在 `/en/`。每頁有該語言的 `<html lang>`、標題、描述與經文正文，以及 canonical 與 hreflang（`zh-Hant`、`en`、`x-default`）。`today.html` 的 canonical 指向當日日期頁，不進 sitemap。
 
+### Removed
+
+- 每日發布不再翻譯中文禱文。OpenAI、Anthropic、本機 Ollama 翻譯器與 `TRANSLATORS` 鏈已移除；沒有中文的日子保留原文。`draft-en-prayers` 仍用 OpenAI／Anthropic 起草英文禱文。
+- 未實作的 email provider，以及 email／line／telegram／website publisher stub。
+
 ### Planned
 
-- 真實 `LinePublisher` / `EmailPublisher`
-- `WebsitePublisher`（S3／CMS 等，有別於靜態站）
 - 授權合規閘道（`REQUIRE_LICENSE_ACK`）與正式 attribution
-- 其他 Provider（如 Email inbox）
 
 ---
 

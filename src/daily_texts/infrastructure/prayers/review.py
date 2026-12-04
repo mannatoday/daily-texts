@@ -9,15 +9,6 @@ import csv
 import re
 from pathlib import Path
 
-EN_SOURCE_FIELDS = (
-    "text_en_excerpt",
-    "en_work",
-    "en_author",
-    "en_translator",
-    "en_source_ref",
-    "en_license",
-)
-
 REVIEW_FIELDS = (
     "date",
     "ot_ref",

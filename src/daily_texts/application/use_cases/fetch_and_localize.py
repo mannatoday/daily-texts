@@ -37,7 +37,6 @@ class FetchAndLocalizeDailyText:
         publishers: list[Publisher],
         *,
         output_dir: Path,
-        bible_version: str = "rcuv",
         include_source_link: bool = True,
     ) -> None:
         self._provider = provider
@@ -46,7 +45,6 @@ class FetchAndLocalizeDailyText:
         self._formatters = formatters
         self._publishers = publishers
         self._output_dir = output_dir
-        self._bible_version = bible_version
         self._include_source_link = include_source_link
         self._site_version_codes = [code for code, _label in SITE_VERSIONS] + [
             code for code, _label in ENGLISH_VERSIONS
@@ -221,13 +219,6 @@ class FetchAndLocalizeDailyText:
             code: text for code, text in pairs if text and text.strip()
         }
         return translations, fums
-
-    async def _lookup_or_fallback(self, reference: str, english: str) -> str:
-        try:
-            return await self._bible.lookup(reference, version=self._bible_version)
-        except BibleLookupError as exc:
-            logger.warning("Bible lookup failed for %s: %s; using English fallback", reference, exc)
-            return english
 
     async def _translate_or_fallback(self, prayer_en: str) -> tuple[str, dict]:
         provider_name = getattr(self._translator, "name", self._translator.__class__.__name__)
