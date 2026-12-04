@@ -186,7 +186,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "data-verse" in js
     assert "URLSearchParams" in js
     assert "reading__open" in js
-    assert "CCBT" not in js
+    assert '"OCCBT"' in js
+    assert '"CCBT"' not in js
     assert (tmp_path / "about.html").is_file()
     assert (tmp_path / "install.html").is_file()
     guide = (tmp_path / "install.html").read_text(encoding="utf-8")
@@ -236,6 +237,9 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "大約兩年可以讀完聖經一遍" in about
     assert "目前不是翻譯版" not in about
     assert "全世界使用授權" in sources
+    assert "當代譯本" in sources
+    assert "Biblica® 聖經，當代譯本™開放資源" in sources
+    assert "creativecommons.org/licenses/by-sa/4.0" in sources
     assert "losungen.de" in sources
     assert "herrnhuter.de" in sources
     assert "了解更多" not in html

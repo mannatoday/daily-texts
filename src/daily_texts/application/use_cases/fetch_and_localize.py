@@ -18,6 +18,7 @@ from daily_texts.domain.bible_versions import (
     ENGLISH_VERSIONS,
     FHL_VERSION_CODES,
     SITE_VERSIONS,
+    lookup_version,
 )
 from daily_texts.domain.exceptions import BibleLookupError, TranslationError
 from daily_texts.domain.models import LocalizedDailyText, LocalizedWatchword, RawDailyText
@@ -175,44 +176,37 @@ class FetchAndLocalizeDailyText:
     ) -> tuple[dict[str, str], dict[str, str]]:
         fums: dict[str, str] = {}
 
-        async def one(site_code: str) -> tuple[str, str]:
-            english_version = ENGLISH_LOOKUP_VERSIONS.get(site_code)
-            if english_version:
-                try:
-                    text = await self._bible.lookup(reference, version=english_version)
-                    token = ""
-                    getter = getattr(self._bible, "fums_token", None)
-                    if getter is not None:
-                        token = getter(english_version, reference) or ""
-                    if token:
-                        fums[site_code] = token
-                    return site_code, text
-                except BibleLookupError as exc:
-                    logger.warning(
-                        "Bible lookup failed for %s (%s): %s",
-                        reference,
-                        site_code,
-                        exc,
-                    )
-                    return site_code, None
-            fhl = FHL_VERSION_CODES.get(site_code)
-            if not fhl:
+        async def one(site_code: str) -> tuple[str, str | None]:
+            version = lookup_version(site_code)
+            if not version:
                 logger.info(
-                    "No FHL mapping for %s; using English for %s", site_code, reference
+                    "No Bible source for %s; using English for %s", site_code, reference
                 )
                 return site_code, english
             try:
-                text = await self._bible.lookup(reference, version=fhl)
-                return site_code, text
+                text = await self._bible.lookup(reference, version=version)
             except BibleLookupError as exc:
                 logger.warning(
-                    "Bible lookup failed for %s (%s/%s): %s; using English",
+                    "Bible lookup failed for %s (%s/%s): %s",
                     reference,
                     site_code,
-                    fhl,
+                    version,
                     exc,
                 )
-                return site_code, english
+                # FHL misses keep the English watchword. OCCBT and the English
+                # versions stay blank so another translation is not shown under
+                # their name.
+                if site_code in FHL_VERSION_CODES:
+                    return site_code, english
+                return site_code, None
+            if site_code in ENGLISH_LOOKUP_VERSIONS:
+                token = ""
+                getter = getattr(self._bible, "fums_token", None)
+                if getter is not None:
+                    token = getter(version, reference) or ""
+                if token:
+                    fums[site_code] = token
+            return site_code, text
 
         pairs = await asyncio.gather(*(one(code) for code in self._site_version_codes))
         translations = {

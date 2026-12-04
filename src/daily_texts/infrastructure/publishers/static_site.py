@@ -10,6 +10,7 @@ from html import escape
 from pathlib import Path
 
 from daily_texts.application.dto import FormattedOutput, PublishResult
+from daily_texts.domain.bible_versions import VERSION_NOTICES
 from daily_texts.domain.models import LocalizedDailyText
 from daily_texts.infrastructure.formatters._common import format_date_en, format_date_zh
 from daily_texts.infrastructure.formatters.html import (
@@ -1026,7 +1027,7 @@ _VERSION_JS = """\
     { code: "NIV", label: "NIV" },
     { code: "KJV", label: "KJV" }
   ];
-  var CHINESE = ["CUV", "RCUV", "CNVT", "CSBT", "WCB"];
+  var CHINESE = ["CUV", "RCUV", "CNVT", "CSBT", "WCB", "OCCBT"];
   var DEFAULTS = { zh: "RCUV", en: "NIV" };
 
   var select = document.getElementById("bible-version");
@@ -2295,7 +2296,7 @@ _SOURCES_BODY_ZH = """\
       <p>英文版每日內容見 <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America — The Daily Texts</a>。讀經進度依北美摩拉維亞教會的讀經安排，說明見 <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>。</p>
 
       <h2>經文譯本</h2>
-      <p>中文經文正文引自已獲全世界使用授權的譯本：和合本、和合本修訂版、新譯本、中文標準譯本、環球聖經譯本。英文可在頁首切換 NIV 與 KJV。NIV 版權屬於 Biblica；KJV 為公有領域。各譯本版權仍屬原出版機構。選用《環球聖經譯本》或 NIV 時，頁腳另標版權。</p>
+      <p>中文經文正文引自已獲全世界使用授權的譯本：和合本、和合本修訂版、新譯本、中文標準譯本、環球聖經譯本、當代譯本。英文可在頁首切換 NIV 與 KJV。NIV 版權屬於 Biblica；KJV 為公有領域。各譯本版權仍屬原出版機構。選用《環球聖經譯本》、《當代譯本》或 NIV 時，頁腳另標版權。</p>
 
       <h2>今日禱文</h2>
       <p>出處是當天頁面句末的署名（作者與作品）。聖詩與禱文的版權依各作品而定。若需正式出版、轉載或商業用途，請另洽各原文出版單位，並遵守各譯本與作品的版權規定。</p>
@@ -2316,7 +2317,7 @@ _SOURCES_BODY_EN = """\
       <p>The English Daily Texts are published by the <a href="https://www.moravian.org/the-daily-texts/" rel="noopener noreferrer">Moravian Church in America</a>. The reading plan follows the North American Moravian arrangement, described in <a href="https://www.moravian.org/2018/07/using-the-moravian-daily-texts/" rel="noopener noreferrer">Using the Moravian Daily Texts</a>.</p>
 
       <h2>Bible versions</h2>
-      <p>Chinese scripture is quoted from the Chinese Union Version, its revised edition, the New Chinese Version, the Chinese Standard Bible, and the Worldwide Chinese Bible. English scripture can be switched between the NIV and the KJV. The NIV is copyright Biblica; the KJV is in the public domain. Copyright for each version remains with its publisher. When the Worldwide Chinese Bible or the NIV is selected, a copyright line appears in the footer.</p>
+      <p>Chinese scripture is quoted from the Chinese Union Version, its revised edition, the New Chinese Version, the Chinese Standard Bible, the Worldwide Chinese Bible, and the Biblica Open Chinese Contemporary Bible (Traditional). English scripture can be switched between the NIV and the KJV. The NIV is copyright Biblica; the KJV is in the public domain. Copyright for each version remains with its publisher. When the Worldwide Chinese Bible, the Open Chinese Contemporary Bible, or the NIV is selected, a copyright line appears in the footer.</p>
 
       <h2>The prayer</h2>
       <p>The source is the name printed at the end of that day’s prayer. Copyright in the hymns and prayers depends on each work. For formal publication, reprinting, or commercial use, contact each original publisher and follow the terms of each Bible version and each quoted work.</p>
@@ -2325,6 +2326,24 @@ _SOURCES_BODY_EN = """\
 
 def _sources_html(lang: str) -> str:
     body = _SOURCES_BODY_EN if lang == "en" else _SOURCES_BODY_ZH
+    notice = escape(VERSION_NOTICES["OCCBT"])
+    license_link = (
+        '<a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+        'rel="noopener noreferrer">CC BY-SA 4.0</a>'
+    )
+    if lang == "en":
+        paragraph = (
+            f"      <p>{notice} Source: the Traditional USFM published by "
+            f"eBible.org from Biblica's open text. License: {license_link}.</p>\n"
+        )
+        marker = "      <h2>The prayer</h2>"
+    else:
+        paragraph = (
+            f"      <p>{notice} 來源是 eBible.org 公開的繁體 USFM（Biblica 開放文本）。"
+            f"授權：{license_link}。</p>\n"
+        )
+        marker = "      <h2>今日禱文</h2>"
+    body = body.replace(marker, paragraph + marker, 1)
     return _shell_page(
         lang=lang,
         filename="sources.html",
