@@ -16,7 +16,7 @@
     { code: "NIV", label: "NIV" },
     { code: "KJV", label: "KJV" }
   ];
-  var CHINESE = ["CUV", "RCUV", "CNVT", "CSBT", "WCB"];
+  var CHINESE = ["CUV", "RCUV", "CNVT", "CSBT", "WCB", "OCCBT"];
   var DEFAULTS = { zh: "RCUV", en: "NIV" };
 
   var select = document.getElementById("bible-version");

@@ -87,7 +87,7 @@
       var qLang = params.get("lang");
       var version = params.get("version");
       var english = { NIV: 1, KJV: 1 };
-      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
       var target = null;
       if (qLang === "en" || qLang === "zh") target = qLang;
       else if (version && english[version]) target = "en";
