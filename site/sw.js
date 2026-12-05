@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-ef02984ca8b8";
+var CACHE = "daily-texts-ebebb505f296";
 var SHELL = [
   "index.html",
   "today.html",
@@ -10,6 +10,7 @@ var SHELL = [
   "install.html",
   "styles.css",
   "version.js",
+  "local-date.js",
   "install.js",
   "practice.js",
   "share.js",

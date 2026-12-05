@@ -1708,6 +1708,22 @@ a.cal-day--mark {
   cursor: default;
 }
 
+/* local-date.js marks days after the visitor's own calendar date.
+   Crawlers never receive the class, so the static archive stays complete. */
+a.cal-day.is-after-local {
+  color: var(--text-soft);
+  pointer-events: none;
+  cursor: default;
+  box-shadow: none;
+  background: transparent;
+  font-weight: inherit;
+}
+
+.archive-page li.is-after-local,
+.archive-page .archive-month.is-after-local {
+  display: none;
+}
+
 /* Date popup. A bottom sheet on a phone, centered once there is room. */
 .cal-pop {
   width: 100%;

@@ -1,6 +1,7 @@
 // Bible-version picker. The page language is the URL (data-page-lang);
 // the head script sends ?lang= / the other language's ?version= to that URL.
 // Version: ?version= when it belongs to this page → per-language localStorage → default.
+// The browser language list is not read here. Default Chinese version is RCUV.
 (function () {
   "use strict";
 

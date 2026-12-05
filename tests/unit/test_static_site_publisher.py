@@ -61,9 +61,15 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "Moravian Daily Texts</a>" not in html
 
     index = (tmp_path / "index.html").read_text(encoding="utf-8")
+    home_desc = (
+        "每天一段舊約、一段新約經文和禱告，中英對照，可選和合本等多種譯本，適合個人讀經與家庭靈修。"
+    )
     assert "2026-08-01.html" in index
-    assert "摩拉維亞每日箴言｜每日靈修經文" in index
-    assert "家庭祭壇" in index
+    assert "<title>摩拉維亞每日箴言｜今日經文・每日靈修</title>" in index
+    assert f'name="description" content="{home_desc}"' in index
+    assert f'property="og:description" content="{home_desc}"' in index
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/"' in index
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/en/"' not in index
     assert "8 月 1 日每日靈修經文。舊約耶利米書 9:7，新約路加福音 22:40。" in html
     assert "Moravian Daily Texts · 中文整理" in index
     assert "以神的話開始每一天" in index
@@ -106,6 +112,26 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "經文引自《中文標準譯本》，版權屬於亞洲聖經協會。" in html
     version_js = (tmp_path / "version.js").read_text(encoding="utf-8")
     assert "language_switch" in version_js
+    assert 'zh: "RCUV"' in version_js
+    assert "dailyTexts.lang" in version_js
+    assert "dailyTexts.bibleVersion" in version_js
+    assert "navigator.language" not in version_js
+    assert "navigator.language" not in html
+    local_js = (tmp_path / "local-date.js").read_text(encoding="utf-8")
+    assert "getFullYear" in local_js
+    assert "getMonth" in local_js
+    assert "getDate" in local_js
+    assert "toISOString" not in local_js
+    assert 'a[href="today.html"]' in local_js
+    assert "is-after-local" in local_js
+    assert "2026-08-01" in local_js
+    assert "gtag" not in local_js
+    assert "fetch(" not in local_js
+    assert "XMLHttpRequest" not in local_js
+    assert "navigator.language" not in local_js
+    assert 'src="local-date.js"' in html
+    assert 'src="local-date.js"' in index
+    assert 'src="local-date.js"' in (tmp_path / "archive.html").read_text(encoding="utf-8")
     assert "bible_version" in version_js
     assert "function linkWithVersion" in version_js
     assert "dailyTextsLink" in version_js
@@ -133,6 +159,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "caches.open" in sw
     assert "share-card.js" in sw
     assert "today.html" in sw
+    assert "local-date.js" in sw
     assert "這一天還沒有下載" in sw
     assert "daily-texts-v" not in sw
     assert 'var CACHE = "daily-texts-' in sw
@@ -268,6 +295,11 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "以神的話開始每一天" in index
     assert "以神的話開始每一天" not in html
     assert 'href="today.html"' in index
+    assert 'class="today-open" data-date="2026-08-01"' in index
+    assert "<title>Moravian Daily Texts for Today</title>" in en_index
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/"' in en_index
+    assert 'hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/"' in en_index
+    assert 'hreflang="en" href="https://mannatoday.github.io/daily-texts/en/"' in en_index
     assert "最近三天" in index
     assert 'href="archive.html"' in index
     assert "了解更多" not in index
@@ -278,8 +310,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     day = (tmp_path / "2026-08-01.html").read_text(encoding="utf-8")
     assert "我要熬煉他們。" in today
     assert 'http-equiv="refresh"' not in today
-    assert "今日經文 · 摩拉維亞每日箴言" in today
-    assert today != day  # title differs; body content matches
+    assert "<title>今日經文｜2026年8月1日｜摩拉維亞每日箴言</title>" in today
+    assert "<title>今日經文｜2026年8月1日｜摩拉維亞每日箴言</title>" in day
+    assert 'property="og:title" content="今日經文｜2026年8月1日｜摩拉維亞每日箴言"' in today
+    assert today != day  # language toggle differs; body content matches
     assert 'rel="canonical" href="https://mannatoday.github.io/daily-texts/2026-08-01.html"' in today
     assert 'rel="canonical" href="https://mannatoday.github.io/daily-texts/today.html"' not in today
     assert 'data-href-en="en/today.html"' in today
@@ -296,10 +330,14 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
         in en_page
     )
     assert 'rel="canonical" href="https://mannatoday.github.io/daily-texts/en/2026-08-01.html"' in en_page
-    assert 'hreflang="x-default"' in en_page
+    assert "<title>Moravian Daily Text – August 1, 2026</title>" in en_page
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2026-08-01.html"' in en_page
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/en/2026-08-01.html"' not in en_page
+    assert 'hreflang="zh-Hant"' in en_page
+    assert 'hreflang="en"' in en_page
     assert 'href="../styles.css"' in en_page
     en_today = (tmp_path / "en" / "today.html").read_text(encoding="utf-8")
-    assert "Today · Moravian Daily Texts" in en_today
+    assert "<title>Moravian Daily Text – August 1, 2026</title>" in en_today
     assert 'rel="canonical" href="https://mannatoday.github.io/daily-texts/en/2026-08-01.html"' in en_today
     assert "I will refine them." in en_today
     assert "about-blurb" not in today
@@ -310,6 +348,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
 
     archive = (tmp_path / "archive.html").read_text(encoding="utf-8")
     assert "歷日檔案" in archive
+    assert 'data-date="2026-08-01"' in archive
     assert "2026-08-01.html" in archive
     assert "首頁" in archive
     assert "losungen.de" in archive
@@ -328,7 +367,10 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "https://mannatoday.github.io/daily-texts/en/2026-08-01.html" in sitemap
     assert 'hreflang="zh-Hant"' in sitemap
     assert 'hreflang="en"' in sitemap
-    assert 'hreflang="x-default"' in sitemap
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/"' in sitemap
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2026-08-01.html"' in sitemap
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/en/"' not in sitemap
+    assert 'hreflang="x-default" href="https://mannatoday.github.io/daily-texts/en/2026-08-01.html"' not in sitemap
     assert "xhtml:link" in sitemap
     assert "today.html" not in sitemap
     assert "install.html" not in sitemap
