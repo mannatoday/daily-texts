@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-href-zh="../2026-12-07.html" data-href-en="2026-12-07.html">
+<head>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
+<script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="December 7 daily reading. Old Testament Psalm 95:4, New Testament Romans 8:21." />
+  <title>Moravian Daily Text – December 7, 2026</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moravian Daily Texts" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Moravian Daily Text – December 7, 2026" />
+  <meta property="og:description" content="December 7 daily reading. Old Testament Psalm 95:4, New Testament Romans 8:21." />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/en/2026-12-07.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Moravian Daily Texts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moravian Daily Text – December 7, 2026" />
+  <meta name="twitter:description" content="December 7 daily reading. Old Testament Psalm 95:4, New Testament Romans 8:21." />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var page = root.getAttribute("data-page-lang") === "en" ? "en" : "zh";
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get("lang");
+      var version = params.get("version");
+      var english = { NIV: 1, KJV: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
+      var target = null;
+      if (qLang === "en" || qLang === "zh") target = qLang;
+      else if (version && english[version]) target = "en";
+      else if (version && chinese[version]) target = "zh";
+      else {
+        try {
+          var saved = window.localStorage.getItem("dailyTexts.lang");
+          if (saved === "en" || saved === "zh") target = saved;
+        } catch (err) {}
+      }
+      var explicit = qLang === "en" || qLang === "zh" ||
+        !!(version && (english[version] || chinese[version]));
+      if (explicit && target) {
+        try { window.localStorage.setItem("dailyTexts.lang", target); } catch (err) {}
+      }
+      if (!target || target === page) return;
+      var href = root.getAttribute(target === "en" ? "data-href-en" : "data-href-zh");
+      if (!href) return;
+      var url = new URL(href, window.location.href);
+      if (version && ((target === "en" && english[version]) || (target === "zh" && chinese[version]))) {
+        url.searchParams.set("version", version);
+      }
+      window.__dailyTextsRedirect = true;
+      window.location.replace(url.toString());
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="canonical" href="https://mannatoday.github.io/daily-texts/en/2026-12-07.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/2026-12-07.html" />
+  <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/2026-12-07.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2026-12-07.html" />
+  <script src="../local-date.js"></script>
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="icon" href="../icon-32.png?v=5" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daily Texts" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../version.js" defer></script>
+  <script src="../practice.js" defer></script>
+  <script src="../install.js" defer></script>
+  <script src="../share.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+  <header class="site-bar">
+    <a class="site-brand" href="index.html">
+      <span class="site-brand__name">Moravian Daily Texts</span>
+      <span class="site-brand__sub">Unofficial English edition</span>
+    </a>
+  <div class="version-picker">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <a class="lang-toggle__btn" href="../2026-12-07.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh">中文</a>
+      <a class="lang-toggle__btn" href="2026-12-07.html" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
+    </div>
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="Reading settings">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">Version</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
+      <option value="NIV" selected>NIV</option>
+      <option value="KJV">KJV</option>
+      </select>
+    </div>
+  </div>
+  </header>
+  <main id="main">
+    <article>
+    <nav class="day-nav day-nav--date" data-date="2026-12-07" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-12-06.html" aria-label="Previous day: Sunday, December 6, 2026">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2026-12-07" aria-haspopup="dialog" aria-expanded="false" aria-label="Monday, December 7, 2026. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Mon, Dec 7, 2026</span>
+      </a>
+    </h1>
+    <a class="day-nav__btn day-nav__next" href="2026-12-08.html" aria-label="Next day: Tuesday, December 8, 2026">›</a>
+    </nav>
+    <div class="day-share">
+    <h2>Verses of the Day</h2>
+    <div class="verse-block">
+      <p class="verse-kicker">Old Testament</p>
+      <p class="verse" data-verse="ot">In his hand are the depths of the earth, and the mountain peaks belong to him.</p>
+      <p class="ref">— Psalm 95:4</p>
+    </div>
+    <div class="verse-block">
+      <p class="verse-kicker">New Testament</p>
+      <p class="verse" data-verse="nt">that the creation itself will be liberated from its bondage to decay and brought into the freedom and glory of the children of God.</p>
+      <p class="ref">— Romans 8:21</p>
+    </div>
+    <div class="prayer-block">
+    <h2>Prayer</h2>
+    <p class="prayer">This is my Father&#x27;s world:
+The birds their carols raise,
+The morning light, the lily white,
+Declare their Maker&#x27;s praise.
+This is my Father&#x27;s world:
+He shines in all that&#x27;s fair;
+In the rustling grass I hear Him pass,
+He speaks to me everywhere.</p>
+    <p class="prayer-source">— Maltbie D. Babcock, &quot;This Is My Father&#x27;s World&quot; <a class="prayer-listen" href="https://www.youtube.com/watch?v=N3ZVLOLMRMw" target="_blank" rel="noopener noreferrer" aria-label="Listen to this hymn on YouTube">&#9834; Listen</a></p>
+    </div>
+    <div class="share-bar">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
+        <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
+        <span class="share-btn__label">Share</span>
+      </button>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Download card</button>
+        </div>
+      </div>
+    </dialog>
+    </div>
+    <h2>Readings</h2>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%20139%3A17-24&amp;version=NIV" data-ref="Psalm 139:17-24" data-label-zh="詩篇 139:17–24" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 139:17-24"><span class="reading__ref">Psalm 139:17-24</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=2%20Kings%204%3A38-5%3A14&amp;version=NIV" data-ref="2 Kings 4:38-5:14" data-label-zh="列王紀下 4:38–5:14" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 2 Kings 4:38-5:14"><span class="reading__ref">2 Kings 4:38-5:14</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Acts%201%3A1-14&amp;version=NIV" data-ref="Acts 1:1-14" data-label-zh="使徒行傳 1:1–14" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Acts 1:1-14"><span class="reading__ref">Acts 1:1-14</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <nav class="day-nav day-nav--date day-nav--end" data-date="2026-12-07" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2026-12-06.html" aria-label="Previous day: Sunday, December 6, 2026">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2026-12-07" aria-haspopup="dialog" aria-expanded="false" aria-label="Monday, December 7, 2026. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Mon, Dec 7, 2026</span>
+      </a>
+    </p>
+    <a class="day-nav__btn day-nav__next" href="2026-12-08.html" aria-label="Next day: Tuesday, December 8, 2026">›</a>
+    </nav>
+    </article>
+  </main>
+  <footer class="site-foot">
+    <p class="foot-credit">Moravian Daily Texts</p>
+    <p class="foot-attribution">© <a href="https://www.herrnhuter.de/" rel="noopener noreferrer" lang="de">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> · <a href="https://www.losungen.de/" rel="noopener noreferrer">More information at losungen.de</a></p>
+    <p id="version-notice" class="version-notice" hidden>Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
+  </footer>
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" href="today.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></span><span class="tab__label">Today</span></a>
+    <a class="tab" href="archive.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="tab__label">Calendar</span></a>
+    <a class="tab" href="notes.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg></span><span class="tab__label">Notes</span></a>
+    <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
+  </nav>
+  </div>
+  <script type="application/json" id="day-data">{"date":"2026-12-07","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"},{"code":"OCCBT","label":"當代譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.","OCCBT":"Biblica® 聖經，當代譯本™開放資源 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Traditional Script) Copyright © 1979, 2005, 2007, 2012, 2023 by Biblica, Inc. “Biblica” 是國際聖經協會在美國專利和商標局注冊的商標。獲得授權使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. 經文照錄，未作改動。Scripture is quoted without modification. Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)."},"date_title_zh":"2026 年 12 月 7 日（星期一）","date_title_en":"Monday, December 7, 2026","week_watchword":null,"ot":{"reference":"Psalm 95:4","reference_zh":"詩篇 95:4","translations":{"CUV":"地的深處在他手中；山的高峰也屬他。","RCUV":"地的深處在他手中； 山的高峯也屬他。","CNVT":"地的深處在他手中，山的高峰也都屬他。","CSBT":"大地的深處在他的手中， 群山的高峰也屬於他；","WCB":"地的深處在他手中， 群山的高峰也屬他。","OCCBT":"祂掌管地的深處， 祂擁有山的高峰。","NIV":"In his hand are the depths of the earth, and the mountain peaks belong to him.","KJV":"In his hand are the deep places of the earth: the strength of the hills is his also."},"fums":{"NIV":"GzoBSBwHdiz4CxaLyQeWFNpW6stnO7FGpJEhyYtIs_R1TQ2ddacH5R8OB_v2HY63FpW3yBMsTNsC2VwSMZkNgqLlP_v2j-ftAOgXNZzHu055LKtI61fOe8MsDfWZznfdrVElKA-oqGGNEXh64I-mVbsAzABKKXYPyCrwwYUkJR3mWzDVJeXJHrC9XyiftyWYDBudBoEjQVnS7UGB1fN43_ZT_IJljFm6VQrSL-llXtpJ-sUYtbmsmBIR"}},"nt":{"reference":"Romans 8:21","reference_zh":"羅馬書 8:21","translations":{"CUV":"但受造之物仍然指望脫離敗壞的轄制，得享（享：原文是入） 神兒女自由的榮耀。","RCUV":"因為受造之物屈服在虛空之下，不是自己願意，而是因那使它屈服的叫他如此。但受造之物仍然指望從敗壞的轄制下得釋放，得享上帝兒女榮耀的自由。","CNVT":"被造的萬物盼望自己得著釋放，脫離敗壞的奴役，得著 神兒女榮耀的自由。","CSBT":"被造之物自己也盼望著從使之衰朽【8】的奴役中得到釋放，歸入神兒女榮耀的自由。","WCB":"這是因為受造之物受制於虛空（並不是心甘情願，而是由於使之受制的 神），盼望連受造之物自己也會從朽壞奴役裡得到釋放，進入自由，得享 神兒女的榮耀。","OCCBT":"不過，受造之物仍然盼望脫離衰亡的束縛，享受上帝兒女榮耀的自由。","NIV":"that the creation itself will be liberated from its bondage to decay and brought into the freedom and glory of the children of God.","KJV":"Because the creature itself also shall be delivered from the bondage of corruption into the glorious liberty of the children of God."},"fums":{"NIV":"GzoBaJwHtmOXCgaDm8IzcMnENZU_nUKgKNzbyU0BQbJ09YVONT2tOz0o_3A42LfvcLy1LG-RJ1gQRG2BbC6JmExmQdHyn335x_N2AMKLA5vPeyh12laZxVZqFrm6yOFI-3sY5asXBhTUkBgJLw_80TMbFoAZQCnD7gNYBf63cMyOlfItxa7Nt2pjwPZ-n3zelkDSbXKYCIQAZQm3BRNWz-N92ZFtOV2tzNyqVXVm8eTqbLZ0izhLJdtsLhIx"}},"prayer":"這是天父世界，小鳥展翅飛鳴，清晨明亮，好花美麗，證明天理精深。這是天父世界，萬籟常在歌唱，光照四方，萬物歡暢，顯明天父慈腸。","prayer_en":"This is my Father's world:\nThe birds their carols raise,\nThe morning light, the lily white,\nDeclare their Maker's praise.\nThis is my Father's world:\nHe shines in all that's fair;\nIn the rustling grass I hear Him pass,\nHe speaks to me everywhere.","readings":[{"reference":"Psalm 139:17-24","reference_zh":"詩篇 139:17–24"},{"reference":"2 Kings 4:38-5:14","reference_zh":"列王紀下 4:38–5:14"},{"reference":"Acts 1:1-14","reference_zh":"使徒行傳 1:1–14"}],"source_url":"dataset://days_2026_q4/2026-12-07","translation":{"provider":"dataset","status":"already_zh","source_chars":62,"result_chars":62,"kept_english":false}}</script>
+</body>
+</html>

@@ -217,6 +217,14 @@ def _from_site(day: date) -> tuple[str, str, str, str] | None:
 
 
 def main() -> None:
+    raise SystemExit(
+        "This generator still projects weekdays after 2026-10-16 and would "
+        "overwrite the official December 2026 rows. Update December with "
+        "build_lectionary_2027.py."
+    )
+
+
+def _main_unused() -> None:
     psalms, ots, nts = _psalm_queue(), _ot_queue(), _nt_queue()
     pi = oi = ni = 0
     rows: list[dict[str, str]] = []
