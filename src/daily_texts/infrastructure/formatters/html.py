@@ -204,6 +204,9 @@ GOOGLE_TAG = """\
 # Old bookmarks use ?lang= and ?version= on the Chinese URL. GitHub Pages cannot
 # redirect on a query string, so this runs before paint and sends the browser
 # to the other language's static page (data-href-zh / data-href-en).
+# Language is an explicit choice only: ?lang=, a ?version= that belongs to one
+# language, or the last toggle stored in dailyTexts.lang. The browser language
+# list is not consulted and never causes a redirect.
 LANG_BOOT_SCRIPT = """\
   <script>
   (function () {
@@ -248,6 +251,23 @@ LANG_BOOT_SCRIPT = """\
 def pick(lang: str, zh: str, en: str) -> str:
     """UI copy for one language. Pages are static; nothing is swapped later."""
     return en if lang == "en" else zh
+
+
+def site_document_title(day: date, lang: str) -> str:
+    """`<title>` for a dated page and for today.html of that same day.
+
+    Chinese: 今日經文｜2026年12月5日｜摩拉維亞每日箴言
+    English: Moravian Daily Text – December 5, 2026
+    """
+    if lang == "en":
+        month = _MONTHS_EN[day.month - 1]
+        return f"Moravian Daily Text – {month} {day.day}, {day.year}"
+    return f"今日經文｜{day.year}年{day.month}月{day.day}日｜摩拉維亞每日箴言"
+
+
+def local_date_script(prefix: str = "") -> str:
+    """Blocking head script so today.html can leave the Taiwan day before paint."""
+    return f'  <script src="{prefix}local-date.js"></script>\n'
 
 
 def ui(lang: str, zh: str, en: str) -> str:
@@ -551,11 +571,10 @@ class HtmlFormatter:
                 f"{deferred_script(asset_prefix, 'version.js')}"
             )
             boot = LANG_BOOT_SCRIPT
+            page_title = site_document_title(content.date, page_lang)
             if page_lang == "en":
-                page_title = f"{title_en} · Moravian Daily Texts"
                 heading_html = escape(title_en)
             else:
-                page_title = f"{title_zh} · 摩拉維亞每日箴言"
                 heading_html = escape(title_zh)
             title_tag = f"<title>{escape(page_title)}</title>"
             skip = ui(page_lang, "跳至內容", "Skip to content")
@@ -614,6 +633,7 @@ class HtmlFormatter:
         data_block = _day_data_script(content) if site_mode else ""
         pwa_head = pwa_head_tags(asset_prefix, lang=page_lang) if site_mode else ""
         google_tag = GOOGLE_TAG if site_mode else ""
+        local_date = local_date_script(asset_prefix) if site_mode else ""
         practice_script = deferred_script(asset_prefix, "practice.js") if site_mode else ""
         install_script = deferred_script(asset_prefix, "install.js") if site_mode else ""
         share_script = deferred_script(asset_prefix, "share.js") if site_mode else ""
@@ -705,7 +725,7 @@ class HtmlFormatter:
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="{description}" />
   {title_tag}
-{social}{boot}{seo}{pwa_head}{_FONT_LINKS}{style_block}{practice_script}{install_script}{share_script}</head>
+{social}{boot}{seo}{local_date}{pwa_head}{_FONT_LINKS}{style_block}{practice_script}{install_script}{share_script}</head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
   <div class="site-shell">

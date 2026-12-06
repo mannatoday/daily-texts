@@ -24,10 +24,12 @@ from daily_texts.infrastructure.formatters.html import (
     html_root_tag,
     lang_toggle_html,
     load_devotional_css,
+    local_date_script,
     losungen_attribution_html,
     pick,
     pwa_head_tags,
     seo_links,
+    site_document_title,
     social_meta,
     tabbar_html,
     ui,
@@ -75,6 +77,7 @@ _SHELL_PAGES = [
     "install.html",
     "styles.css",
     "version.js",
+    "local-date.js",
     "install.js",
     "practice.js",
     "share.js",
@@ -310,6 +313,8 @@ class StaticSitePublisher:
             json.dumps({"dates": days}, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
+        script = _LOCAL_DATE_JS.replace("__PUBLISHED_DATES_JSON__", json.dumps(days), 1)
+        (self._site_dir / "local-date.js").write_text(script, encoding="utf-8")
 
     def _write_service_worker(self, today: date | None = None) -> None:
         self._write_dates()
@@ -509,7 +514,7 @@ class StaticSitePublisher:
                 verse_html = f"\n{verse_html}\n"
             more = ui(lang, "開始今日靈修", "Begin today's devotion")
             body = (
-                f'    <section class="today-open">\n'
+                f'    <section class="today-open" data-date="{latest.isoformat()}">\n'
                 f'    <p class="today-open__date">{latest_label}</p>'
                 f"{verse_html}"
                 f'    <p class="today-open__more"><a class="today-open__go" href="today.html">{more}</a></p>\n'
@@ -555,11 +560,12 @@ _BAKED_WATCHWORD = re.compile(
 
 def _day_list_item(day: date, lang: str) -> str:
     label = ui(lang, format_date_zh(day), format_date_en(day))
+    iso = day.isoformat()
     return (
         "      <li>"
-        f'<a href="{day.isoformat()}.html">'
+        f'<a href="{iso}.html" data-date="{iso}">'
         f"<span>{label}</span>"
-        f'<span class="iso">{day.isoformat()}</span>'
+        f'<span class="iso">{iso}</span>'
         "</a></li>"
     )
 
@@ -804,11 +810,10 @@ def _month_list(
     )
 
 
-_HOME_TITLE_ZH = "摩拉維亞每日箴言｜每日靈修經文"
-_HOME_TITLE_EN = "Moravian Daily Texts"
+_HOME_TITLE_ZH = "摩拉維亞每日箴言｜今日經文・每日靈修"
+_HOME_TITLE_EN = "Moravian Daily Texts for Today"
 _HOME_DESCRIPTION = (
-    "摩拉維亞每日箴言（每日箴文）：每天一段舊約、一段新約金句，"
-    "供基督徒每日讀經、家庭靈修與家庭祭壇使用。"
+    "每天一段舊約、一段新約經文和禱告，中英對照，可選和合本等多種譯本，適合個人讀經與家庭靈修。"
 )
 _HOME_DESCRIPTION_EN = (
     "Moravian Daily Texts: an Old Testament watchword and a New Testament text "
@@ -834,7 +839,7 @@ def _empty_today(lang: str) -> str:
     return _shell_page(
         lang=lang,
         filename="today.html",
-        title=pick(lang, "今日經文 · 摩拉維亞每日箴言", "Today · Moravian Daily Texts"),
+        title=pick(lang, "今日經文｜摩拉維亞每日箴言", "Moravian Daily Text"),
         description=pick(
             lang,
             "今天的摩拉維亞每日箴言：舊約與新約每日靈修經文。",
@@ -912,7 +917,7 @@ def _shell_page(
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="{escape(description, quote=True)}" />
   <title>{escape(title)}</title>
-{social}{LANG_BOOT_SCRIPT}{seo}{pwa_head_tags(prefix, lang=lang)}{_FONT_LINKS}  <link rel="stylesheet" href="{prefix}styles.css" />
+{social}{LANG_BOOT_SCRIPT}{seo}{local_date_script(prefix)}{pwa_head_tags(prefix, lang=lang)}{_FONT_LINKS}  <link rel="stylesheet" href="{prefix}styles.css" />
 {deferred_script(prefix, "version.js")}{deferred_script(prefix, "practice.js")}{deferred_script(prefix, "install.js")}</head>
 <body>
   <a class="skip-link" href="#main">{ui(lang, "跳至內容", "Skip to content")}</a>
@@ -935,17 +940,36 @@ def _as_today_page(day_html: str, *, lang: str) -> str:
     """Stable today.html: retitle, and point the language toggle at today.html.
 
     Canonical and hreflang stay on the dated page copied from the day file.
+    The document title keeps that day's date, same format as the dated page.
     """
+    match = _CANONICAL_DATE.search(day_html)
     if lang == "en":
-        title = "Today · Moravian Daily Texts"
         href_zh, href_en = "../today.html", "today.html"
+        fallback = "Moravian Daily Text"
     else:
-        title = "今日經文 · 摩拉維亞每日箴言"
         href_zh, href_en = "today.html", "en/today.html"
-    html = _TITLE_TAG.sub(f"<title>{escape(title)}</title>", day_html, count=1)
+        fallback = "今日經文｜摩拉維亞每日箴言"
+    if match:
+        title = site_document_title(date.fromisoformat(match.group(1)), lang)
+    else:
+        title = fallback
+    html = _set_document_title(day_html, title)
     html = _HTML_TAG.sub(html_root_tag(lang, href_zh, href_en), html, count=1)
     html = _retarget_lang_toggle(html, href_zh, href_en)
     return _ABOUT_BLURB_SECTION.sub("", html, count=1)
+
+
+def _set_document_title(html: str, title: str) -> str:
+    """Keep `<title>`, og:title, and twitter:title on the same dated string."""
+    safe_text = escape(title)
+    safe_attr = escape(title, quote=True)
+    html = _TITLE_TAG.sub(f"<title>{safe_text}</title>", html, count=1)
+
+    def attr(pattern: re.Pattern[str], source: str) -> str:
+        return pattern.sub(lambda m: f"{m.group(1)}{safe_attr}{m.group(2)}", source, count=1)
+
+    html = attr(_OG_TITLE, html)
+    return attr(_TWITTER_TITLE, html)
 
 
 def _retarget_lang_toggle(html: str, href_zh: str, href_en: str) -> str:
@@ -963,6 +987,9 @@ _ABOUT_BLURB_SECTION = re.compile(
 
 
 _TITLE_TAG = re.compile(r"<title\b[^>]*>.*?</title>", re.DOTALL)
+_OG_TITLE = re.compile(r'(<meta property="og:title" content=")[^"]*(")')
+_TWITTER_TITLE = re.compile(r'(<meta name="twitter:title" content=")[^"]*(")')
+_CANONICAL_DATE = re.compile(r'rel="canonical" href="[^"]*?(\d{4}-\d{2}-\d{2})\.html"')
 _HTML_TAG = re.compile(r"<html\b[^>]*>")
 _TOGGLE_HREF = re.compile(
     r'(<a class="lang-toggle__btn" href=")[^"]*(" hreflang="(zh-Hant|en)")'
@@ -1008,10 +1035,173 @@ def _replace_day_nav(
     return _DAY_EDGE["next"].sub(nxt, html)
 
 
+# Dates are filled in when the file is written. The script never calls analytics
+# and never requests a day that is missing from this list or later than its last entry.
+_LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publish day.
+// If this device's calendar date is an earlier published day, open that page.
+// A date later than the latest published day is never requested.
+(function () {
+  "use strict";
+
+  var DATES = __PUBLISHED_DATES_JSON__;
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function localISO() {
+    try {
+      var now = new Date();
+      if (isNaN(now.getTime())) return "";
+      var y = now.getFullYear();
+      var m = now.getMonth() + 1;
+      var d = now.getDate();
+      if (y < 1000 || m < 1 || m > 12 || d < 1 || d > 31) return "";
+      return y + "-" + pad(m) + "-" + pad(d);
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function published() {
+    var copy = [];
+    if (!DATES || !DATES.length) return copy;
+    for (var i = 0; i < DATES.length; i++) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(DATES[i])) copy.push(DATES[i]);
+    }
+    copy.sort();
+    return copy;
+  }
+
+  function choiceQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var next = new URLSearchParams();
+      var lang = params.get("lang");
+      var version = params.get("version");
+      if (lang === "zh" || lang === "en") next.set("lang", lang);
+      if (version) next.set("version", version);
+      var query = next.toString();
+      return query ? "?" + query : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function isTodayPage() {
+    try {
+      return /(?:^|\/)today\.html$/.test(window.location.pathname || "");
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function pageDate() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) return "";
+    var match = (link.getAttribute("href") || "").match(/(\d{4}-\d{2}-\d{2})\.html/);
+    return match ? match[1] : "";
+  }
+
+  function localTarget(dates) {
+    var local = localISO();
+    if (!local || !dates.length) return "";
+    var latest = dates[dates.length - 1];
+    if (local > latest) return "";
+    for (var i = 0; i < dates.length; i++) {
+      if (dates[i] === local) return local;
+    }
+    return "";
+  }
+
+  if (window.__dailyTextsRedirect) return;
+
+  var dates = published();
+  var target = localTarget(dates);
+  var latest = dates.length ? dates[dates.length - 1] : "";
+
+  if (isTodayPage() && target) {
+    var shown = pageDate();
+    if (shown && target !== shown) {
+      try {
+        window.location.replace(target + ".html" + choiceQuery());
+      } catch (err) {}
+      return;
+    }
+  }
+
+  function hideArchive(local) {
+    var root = document.querySelector(".archive-page");
+    if (!root || !local) return;
+    var nodes = root.querySelectorAll("[data-date]");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var day = node.getAttribute("data-date") || "";
+      if (!day || day <= local) return;
+      var item = node.closest("li");
+      if (item) item.classList.add("is-after-local");
+      if (node.classList.contains("cal-day")) {
+        node.classList.add("is-after-local");
+        node.removeAttribute("href");
+        node.removeAttribute("aria-current");
+        node.setAttribute("aria-disabled", "true");
+        node.setAttribute("tabindex", "-1");
+      }
+    });
+    var months = root.querySelectorAll(".archive-month");
+    Array.prototype.forEach.call(months, function (month) {
+      var items = month.querySelectorAll(".archive-list li");
+      if (!items.length) return;
+      var hidden = month.querySelectorAll(".archive-list li.is-after-local");
+      if (hidden.length === items.length) month.classList.add("is-after-local");
+    });
+    var opened = root.querySelector(".archive-month[open].is-after-local");
+    if (opened) {
+      opened.removeAttribute("open");
+      var visibleMonth = root.querySelector(".archive-month:not(.is-after-local)");
+      if (visibleMonth) visibleMonth.setAttribute("open", "");
+    }
+    var checked = root.querySelector(".cal-pick:checked");
+    if (!checked) return;
+    var sheet = checked.closest(".cal-month");
+    if (!sheet) return;
+    var links = sheet.querySelectorAll("a.cal-day[data-date]");
+    if (!links.length) return;
+    var blocked = sheet.querySelectorAll("a.cal-day.is-after-local");
+    if (blocked.length !== links.length) return;
+    var picks = root.querySelectorAll(".cal-month .cal-pick");
+    for (var i = picks.length - 1; i >= 0; i--) {
+      var month = picks[i].closest(".cal-month");
+      if (month && month.querySelector("a.cal-day[data-date]:not(.is-after-local)")) {
+        picks[i].checked = true;
+        return;
+      }
+    }
+  }
+
+  function applyDom() {
+    if (target && latest && target !== latest) {
+      var query = choiceQuery();
+      var links = document.querySelectorAll('a[href="today.html"]');
+      Array.prototype.forEach.call(links, function (link) {
+        link.setAttribute("href", target + ".html" + query);
+      });
+    }
+    hideArchive(localISO());
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyDom);
+  } else {
+    applyDom();
+  }
+})();
+"""
+
 _VERSION_JS = """\
 // Bible-version picker. The page language is the URL (data-page-lang);
 // the head script sends ?lang= / the other language's ?version= to that URL.
 // Version: ?version= when it belongs to this page → per-language localStorage → default.
+// The browser language list is not read here. Default Chinese version is RCUV.
 (function () {
   "use strict";
 

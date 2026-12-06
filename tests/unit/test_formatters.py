@@ -140,6 +140,10 @@ def test_html_formatter_site_mode_has_version_aware_links() -> None:
     assert "version=RCU17TS" in out.content
     assert "環球聖經譯本" in out.content
     assert "經文引自《環球聖經譯本》，版權屬於環球聖經公會。" in out.content
+    assert "<title>今日經文｜2026年8月1日｜摩拉維亞每日箴言</title>" in out.content
+    assert 'src="local-date.js"' in out.content
+    assert "navigator.language" not in out.content
+    assert "navigator.languages" not in out.content
     assert 'lang="zh-Hant"' in out.content
     assert 'data-page-lang="zh"' in out.content
     assert 'name="application-name" content="摩拉維亞每日箴言"' in out.content
@@ -166,7 +170,9 @@ def test_html_formatter_english_site_page_bakes_english_verse() -> None:
     html = out.content
     assert '<html lang="en"' in html
     assert 'data-page-lang="en"' in html
-    assert "<title>Saturday, August 1, 2026 · Moravian Daily Texts</title>" in html
+    assert "<title>Moravian Daily Text – August 1, 2026</title>" in html
+    assert 'property="og:title" content="Moravian Daily Text – August 1, 2026"' in html
+    assert 'src="../local-date.js"' in html
     assert (
         'content="August 1 daily reading. Old Testament Jeremiah 9:7, New Testament Luke 22:40."'
         in html
