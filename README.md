@@ -111,14 +111,14 @@ daily-texts run-scheduler
 | `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_TO` | Watchdog 失敗時寄信（三者都設才會寄） |
 | `MAIL_FROM` / `MAIL_SERVER` / `MAIL_PORT` | 郵件可選；預設 from＝username、`smtp.gmail.com:465` |
 | `ESV_API_KEY` / `API_BIBLE_API_KEY` | 只給 `daily-texts backfill` 補經文快取。每日發布設 `BIBLE_OFFLINE=true`，不使用 |
-| `FB_PAGE_ID` | 粉專的 Page id（數字）。用 Page token 呼叫 `GET https://graph.facebook.com/v27.0/me?fields=id,name`，回傳的 `id` 就是它。網址 `profile.php?id=61597144709713` 裡的數字可能相同，仍以這個呼叫為準。不要提交到 git |
-| `FB_PAGE_TOKEN` | Page access token，權限要有 `pages_manage_posts` 與 `pages_read_engagement`（若 App 還要求 `pages_show_list`，一併勾）。不要提交到 git。過期時 workflow 會失敗並在 log 寫明要換這一個 secret，GitHub 會寄失敗信 |
+| `FB_PAGE_TOKEN` | 長期 Page access token，權限要有 `pages_manage_posts` 與 `pages_read_engagement`（若 App 還要求 `pages_show_list`，一併勾）。Secret。不要提交到 git。過期時 workflow 會失敗並在 log 寫明要換這一個 secret，GitHub 會寄失敗信 |
+| `FB_PAGE_ID` | 粉專 id，可放 Secret 或 Variable。不設時用 `61597144709713`（`profile.php?id=61597144709713`）。乾跑會用 `GET /me?fields=id,name` 核對 token 是不是這個粉專 |
 
 Repository variable（Settings → Secrets and variables → Actions → Variables，不是 Secret）：
 
 | Variable | 用途 |
 |----------|------|
-| `FB_AUTOPOST_ENABLED` | 只有值剛好是 `true` 才會呼叫 Graph API。未設定或任何其他值，排程直接成功結束、不發文。先做 dry run 再打開 |
+| `FB_AUTOPOST_ENABLED` | 只有值剛好是 `true` 才會發文。未設定時排程不發文。乾跑仍用 `GET /me` 檢查 token，不發文 |
 
 `OPENAI_API_KEY` 與 `ANTHROPIC_API_KEY` 不再給每日發布使用。本機 `draft-en-prayers` 仍會讀這兩個環境變數。未設定郵件 Secrets 時，Watchdog 只讓 workflow 失敗（可搭配 GitHub 失敗通知）。
 
@@ -148,7 +148,7 @@ git push origin master
 
 Caption 是中文：日期、兩節出處、一句「今天的舊約與新約箴言。」、當日頁面（`?utm_source=facebook&utm_medium=social&utm_campaign=daily_post`）、和合本與 © Evangelische Brüder-Unität – Herrnhuter Brüdergemeine，以及一個 hashtag `#摩拉維亞每日箴言`。經文在圖上，不重複進文案。
 
-乾跑（不呼叫 API）：Actions → Facebook Auto-post → Run workflow，`dry_run` 維持預設 true。產物裡有 PNG 和 caption。
+乾跑：Actions → Facebook Auto-post → Run workflow，`dry_run` 維持預設 true。它會打唯讀的 `GET /me?fields=id,name`，確認 token 屬於這個粉專、還沒過期；若 Facebook 允許，再打 `debug_token` 印出到期時間（`expires_at` 為 0 表示長期 token 不過期）。不會發文。產物裡有 PNG、caption，以及 token 檢查結果。Token 沒設、過期、或不是這個粉專，workflow 會失敗。
 
 打開自動發文：確認 master 已包含 2026 年 12 月經課修正（pull request #29，`cursor/december-2026-lectionary-1312`）之後，把 variable `FB_AUTOPOST_ENABLED` 設成 `true`，再手動跑一次並把 `dry_run` 改成 false。在那之前不要打開。這條分支不改經課資料。
 

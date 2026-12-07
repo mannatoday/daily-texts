@@ -15,6 +15,7 @@ from daily_texts.infrastructure.images.facebook import (
     caption_for,
     load_state,
     plan_posts,
+    resolve_page_id,
     save_state,
     scheduled_at,
     taipei_now,
@@ -177,7 +178,11 @@ def run_facebook(
     plan_only: bool = False,
     graph: PageGraph | None = None,
 ) -> list[dict]:
-    """Plan, and unless plan_only, render cards. Post only when dry_run is false."""
+    """Plan, and unless plan_only, render cards. Post only when dry_run is false.
+
+    A dry run still calls GET /me and, when Facebook allows it, debug_token.
+    Those calls do not publish.
+    """
     current = taipei_now(now)
     today = current.date()
     days = candidate_days(today, ahead, current)
@@ -186,12 +191,13 @@ def run_facebook(
     existing: dict[str, bool] = {}
     client = graph
     owns = False
-    if not dry_run:
-        if client is None:
-            client = PageGraph(page_id, token)
-            owns = True
-        try:
-            client.check_token()
+    if client is None:
+        client = PageGraph(resolve_page_id(page_id), token)
+        owns = True
+    token_check: dict = {}
+    try:
+        token_check = client.check_token()
+        if not dry_run:
             remote = client.list_messages()
             posts = state.get("posts") or {}
             for day in days:
@@ -199,56 +205,49 @@ def run_facebook(
                 post_id = str(entry.get("post_id") or "") if isinstance(entry, dict) else ""
                 if post_id:
                     existing[day.isoformat()] = client.post_exists(post_id)
-        finally:
-            if owns and plan_only:
-                client.close()
-                client = None
-    planned = plan_posts(days, state, remote, current, existing=existing or None)
-    if not dry_run:
-        _adopt_remote(state, planned)
-        save_state(state_path, state)
-    artifact_dir.mkdir(parents=True, exist_ok=True)
-    summary = [_plan_row(item) for item in planned]
-    will_render = _needs_render(summary, dry_run)
-    if plan_only or not will_render:
-        if owns and client is not None:
-            client.close()
-        _write_plan(artifact_dir, summary, render=will_render)
-        return summary
-
-    scratch = artifact_dir / "scratch"
-    with CardRenderer() as renderer:
-        for item in planned:
-            page = _page_for_schedule(site_dir, item.day, scratch)
-            payload = read_payload_file(page)
-            caption = caption_for(payload)
-            _write_text(artifact_dir / f"{item.day.isoformat()}-caption.txt", caption)
-            if item.action != "schedule" and not dry_run:
-                continue
-            png, _meta = renderer.render(page, width=CARD_WIDTH, height=CARD_HEIGHT)
-            _write_bytes(artifact_dir / f"{item.day.isoformat()}.png", png)
-            if dry_run or item.action != "schedule":
-                continue
-            if client is None:
-                raise RuntimeError("Facebook client is missing")
-            when = scheduled_at(item.day, current)
-            if when is None:
-                continue
-            body = client.schedule_photo(png, caption, when)
-            state.setdefault("posts", {})[item.day.isoformat()] = {
-                "post_id": str(body.get("post_id") or body.get("id") or ""),
-                "photo_id": str(body.get("id") or ""),
-                "scheduled_publish_time": when.isoformat(),
-            }
+        planned = plan_posts(days, state, remote, current, existing=existing or None)
+        if not dry_run:
+            _adopt_remote(state, planned)
             save_state(state_path, state)
-            for row in summary:
-                if row["date"] == item.day.isoformat():
-                    row["action"] = "scheduled"
-                    row["post_id"] = state["posts"][item.day.isoformat()]["post_id"]
-    if owns and client is not None:
-        client.close()
-    _write_plan(artifact_dir, summary, render=True)
-    return summary
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        summary = [_plan_row(item) for item in planned]
+        will_render = _needs_render(summary, dry_run)
+        if plan_only or not will_render:
+            _write_plan(artifact_dir, summary, render=will_render, token_check=token_check)
+            return summary
+
+        scratch = artifact_dir / "scratch"
+        with CardRenderer() as renderer:
+            for item in planned:
+                page = _page_for_schedule(site_dir, item.day, scratch)
+                payload = read_payload_file(page)
+                caption = caption_for(payload)
+                _write_text(artifact_dir / f"{item.day.isoformat()}-caption.txt", caption)
+                if item.action != "schedule" and not dry_run:
+                    continue
+                png, _meta = renderer.render(page, width=CARD_WIDTH, height=CARD_HEIGHT)
+                _write_bytes(artifact_dir / f"{item.day.isoformat()}.png", png)
+                if dry_run or item.action != "schedule":
+                    continue
+                when = scheduled_at(item.day, current)
+                if when is None:
+                    continue
+                body = client.schedule_photo(png, caption, when)
+                state.setdefault("posts", {})[item.day.isoformat()] = {
+                    "post_id": str(body.get("post_id") or body.get("id") or ""),
+                    "photo_id": str(body.get("id") or ""),
+                    "scheduled_publish_time": when.isoformat(),
+                }
+                save_state(state_path, state)
+                for row in summary:
+                    if row["date"] == item.day.isoformat():
+                        row["action"] = "scheduled"
+                        row["post_id"] = state["posts"][item.day.isoformat()]["post_id"]
+        _write_plan(artifact_dir, summary, render=True, token_check=token_check)
+        return summary
+    finally:
+        if owns:
+            client.close()
 
 
 def _needs_render(summary: list[dict], dry_run: bool) -> bool:
@@ -281,8 +280,14 @@ def _plan_row(item: PlannedPost) -> dict:
     }
 
 
-def _write_plan(dest: Path, summary: list[dict], *, render: bool) -> None:
-    payload = {"render": render, "posts": summary}
+def _write_plan(
+    dest: Path,
+    summary: list[dict],
+    *,
+    render: bool,
+    token_check: dict | None = None,
+) -> None:
+    payload = {"render": render, "posts": summary, "token": token_check or {}}
     _write_text(dest / "plan.json", json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
 

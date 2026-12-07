@@ -12,7 +12,7 @@
 ### Added
 
 - 每日圖卡與 Open Graph 圖：發布時用瀏覽器同一支 `share-card.js` 畫 1080×1350 圖卡，以及 1200×630 的當日預覽圖。日期頁與 `today.html` 的 `og:image`／`twitter:image` 指向該日的圖。首頁等其餘頁面仍用 `og.png`。
-- Facebook 粉專排程（預設關閉）：`facebook-autopost.yml` 以 Graph API `POST /{page-id}/photos` 排到台灣時間 06:00。要 secrets `FB_PAGE_ID`、`FB_PAGE_TOKEN`，以及 variable `FB_AUTOPOST_ENABLED=true`。`workflow_dispatch` 的 `dry_run` 預設 true，只留下圖卡與 caption。2026 年 12 月經課修正（#29）已在 master；確認 dry run 之前不要打開自動發文。
+- Facebook 粉專排程（預設關閉）：`facebook-autopost.yml` 以 Graph API `POST /{page-id}/photos` 排到台灣時間 06:00。Secret `FB_PAGE_TOKEN` 是長期 Page token。`FB_PAGE_ID` 可放 secret 或 variable，不設時用 `61597144709713`。Variable `FB_AUTOPOST_ENABLED=true` 才發文。乾跑仍打 `GET /me` 與可用的 `debug_token` 檢查 token，但不發文。2026 年 12 月經課修正（#29）已在 master；確認 dry run 之前不要打開自動發文。
 - 分享圖卡：分享鈕開一個面板，可分享連結、複製文字，或在瀏覽器裡畫一張圖。圖卡預設 1080×1350（另有 9:16），淺色或深色，內容可選舊約、舊約加新約，或再加上短禱文。預設用公有領域譯本（和合本、KJV）；改用目前的譯本時，有版權的譯本只放節錄並附版權行。手機可把圖片交給系統分享，桌機則下載 PNG。
 - 靜態站使用次數：完成當天、存下默想、匯出備份、打開日曆會送出不含內容的計數。網址加上 `?notrack=1` 後，這台裝置不再載入 Google Analytics；`?notrack=0` 恢復。
 - 靜態站中英分頁：中文留在既有網址，英文在 `/en/`。每頁有該語言的 `<html lang>`、標題、描述與經文正文，以及 canonical 與 hreflang（`zh-Hant`、`en`、`x-default`）。`today.html` 的 canonical 指向當日日期頁，不進 sitemap。

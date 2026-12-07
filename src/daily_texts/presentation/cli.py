@@ -99,12 +99,12 @@ def main(argv: list[str] | None = None) -> None:
 
     facebook = sub.add_parser(
         "facebook",
-        help="Schedule daily cards on the Facebook Page (off unless FB_AUTOPOST_ENABLED=true)",
+        help="Schedule Page cards. Publishing stays off unless FB_AUTOPOST_ENABLED=true",
     )
     facebook.add_argument(
         "--dry-run",
         action="store_true",
-        help="Write the card and caption only. Do not call the Graph API.",
+        help="Check the Page token, write the card and caption, and do not publish.",
     )
     facebook.add_argument(
         "--plan-only",
@@ -256,17 +256,18 @@ def _cmd_images(args: argparse.Namespace) -> None:
 
 
 def _cmd_facebook(args: argparse.Namespace) -> None:
+    import json
     import os
     from pathlib import Path
 
-    from daily_texts.infrastructure.images.facebook import GraphError
+    from daily_texts.infrastructure.images.facebook import GraphError, format_token_check
     from daily_texts.infrastructure.images.job import run_facebook
 
     if not args.dry_run and os.environ.get("FB_AUTOPOST_ENABLED") != "true":
         message = (
-            "Refusing to call the Facebook Graph API. "
+            "Refusing to publish to Facebook. "
             "Set the repository variable FB_AUTOPOST_ENABLED to true. "
-            "Until then, run this workflow with dry_run left on (the default)."
+            "A dry run still checks the Page token with GET /me and does not publish."
         )
         print(f"::error::{message}")
         raise SystemExit(1)
@@ -297,6 +298,12 @@ def _cmd_facebook(args: argparse.Namespace) -> None:
         )
     if not rows:
         print("No 06:00 Asia/Taipei slot is still inside the scheduling window.")
+    plan_path = artifact / "plan.json"
+    if plan_path.is_file():
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        token_summary = plan.get("token") or {}
+        if token_summary:
+            print(format_token_check(token_summary))
     print(f"render={str(render).lower()}")
     output = os.environ.get("GITHUB_OUTPUT")
     if output:

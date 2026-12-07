@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from daily_texts.infrastructure.images.facebook import (
+    DEFAULT_PAGE_ID,
     HASHTAG,
     LOSUNGEN_CREDIT,
     SHORT_LINE,
@@ -15,12 +16,14 @@ from daily_texts.infrastructure.images.facebook import (
     PageGraph,
     candidate_days,
     caption_for,
+    format_token_check,
+    inspect_debug_data,
     load_state,
     message_has_day,
     plan_posts,
     redact_token,
+    resolve_page_id,
     scheduled_at,
-    taipei_now,
 )
 from daily_texts.infrastructure.images.job import run_facebook
 from daily_texts.infrastructure.images.paths import rewrite_og_tags
@@ -206,21 +209,95 @@ def test_schedule_photo_is_unpublished() -> None:
     assert utc.day == 7
 
 
-def test_dry_run_plan_does_not_need_a_token(tmp_path: Path) -> None:
-    now = datetime(2026, 12, 8, 1, 0, tzinfo=TAIPEI)
-    rows = run_facebook(
-        site_dir=tmp_path / "site",
-        state_path=tmp_path / "fb_schedule.json",
-        artifact_dir=tmp_path / "out",
-        ahead=1,
-        dry_run=True,
+def _token_handler(page_id: str = DEFAULT_PAGE_ID, debug: dict | None = None):
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(f"{request.method} {request.url.path}")
+        if request.url.path.endswith("/me"):
+            return httpx.Response(200, json={"id": page_id, "name": "Daily Texts"})
+        if request.url.path.endswith("/debug_token"):
+            if debug is None:
+                return httpx.Response(
+                    400,
+                    json={"error": {"message": "app token required", "code": 100}},
+                )
+            return httpx.Response(200, json={"data": debug})
+        if request.method == "POST":
+            return httpx.Response(500, json={"error": {"message": "posted", "code": 1}})
+        return httpx.Response(200, json={"data": []})
+
+    return calls, handler
+
+
+def test_unset_page_id_uses_the_known_page() -> None:
+    assert resolve_page_id("") == DEFAULT_PAGE_ID
+    assert resolve_page_id(None) == "61597144709713"
+    assert resolve_page_id(" 42 ") == "42"
+    graph = PageGraph("", "token")
+    assert graph.page_id == DEFAULT_PAGE_ID
+    graph.close()
+
+
+def test_debug_token_expiry_and_never_expires() -> None:
+    now = datetime(2026, 12, 7, 3, 0, tzinfo=TAIPEI)
+    open_ended = inspect_debug_data(
+        {
+            "is_valid": True,
+            "expires_at": 0,
+            "data_access_expires_at": 0,
+            "scopes": ["pages_manage_posts", "pages_read_engagement"],
+        },
         now=now,
-        plan_only=True,
     )
+    assert open_ended["expires_label"] == "does not expire"
+    expired = int(datetime(2026, 1, 1, tzinfo=TAIPEI).timestamp())
+    try:
+        inspect_debug_data({"is_valid": True, "expires_at": expired}, now=now)
+    except GraphError as exc:
+        assert exc.token
+        assert "FB_PAGE_TOKEN" in str(exc)
+    else:
+        raise AssertionError("expected an expired token to fail")
+
+
+def test_dry_run_checks_the_token_and_does_not_post(tmp_path: Path) -> None:
+    calls, handler = _token_handler(
+        debug={
+            "is_valid": True,
+            "expires_at": 0,
+            "data_access_expires_at": 0,
+            "scopes": ["pages_manage_posts", "pages_read_engagement"],
+        }
+    )
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    graph = PageGraph("", "secret-token", client=client)
+    now = datetime(2026, 12, 8, 1, 0, tzinfo=TAIPEI)
+    try:
+        rows = run_facebook(
+            site_dir=tmp_path / "site",
+            state_path=tmp_path / "fb_schedule.json",
+            artifact_dir=tmp_path / "out",
+            ahead=1,
+            dry_run=True,
+            now=now,
+            plan_only=True,
+            graph=graph,
+        )
+    finally:
+        graph.close()
     assert rows[0]["action"] == "schedule"
+    assert any(call.endswith("/me") for call in calls)
+    assert any(call.endswith("/debug_token") for call in calls)
+    assert not any(call.endswith("/photos") for call in calls)
     plan = json.loads((tmp_path / "out" / "plan.json").read_text(encoding="utf-8"))
     assert plan["render"] is True
-    assert taipei_now(now).hour == 1
+    assert plan["token"]["id"] == DEFAULT_PAGE_ID
+    assert plan["token"]["expires_label"] == "does not expire"
+    line = format_token_check(plan["token"])
+    assert "Daily Texts" in line
+    assert "secret-token" not in line
+    assert "does not expire" in line
 
 
 def test_rewrite_og_tags_keeps_the_description_as_alt() -> None:

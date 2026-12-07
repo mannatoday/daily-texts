@@ -1,7 +1,8 @@
 # Schedule the daily share card on the Facebook Page.
 # Posting is off until the repository variable FB_AUTOPOST_ENABLED is the
-# string true. workflow_dispatch defaults to dry_run, which writes the card
-# and caption as artifacts and does not call the Graph API.
+# string true. workflow_dispatch defaults to dry_run: it checks the Page
+# token with GET /me (and debug_token when Facebook allows it), writes the
+# card and caption as artifacts, and does not publish.
 #
 # Schedule (UTC → Asia/Taipei), half an hour after Daily Publish's crons:
 #   30 19 * * *  → 03:30 Taiwan
@@ -20,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render the card and caption only. Does not call Facebook."
+        description: "Check the Page token, render the card and caption, and do not publish."
         type: boolean
         default: true
       ahead:
@@ -46,7 +47,8 @@ jobs:
       PUBLISHERS: static_site
       FORMATS: html
       INCLUDE_SOURCE_LINK: "false"
-      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      # Secret or variable. Empty uses profile.php?id=61597144709713.
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID || vars.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       FB_AUTOPOST_ENABLED: ${{ vars.FB_AUTOPOST_ENABLED }}
 
@@ -73,7 +75,7 @@ jobs:
         run: |
           if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Dry run: render the card and caption, do not call Facebook."
+            echo "Dry run: GET /me and debug_token, render the card, do not publish."
             exit 0
           fi
           if [ "${FB_AUTOPOST_ENABLED}" = "true" ]; then

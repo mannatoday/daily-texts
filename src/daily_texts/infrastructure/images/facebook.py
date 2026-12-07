@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -17,6 +17,10 @@ import httpx
 from daily_texts.infrastructure.images.paths import CARD_VERSION, read_payload_file
 
 GRAPH_VERSION = "v27.0"
+# The Page at https://www.facebook.com/profile.php?id=61597144709713.
+# Used when FB_PAGE_ID is unset. The token is never given a default.
+DEFAULT_PAGE_ID = "61597144709713"
+REQUIRED_SCOPES = ("pages_manage_posts", "pages_read_engagement")
 TAIPEI = ZoneInfo("Asia/Taipei")
 SCHEDULE_HOUR = 6
 MIN_LEAD = timedelta(minutes=15)
@@ -45,6 +49,115 @@ class PlannedPost:
     when: datetime
     action: str  # schedule | skip-state | skip-remote
     post_id: str = ""
+
+
+def resolve_page_id(value: str | None) -> str:
+    """Page id from a secret or variable, or the known Page when that is empty."""
+    text = (value or "").strip()
+    return text or DEFAULT_PAGE_ID
+
+
+def _unix(value: object) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
+
+def _expiry_label(timestamp: int | None) -> str:
+    if timestamp is None:
+        return "not reported"
+    if timestamp == 0:
+        return "does not expire"
+    moment = datetime.fromtimestamp(timestamp, tz=UTC)
+    return moment.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def _scope_names(data: dict) -> list[str]:
+    names: list[str] = []
+    scopes = data.get("scopes")
+    if isinstance(scopes, list):
+        names.extend(str(item) for item in scopes if isinstance(item, str))
+    granular = data.get("granular_scopes")
+    if isinstance(granular, list):
+        for item in granular:
+            if isinstance(item, dict) and item.get("scope"):
+                names.append(str(item["scope"]))
+            elif isinstance(item, str):
+                names.append(item)
+    return names
+
+
+def inspect_debug_data(data: dict, *, now: datetime) -> dict:
+    """Public expiry summary from a debug_token `data` object.
+
+    Raises when the token is invalid, already expired, or missing the Page
+    posting permissions. `expires_at` of 0 means a long-lived token.
+    """
+    nested = data.get("error")
+    if data.get("is_valid") is False or (
+        isinstance(nested, dict) and is_token_error(
+            {
+                "code": nested.get("code") if isinstance(nested.get("code"), int) else None,
+                "message": nested.get("message"),
+                "type": nested.get("type"),
+            }
+        )
+    ):
+        detail = ""
+        if isinstance(nested, dict):
+            detail = str(nested.get("message") or "")
+        raise GraphError(
+            token_failure_message({"message": detail or "debug_token says the token is not valid"}),
+            token=True,
+        )
+    now_ts = int(now.timestamp())
+    expires = _unix(data.get("expires_at"))
+    access = _unix(data.get("data_access_expires_at"))
+    if expires is not None and expires > 0 and expires <= now_ts:
+        raise GraphError(
+            "Facebook Page token is expired. "
+            f"debug_token expires_at is {_expiry_label(expires)}. "
+            "Create a new long-lived Page access token and update the secret FB_PAGE_TOKEN.",
+            token=True,
+        )
+    if access is not None and access > 0 and access <= now_ts:
+        raise GraphError(
+            "Facebook Page token data access has expired. "
+            f"debug_token data_access_expires_at is {_expiry_label(access)}. "
+            "Create a new long-lived Page access token and update the secret FB_PAGE_TOKEN.",
+            token=True,
+        )
+    scopes = _scope_names(data)
+    if scopes:
+        missing = [scope for scope in REQUIRED_SCOPES if scope not in scopes]
+        if missing:
+            raise GraphError(
+                "Facebook Page token is missing "
+                + ", ".join(missing)
+                + ". Create a new Page token with pages_manage_posts and "
+                "pages_read_engagement, then update the secret FB_PAGE_TOKEN.",
+                token=True,
+            )
+    return {
+        "expires_at": expires,
+        "expires_label": _expiry_label(expires),
+        "data_access_expires_at": access,
+        "data_access_label": _expiry_label(access),
+    }
+
+
+def format_token_check(summary: dict) -> str:
+    """One log line. Never includes the token."""
+    name = str(summary.get("name") or "the Page")
+    page_id = str(summary.get("id") or "")
+    if summary.get("debug_token") == "ok":
+        expiry = (
+            f"token {summary.get('expires_label')}; "
+            f"data access {summary.get('data_access_label')}"
+        )
+    else:
+        expiry = "debug_token expiry was not available"
+    return f"Facebook token OK for {name} ({page_id}). {expiry}."
 
 
 def taipei_now(now: datetime | None = None) -> datetime:
@@ -217,7 +330,7 @@ def _error_from(response: httpx.Response, token: str) -> GraphError:
 
 class PageGraph:
     def __init__(self, page_id: str, token: str, client: httpx.Client | None = None) -> None:
-        self.page_id = page_id.strip()
+        self.page_id = resolve_page_id(page_id)
         self._token = token.strip()
         self._client = client or httpx.Client(timeout=60.0)
         self._owns_client = client is None
@@ -233,11 +346,16 @@ class PageGraph:
         if response.status_code >= 400:
             raise _error_from(response, self._token)
 
-    def check_token(self) -> str:
-        if not self.page_id or not self._token:
+    def check_token(self) -> dict:
+        """Read-only check: GET /me, then debug_token expiry when Facebook allows it.
+
+        Does not create or publish a post. A missing or rejected token raises
+        GraphError so the workflow fails and GitHub emails the owner.
+        """
+        if not self._token:
             raise GraphError(
-                "FB_PAGE_ID and FB_PAGE_TOKEN must both be set before posting. "
-                "They are Actions secrets. Do not commit them.",
+                "FB_PAGE_TOKEN is not set. Add the long-lived Page access token "
+                "as the Actions secret FB_PAGE_TOKEN. Do not commit it.",
                 token=True,
             )
         response = self._client.get(
@@ -248,12 +366,48 @@ class PageGraph:
         data = response.json()
         got = str(data.get("id") or "")
         name = str(data.get("name") or "")
-        if got and got != self.page_id:
+        if not got:
             raise GraphError(
-                f"FB_PAGE_TOKEN belongs to id {got} ({name}), but FB_PAGE_ID is {self.page_id}. "
-                "Set FB_PAGE_ID to the id from GET /me with that Page token.",
+                "GET /me did not return a Page id. "
+                "FB_PAGE_TOKEN must be a Page access token, not a user token.",
+                token=True,
             )
-        return name
+        if got != self.page_id:
+            raise GraphError(
+                f"FB_PAGE_TOKEN belongs to id {got} ({name}), but the Page id is {self.page_id}. "
+                "Set the secret or variable FB_PAGE_ID to the id from GET /me, "
+                f"or leave it unset to use {DEFAULT_PAGE_ID}.",
+                token=True,
+            )
+        summary: dict = {
+            "id": got,
+            "name": name,
+            "debug_token": "unavailable",
+            "expires_label": "not reported",
+            "data_access_label": "not reported",
+        }
+        debug = self._read_debug_token()
+        if debug is not None:
+            summary.update(debug)
+            summary["debug_token"] = "ok"
+        return summary
+
+    def _read_debug_token(self) -> dict | None:
+        """Expiry from debug_token. None when that call needs an app token."""
+        response = self._client.get(
+            self._url("debug_token"),
+            params={"input_token": self._token, "access_token": self._token},
+        )
+        if response.status_code >= 400:
+            err = parse_error(response, self._token)
+            if is_token_error(err):
+                raise _error_from(response, self._token)
+            return None
+        body = response.json()
+        data = body.get("data") if isinstance(body, dict) else None
+        if not isinstance(data, dict):
+            return None
+        return inspect_debug_data(data, now=datetime.now(UTC))
 
     def list_messages(self) -> list[tuple[str, str]]:
         found: list[tuple[str, str]] = []
