@@ -28,6 +28,14 @@ on:
         description: "How many 06:00 Asia/Taipei mornings to cover"
         type: string
         default: "3"
+      date:
+        description: "YYYY-MM-DD to publish now. Used only when publish_now is true."
+        type: string
+        default: ""
+      publish_now:
+        description: "Publish that date immediately instead of scheduling the next mornings."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -59,16 +67,31 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             DRY="${{ inputs.dry_run }}"
             AHEAD="${{ inputs.ahead }}"
+            DATE="${{ inputs.date }}"
+            NOW="${{ inputs.publish_now }}"
           else
             DRY="false"
             AHEAD="3"
+            DATE=""
+            NOW="false"
           fi
           case "$AHEAD" in
             ''|*[!0-9]*) AHEAD="3" ;;
           esac
+          if [ "$NOW" = "true" ]; then
+            case "$DATE" in
+              [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+              *)
+                echo "::error::publish_now requires date YYYY-MM-DD."
+                exit 1
+                ;;
+            esac
+          fi
           echo "dry_run=${DRY}" >> "$GITHUB_OUTPUT"
           echo "ahead=${AHEAD}" >> "$GITHUB_OUTPUT"
-          echo "dry_run=${DRY} ahead=${AHEAD} enabled=${FB_AUTOPOST_ENABLED:-<unset>}"
+          echo "date=${DATE}" >> "$GITHUB_OUTPUT"
+          echo "publish_now=${NOW}" >> "$GITHUB_OUTPUT"
+          echo "dry_run=${DRY} ahead=${AHEAD} publish_now=${NOW} date=${DATE:-<unset>} enabled=${FB_AUTOPOST_ENABLED:-<unset>}"
 
       - name: Skip while auto-posting is off
         id: gate
@@ -105,7 +128,7 @@ jobs:
 
       - name: Plan posts
         id: plan
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.mode.outputs.publish_now != 'true'
         run: |
           args=(--plan-only --ahead "${{ steps.mode.outputs.ahead }}" --artifact-dir output/facebook)
           if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
@@ -114,11 +137,20 @@ jobs:
           daily-texts facebook "${args[@]}"
 
       - name: Install card fonts and browser
-        if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
+        if: steps.gate.outputs.run == 'true' && (steps.plan.outputs.render == 'true' || steps.mode.outputs.publish_now == 'true')
         run: |
           bash scripts/setup-card-fonts.sh
           pip install -e ".[images]"
           python -m playwright install --with-deps chromium
+
+      - name: Publish one day now
+        if: steps.gate.outputs.run == 'true' && steps.mode.outputs.publish_now == 'true'
+        run: |
+          args=(--publish-now --date "${{ steps.mode.outputs.date }}" --artifact-dir output/facebook)
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          daily-texts facebook "${args[@]}"
 
       - name: Render card and schedule
         if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
@@ -130,7 +162,7 @@ jobs:
           daily-texts facebook "${args[@]}"
 
       - name: Upload card and caption
-        if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
+        if: steps.gate.outputs.run == 'true' && (steps.plan.outputs.render == 'true' || steps.mode.outputs.publish_now == 'true')
         uses: actions/upload-artifact@v4
         with:
           name: facebook-daily-card

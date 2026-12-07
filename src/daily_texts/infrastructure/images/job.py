@@ -14,6 +14,7 @@ from daily_texts.infrastructure.images.facebook import (
     candidate_days,
     caption_for,
     load_state,
+    matching_post_id,
     plan_posts,
     resolve_page_id,
     save_state,
@@ -163,6 +164,66 @@ def _page_for_schedule(site_dir: Path, day: date, scratch: Path) -> Path:
     if live.is_file():
         return live
     return materialize_page(day, scratch / day.isoformat())
+
+
+def publish_facebook_now(
+    *,
+    site_dir: Path,
+    artifact_dir: Path,
+    day: date,
+    dry_run: bool = True,
+    page_id: str = "",
+    token: str = "",
+    graph: PageGraph | None = None,
+    png_loader=None,
+) -> list[dict]:
+    """Publish one day's card immediately. No scheduled_publish_time.
+
+    A dry run checks the token and writes the card and caption, and does not
+    list or publish. A real run looks at scheduled posts, published posts,
+    and the feed fallback, and skips when that date is already there.
+    """
+    client = graph
+    owns = False
+    if client is None:
+        client = PageGraph(resolve_page_id(page_id), token)
+        owns = True
+    try:
+        token_check = client.check_token()
+        existing = ""
+        if not dry_run:
+            existing = matching_post_id(client.list_messages(), day)
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        if existing:
+            print(
+                f"Skip {day.isoformat()}: Facebook already has this day "
+                f"(post {existing})."
+            )
+            summary = [{"date": day.isoformat(), "action": "skip-remote", "post_id": existing}]
+            _write_plan(artifact_dir, summary, render=False, token_check=token_check)
+            return summary
+        page = _page_for_schedule(site_dir, day, artifact_dir / "scratch")
+        caption = caption_for(read_payload_file(page))
+        _write_text(artifact_dir / f"{day.isoformat()}-caption.txt", caption)
+        if png_loader is None:
+            with CardRenderer() as renderer:
+                png, _meta = renderer.render(page, width=CARD_WIDTH, height=CARD_HEIGHT)
+        else:
+            png = png_loader(page)
+        _write_bytes(artifact_dir / f"{day.isoformat()}.png", png)
+        if dry_run:
+            summary = [{"date": day.isoformat(), "action": "publish", "post_id": ""}]
+            _write_plan(artifact_dir, summary, render=True, token_check=token_check)
+            return summary
+        body = client.publish_photo(png, caption)
+        post_id = str(body.get("post_id") or body.get("id") or "")
+        print(f"Published {day.isoformat()} now (post {post_id}).")
+        summary = [{"date": day.isoformat(), "action": "published", "post_id": post_id}]
+        _write_plan(artifact_dir, summary, render=True, token_check=token_check)
+        return summary
+    finally:
+        if owns:
+            client.close()
 
 
 def run_facebook(

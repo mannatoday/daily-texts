@@ -112,6 +112,17 @@ def main(argv: list[str] | None = None) -> None:
         help="Decide which days need a post and write plan.json. Do not render.",
     )
     facebook.add_argument("--ahead", type=int, default=3, help="How many 06:00 mornings to cover")
+    facebook.add_argument(
+        "--date",
+        type=_parse_date,
+        default=None,
+        help="Day to publish now, YYYY-MM-DD. Requires --publish-now.",
+    )
+    facebook.add_argument(
+        "--publish-now",
+        action="store_true",
+        help="Publish --date immediately. Does not set scheduled_publish_time.",
+    )
     facebook.add_argument("--site", type=str, default=None)
     facebook.add_argument("--state", type=str, default=None, help="Schedule state JSON")
     facebook.add_argument("--artifact-dir", type=str, default=None)
@@ -261,7 +272,14 @@ def _cmd_facebook(args: argparse.Namespace) -> None:
     from pathlib import Path
 
     from daily_texts.infrastructure.images.facebook import GraphError, format_token_check
-    from daily_texts.infrastructure.images.job import run_facebook
+    from daily_texts.infrastructure.images.job import publish_facebook_now, run_facebook
+
+    if args.publish_now and args.date is None:
+        print("::error::--publish-now requires --date YYYY-MM-DD")
+        raise SystemExit(1)
+    if args.date is not None and not args.publish_now:
+        print("::error::--date is only used with --publish-now")
+        raise SystemExit(1)
 
     if not args.dry_run and os.environ.get("FB_AUTOPOST_ENABLED") != "true":
         message = (
@@ -275,27 +293,41 @@ def _cmd_facebook(args: argparse.Namespace) -> None:
     site = Path(args.site) if args.site else Settings().site_dir
     state = Path(args.state) if args.state else Path("data/fb_schedule.json")
     artifact = Path(args.artifact_dir) if args.artifact_dir else Path("output/facebook")
+    page_id = os.environ.get("FB_PAGE_ID", "")
+    token = os.environ.get("FB_PAGE_TOKEN", "")
     try:
-        rows = run_facebook(
-            site_dir=site,
-            state_path=state,
-            artifact_dir=artifact,
-            ahead=args.ahead,
-            dry_run=args.dry_run,
-            page_id=os.environ.get("FB_PAGE_ID", ""),
-            token=os.environ.get("FB_PAGE_TOKEN", ""),
-            plan_only=args.plan_only,
-        )
+        if args.publish_now:
+            rows = publish_facebook_now(
+                site_dir=site,
+                artifact_dir=artifact,
+                day=args.date,
+                dry_run=args.dry_run,
+                page_id=page_id,
+                token=token,
+            )
+        else:
+            rows = run_facebook(
+                site_dir=site,
+                state_path=state,
+                artifact_dir=artifact,
+                ahead=args.ahead,
+                dry_run=args.dry_run,
+                page_id=page_id,
+                token=token,
+                plan_only=args.plan_only,
+            )
     except GraphError as exc:
         print(f"::error::{exc}")
         raise SystemExit(1) from exc
 
-    render = bool(rows) and (args.dry_run or any(row["action"] == "schedule" for row in rows))
+    render = bool(rows) and (
+        args.dry_run or any(row["action"] in {"schedule", "publish"} for row in rows)
+    )
     for row in rows:
-        print(
-            f"{row['date']} {row['action']} at {row['scheduled_publish_time']}"
-            + (f" post_id={row['post_id']}" if row.get("post_id") else "")
-        )
+        when = row.get("scheduled_publish_time")
+        when_bit = f" at {when}" if when else ""
+        posted = f" post_id={row['post_id']}" if row.get("post_id") else ""
+        print(f"{row['date']} {row['action']}{when_bit}{posted}")
     if not rows:
         print("No 06:00 Asia/Taipei slot is still inside the scheduling window.")
     plan_path = artifact / "plan.json"

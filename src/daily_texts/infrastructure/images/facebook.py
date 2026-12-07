@@ -314,6 +314,14 @@ def message_has_day(message: str, day: date) -> bool:
     return f"/{day.isoformat()}.html" in (message or "")
 
 
+def matching_post_id(messages: list[tuple[str, str]], day: date) -> str:
+    """First scheduled or published post whose message is this date's page."""
+    for post_id, message in messages:
+        if message_has_day(message, day):
+            return post_id
+    return ""
+
+
 def load_state(path: Path) -> dict:
     if not path.is_file():
         return {"posts": {}}
@@ -530,6 +538,23 @@ class PageGraph:
         if is_missing_object(err):
             return False
         raise _error_from(response, self._token)
+
+    def publish_photo(self, png: bytes, caption: str) -> dict:
+        """Publish one photo now. No scheduled_publish_time."""
+        response = self._client.post(
+            self._url(f"{self.page_id}/photos"),
+            data={
+                "caption": caption,
+                "published": "true",
+                "access_token": self._token,
+            },
+            files={"source": ("daily-text.png", png, "image/png")},
+        )
+        self._raise_for_status(response)
+        body = response.json()
+        if not isinstance(body, dict) or not (body.get("post_id") or body.get("id")):
+            raise GraphError("Facebook accepted the upload but returned no post id.")
+        return body
 
     def schedule_photo(self, png: bytes, caption: str, when: datetime) -> dict:
         # published=false plus scheduled_publish_time. temporary=true cannot be scheduled.
