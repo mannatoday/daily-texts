@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from daily_texts.domain.models import LocalizedDailyText, LocalizedWatchword
-from daily_texts.infrastructure.publishers.static_site import StaticSitePublisher
+from daily_texts.infrastructure.publishers.static_site import StaticSitePublisher, featured_day
 
 
 def _sample(day: date) -> LocalizedDailyText:
@@ -30,6 +30,13 @@ def _sample(day: date) -> LocalizedDailyText:
         prayer_zh="阿們。",
         source_url="https://www.moravian.org/the-daily-texts/",
     )
+
+
+def test_featured_day_keeps_today_when_later_pages_exist() -> None:
+    days = [date(2026, 12, 31), date(2026, 12, 6), date(2026, 12, 1)]
+    assert featured_day(days, today=date(2026, 12, 6)) == date(2026, 12, 6)
+    assert featured_day([date(2026, 12, 31)], today=date(2026, 12, 6)) == date(2026, 12, 31)
+    assert featured_day([], today=date(2026, 12, 6)) is None
 
 
 def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:

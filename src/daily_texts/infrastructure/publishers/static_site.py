@@ -5,7 +5,8 @@ import hashlib
 import json
 import logging
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
 
@@ -38,6 +39,21 @@ from daily_texts.infrastructure.formatters.html import (
 logger = logging.getLogger(__name__)
 
 _DAY_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
+_SITE_TZ = ZoneInfo("Asia/Taipei")
+
+
+def featured_day(days: list[date], *, today: date | None = None) -> date | None:
+    """Newest published day that is not after today in Taipei.
+
+    Pages past today stay on the site. The home page and today.html stay on
+    the current day so a later December page does not become "today".
+    """
+    if not days:
+        return None
+    if today is None:
+        today = datetime.now(_SITE_TZ).date()
+    eligible = [day for day in days if day <= today]
+    return max(eligible) if eligible else max(days)
 # Public GitHub Pages base (project site). Used for sitemap.xml and robots.txt.
 _SITE_BASE_URL = "https://mannatoday.github.io/daily-texts"
 # Sized icons and the share card, copied from inputs/brand.
@@ -212,7 +228,7 @@ class StaticSitePublisher:
         if self._earliest_date is not None and content.date < self._earliest_date:
             self._remove_day_page(content.date)
             days = self._list_day_pages()
-            self._write_today_page(days[0] if days else None)
+            self._write_today_page(featured_day(days))
             self._write_index_and_archive(days)
             self._write_sitemap(days)
             self._write_robots_txt()
@@ -240,7 +256,7 @@ class StaticSitePublisher:
         day_path = self._site_dir / filename
 
         self._refresh_neighbor_nav(content.date, days)
-        self._write_today_page(days[0] if days else None)
+        self._write_today_page(featured_day(days))
         index_path = self._site_dir / "index.html"
         self._write_index_and_archive(days)
         self._write_sitemap(days)
@@ -378,10 +394,12 @@ class StaticSitePublisher:
         return pages[0], pages[1]
 
     def _write_index_and_archive(self, days: list[date]) -> None:
+        shown = featured_day(days)
+        home_days = [day for day in days if shown is None or day <= shown]
         self._write_pair(
             "index.html",
-            self._build_index(days, lang="zh"),
-            self._build_index(days, lang="en"),
+            self._build_index(home_days, lang="zh"),
+            self._build_index(home_days, lang="en"),
         )
         self._write_pair(
             "archive.html",

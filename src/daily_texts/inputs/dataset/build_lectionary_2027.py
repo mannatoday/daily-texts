@@ -1,31 +1,32 @@
-"""Align the weekday lectionary with moravian.org and fill 2027 Q1.
+"""Write the official December 2026 lectionary into the Q4 table.
 
-Checked against https://www.moravian.org/daily_texts/ on 2026-12-02.
+December 2026 study readings are not projected. December 1–5 are copied from
+the 2026 pages on https://www.moravian.org/daily_texts/. Those five portions
+are the same even-year sequence printed for December 1–3 and 5–6, 2022.
+Both Decembers have 27 days that are not Sundays, so the rest of the 2026
+study days take the next portions from that published 2022 sequence. Sundays
+use the Moravian Year B calendar in Lectionary-A-Final.pdf. December 6 on
+moravian.org matches that calendar.
 
-Sundays match the Moravian Revised Common Lectionary. Weekdays copied from
-the published site match through 2026-10-16. From 2026-10-17 the old generator
-moved a chapter a day and ran ahead, especially in the New Testament (Acts,
-while the official plan was still in John). Reformation Day and the Day of
-Repentance fell on weekdays; the American site kept the continuous reading
-on both, so those two days are put back on that reading.
-
-Days after 2026-12-02 are not on the site yet. They continue from the official
-Dec 2 assignment (Psalm 138:6-8, end of 1 Kings, John 20:10-23) at the same
-pace: one psalm portion a day so the psalter ends with the year, and narrative
-cuts of about a chapter. 2027 weekdays restart at Psalm 1, as 2026 did.
+October and November rows are left as they are. Running this file updates
+only 2026-12-01 through 2026-12-31 and does not rewrite the 2027 table.
 """
 from __future__ import annotations
 
+import calendar
 import csv
+from datetime import date
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 _DAYS_2027 = _HERE / "days_2027.csv"
 _OUT_2026 = _HERE / "lectionary_2026_q4.csv"
 _OUT_2027 = _HERE / "lectionary_2027_q1.csv"
-_FIELDS = ["date", "track", "psalm", "ot_reading", "nt_reading", "epistle", "plan_id"]
+_FIELDS = ["date", "track", "psalm", "ot_reading", "nt_reading", "epistle", "plan_id", "source"]
+_LECTIONARY_PDF = "https://www.moravian.org/wp-content/uploads/2025/12/Lectionary-A-Final.pdf"
 
 # date -> (psalm, ot, nt). Verified on moravian.org unless noted.
+# Not applied: October and November stay as they are in the CSV.
 _OFFICIAL: dict[str, tuple[str, str, str]] = {
     "2026-10-17": ("Psalm 119:25-32", "2 Samuel 8-9", "John 7:45-52"),
     "2026-10-19": ("Psalm 119:33-40", "2 Samuel 10-11", "John 8:1-11"),
@@ -127,7 +128,7 @@ def _read(path: Path) -> list[dict[str, str]]:
 
 def _write(path: Path, rows: list[dict[str, str]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=_FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(handle, fieldnames=_FIELDS, lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -237,51 +238,153 @@ def _festival_row(day_row: dict[str, str]) -> dict[str, str]:
     }
 
 
+def _daily_text_url(year: int, month: int, day: int) -> str:
+    when = date(year, month, day)
+    weekday = calendar.day_name[when.weekday()].lower()
+    month_name = calendar.month_name[month].lower()
+    return f"https://www.moravian.org/daily_texts/{weekday}-{month_name}-{day}-{year}/"
+
+
+# Even-year study portions, copied from the December 2022 daily text pages.
+# Keyed by the December 2022 day. Sundays that year are omitted.
+_STUDY_2022: dict[int, tuple[str, str, str]] = {
+    1: ("Psalm 138:1-5", "1 Kings 21:17-22:28", "John 19:38-20:9"),
+    2: ("Psalm 138:6-8", "1 Kings 22:29-53", "John 20:10-23"),
+    3: ("Psalm 139:1-6", "2 Kings 1:1-2:18", "John 20:24-31"),
+    5: ("Psalm 139:7-12", "2 Kings 2:19-3:27", "John 21:1-14"),
+    6: ("Psalm 139:13-16", "2 Kings 4:1-37", "John 21:15-25"),
+    7: ("Psalm 139:17-24", "2 Kings 4:38-5:14", "Acts 1:1-14"),
+    8: ("Psalm 140:1-5", "2 Kings 5:15-6:23", "Acts 1:15-26"),
+    9: ("Psalm 140:6-13", "2 Kings 6:24-7:20", "Acts 2:1-13"),
+    10: ("Psalm 141:1-4", "2 Kings 8", "Acts 2:14-28"),
+    12: ("Psalm 141:5-10", "2 Kings 9", "Acts 2:29-47"),
+    13: ("Psalm 142", "2 Kings 10", "Acts 3:1-10"),
+    14: ("Psalm 143:1-6", "2 Kings 11", "Acts 3:11-26"),
+    15: ("Psalm 143:7-12", "2 Kings 12,13", "Acts 4:1-12"),
+    16: ("Psalm 144:1-4", "2 Kings 14", "Acts 4:13-22"),
+    17: ("Psalm 144:5-8", "2 Kings 15", "Acts 4:23-37"),
+    19: ("Psalm 144:9-15", "2 Kings 16:1-17:6", "Acts 5:1-11"),
+    20: ("Psalm 145:1-7", "2 Kings 17:7-41", "Acts 5:12-16"),
+    21: ("Psalm 145:8-16", "2 Kings 18", "Acts 5:17-40"),
+    22: ("Psalm 145:17-21", "2 Kings 19:1-28", "Acts 5:41-6:7"),
+    23: ("Psalm 146", "2 Kings 19:29-20:21", "Acts 6:8-7:3"),
+    24: ("Psalm 147:1-6", "2 Kings 21:1-22:10", "Acts 7:4-16"),
+    26: ("Psalm 147:7-14", "2 Kings 22:11-23:20", "Acts 7:17-29"),
+    27: ("Psalm 147:15-20", "2 Kings 23:21-24:20", "Acts 7:30-43"),
+    28: ("Psalm 148:1-6", "2 Kings 25", "Acts 7:44-60"),
+    29: ("Psalm 148:7-14", "1 Chronicles 1:1-37", "Acts 8:1-8"),
+    30: ("Psalm 149", "1 Chronicles 1:38-2:17", "Acts 8:9-25"),
+    31: ("Psalm 150", "1 Chronicles 2:18-55", "Acts 8:26-40"),
+}
+
+# December 2026 non-Sunday -> the December 2022 day with the same study portion.
+# 2026-12-01..05 are also on the 2026 site and match this map.
+_STUDY_2026_FROM_2022: dict[int, int] = {
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 5,
+    5: 6,
+    7: 7,
+    8: 8,
+    9: 9,
+    10: 10,
+    11: 12,
+    12: 13,
+    14: 14,
+    15: 15,
+    16: 16,
+    17: 17,
+    18: 19,
+    19: 20,
+    21: 21,
+    22: 22,
+    23: 23,
+    24: 24,
+    25: 26,
+    26: 27,
+    28: 28,
+    29: 29,
+    30: 30,
+    31: 31,
+}
+
+# (psalm, ot, gospel, epistle). Year B from the 2026 Moravian calendar.
+_SUNDAY_2026: dict[int, tuple[str, str, str, str]] = {
+    6: ("Psalm 85:1-2, 8-13", "Isaiah 40:1-11", "Mark 1:1-8", "2 Peter 3:8-15a"),
+    13: ("Psalm 126", "Isaiah 61:1-4, 8-11", "John 1:6-8, 19-28", "1 Thessalonians 5:16-24"),
+    20: ("Luke 1:47-55", "2 Samuel 7:1-11, 16", "Luke 1:26-38", "Romans 16:25-27"),
+    27: ("Psalm 148", "Isaiah 61:10-62:3", "Luke 2:22-40", "Galatians 4:4-7"),
+}
+
+
+def december_2026() -> dict[str, dict[str, str]]:
+    """Official December 2026 lectionary rows, keyed by date."""
+    rows: dict[str, dict[str, str]] = {}
+    for day, source_day in _STUDY_2026_FROM_2022.items():
+        psalm, ot, nt = _STUDY_2022[source_day]
+        iso = date(2026, 12, day).isoformat()
+        if day <= 5:
+            source = _daily_text_url(2026, 12, day)
+        else:
+            source = (
+                f"{_daily_text_url(2022, 12, source_day)} "
+                "(even-year study portion; 2026-12-01 through 2026-12-05 match "
+                "the same sequence on moravian.org, and both Decembers have 27 non-Sunday study days)"
+            )
+        if day == 25:
+            source += (
+                "; weekday Christmas keeps this study reading "
+                "(2024-12-25 and 2025-12-25). Worship lessons in "
+                f"{_LECTIONARY_PDF}: Isaiah 52:7-10; Psalm 98; "
+                "Hebrews 1:1-4,(5-12); John 1:1-14"
+            )
+        rows[iso] = {
+            "psalm": psalm,
+            "ot_reading": ot,
+            "nt_reading": nt,
+            "epistle": "",
+            "plan_id": "moravian-official",
+            "source": source,
+        }
+    for day, (psalm, ot, gospel, epistle) in _SUNDAY_2026.items():
+        iso = date(2026, 12, day).isoformat()
+        if day == 6:
+            source = f"{_daily_text_url(2026, 12, 6)} ; {_LECTIONARY_PDF} Year B"
+        else:
+            source = (
+                f"{_LECTIONARY_PDF} Year B, December {day}. "
+                "The same calendar is what the 2026-12-06 daily text prints."
+            )
+        rows[iso] = {
+            "psalm": psalm,
+            "ot_reading": ot,
+            "nt_reading": gospel,
+            "epistle": epistle,
+            "plan_id": "rcl",
+            "source": source,
+        }
+    return rows
+
+
 def main() -> None:
+    official = december_2026()
+    if set(official) != {date(2026, 12, day).isoformat() for day in range(1, 32)}:
+        raise SystemExit("December 2026 table is not a complete month")
     lectionary = _read(_OUT_2026)
-    psalms = iter(_LATE_2026_PSALMS)
-    old_testament = iter(_kings2() + _chronicles())
-    new_testament = iter(_narrative_nt())
-
+    seen: set[str] = set()
     for row in lectionary:
-        official = _OFFICIAL.get(row["date"])
-        if official:
-            plan = "moravian-inferred" if row["date"] in _INFERRED else "moravian-official"
-            _apply(row, *official, plan)
+        row.setdefault("source", "")
+        update = official.get(row["date"])
+        if not update:
             continue
-        if row["date"] < "2026-12-03" or row["track"] != "weekday":
-            continue
-        _apply(row, next(psalms), next(old_testament), next(new_testament), "moravian-projected")
-
-    leftover = list(psalms)
-    if leftover:
-        raise SystemExit(f"Psalm 150 was not reached; {len(leftover)} portions left")
-
-    q1: list[dict[str, str]] = []
-    psalms_2027 = iter(_psalms_2027())
-    for day_row in _read(_DAYS_2027):
-        if day_row["date"] > "2027-03-31":
-            break
-        if day_row["track"] == "sunday":
-            q1.append(_festival_row(day_row))
-            continue
-        q1.append(
-            {
-                "date": day_row["date"],
-                "track": "weekday",
-                "psalm": next(psalms_2027),
-                "ot_reading": next(old_testament),
-                "nt_reading": next(new_testament),
-                "epistle": "",
-                "plan_id": "moravian-projected",
-            }
-        )
-
+        seen.add(row["date"])
+        row.update(update)
+    missing = sorted(set(official) - seen)
+    if missing:
+        raise SystemExit(f"December dates missing from {_OUT_2026.name}: {missing}")
     _write(_OUT_2026, lectionary)
-    _write(_OUT_2027, q1)
-    print(f"updated { _OUT_2026.name }; wrote {len(q1)} Q1 rows")
-    print("2027-01-02", q1[1]["psalm"], q1[1]["ot_reading"], q1[1]["nt_reading"])
-    print("2027-03-31", q1[-1]["psalm"], q1[-1]["ot_reading"], q1[-1]["nt_reading"])
+    print(f"updated December 2026 in {_OUT_2026.name}")
 
 
 if __name__ == "__main__":
