@@ -42,7 +42,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       TZ: Asia/Taipei
       PROVIDER: dataset
@@ -203,6 +203,17 @@ jobs:
           test -f "site/${DAY}.html"
           test -f site/index.html
           echo "Generated site/${DAY}.html and refreshed index.html"
+
+      - name: Install card fonts and browser
+        if: steps.skip.outputs.skip != 'true' && success()
+        run: |
+          bash scripts/setup-card-fonts.sh
+          pip install -e ".[images]"
+          python -m playwright install --with-deps chromium
+
+      - name: Render share card and OG images
+        if: steps.skip.outputs.skip != 'true' && success()
+        run: daily-texts images --date "${{ steps.dates.outputs.expect_date }}" --site ./site
 
       - name: Commit and push if changed
         id: push

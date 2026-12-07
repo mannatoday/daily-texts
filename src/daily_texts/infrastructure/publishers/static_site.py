@@ -21,6 +21,7 @@ from daily_texts.infrastructure.formatters.html import (
     PWA_NAME_EN,
     PWA_NAME_ZH,
     HtmlFormatter,
+    day_meta_description,
     deferred_script,
     html_root_tag,
     lang_toggle_html,
@@ -35,6 +36,7 @@ from daily_texts.infrastructure.formatters.html import (
     tabbar_html,
     ui,
 )
+from daily_texts.infrastructure.images.paths import og_image_url
 
 logger = logging.getLogger(__name__)
 
@@ -388,6 +390,8 @@ class StaticSitePublisher:
                 stylesheet_href="styles.css",
                 prev_href=prev_href,
                 next_href=next_href,
+                og_image=og_image_url(content.date, lang),
+                og_image_alt=day_meta_description(content, lang=lang),
                 **_lang_targets(filename, lang),
             )
             pages.append(page.content)

@@ -341,8 +341,48 @@
       excerpted = true;
       packed = searchSizes(texts, innerW, budget, measure);
     }
-    if (!packed) {
-      packed = assemble(texts, { ot: 40, nt: 40, prayer: 40 }, innerW, measure);
+    if (!packed || packed.height > budget) {
+      // A short frame (the 1200×630 preview) can still be too small after one
+      // excerpt. Keep clipping and stepping the type down until the body sits
+      // above the footer. Days that already fit never enter this loop.
+      var fitSize = 40;
+      var guard = 0;
+      function clipFurther(text) {
+        var chars = Array.from(String(text || ""));
+        if (chars.length <= 8) return "";
+        var keep = Math.max(8, chars.length - Math.max(6, Math.round(chars.length * 0.2)));
+        var cut = chars.slice(0, keep).join("").replace(/[，。、；：？！,.!?;:：\s]+$/, "");
+        if (!cut) return "";
+        if (cut.charAt(cut.length - 1) !== "…") cut += "…";
+        return cut;
+      }
+      while (guard < 30) {
+        guard++;
+        packed = assemble(
+          texts,
+          { ot: fitSize, nt: fitSize, prayer: fitSize },
+          innerW,
+          measure
+        );
+        if (packed.height <= budget) break;
+        if (texts.nt && Array.from(texts.nt).length > 8) {
+          texts.nt = clipFurther(texts.nt);
+          texts.ntRef = markExcerpt(input.ntRef || "", english);
+          excerpted = true;
+          continue;
+        }
+        if (texts.ot && Array.from(texts.ot).length > 8) {
+          texts.ot = clipFurther(texts.ot);
+          texts.otRef = markExcerpt(input.otRef || "", english);
+          excerpted = true;
+          continue;
+        }
+        if (fitSize > 24) {
+          fitSize -= 2;
+          continue;
+        }
+        break;
+      }
     }
 
     var y = bodyTop + Math.max(0, (budget - packed.height) / 2);
@@ -879,6 +919,8 @@
     excerptVerse: excerptVerse,
     prepareVerse: prepareVerse,
     layoutCard: layoutCard,
+    cardSpec: cardSpec,
+    draw: draw,
     NO_START: NO_START,
     THEMES: THEMES
   };

@@ -83,7 +83,7 @@ daily-texts run-scheduler
 | `schedule`（cron） | 預設 `0 19 * * *`、`0 21 * * *`、`0 23 * * *`（UTC）＝台灣 03:00／05:00／07:00；可直接改 YAML 內 cron。GitHub 排程常會延遲（有時數小時） |
 | `workflow_dispatch` | Actions 頁手動執行；可選 `force`、`expect_date` |
 
-步驟摘要：checkout → 若 `site/{今日}.html` 已存在、NIV 也有，且未 `force` 則**提早成功結束**（後面的 cron 省分鐘）→ 否則 Python 3.12 → `pip install -e .` → `daily-texts fetch` → commit／push `site/` → **再 `workflow_dispatch` 觸發 Pages 部署**（因為 `GITHUB_TOKEN` 的 push 不會自動觸發其他 workflow）。
+步驟摘要：checkout → 若 `site/{今日}.html` 已存在、NIV 也有，且未 `force` 則**提早成功結束**（後面的 cron 省分鐘）→ 否則 Python 3.12 → `pip install -e .` → `daily-texts fetch` → 用頁面上的 `share-card.js` 畫當日圖卡與 Open Graph 圖 → commit／push `site/` → **再 `workflow_dispatch` 觸發 Pages 部署**（因為 `GITHUB_TOKEN` 的 push 不會自動觸發其他 workflow）。
 
 特性：
 
@@ -111,6 +111,14 @@ daily-texts run-scheduler
 | `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_TO` | Watchdog 失敗時寄信（三者都設才會寄） |
 | `MAIL_FROM` / `MAIL_SERVER` / `MAIL_PORT` | 郵件可選；預設 from＝username、`smtp.gmail.com:465` |
 | `ESV_API_KEY` / `API_BIBLE_API_KEY` | 只給 `daily-texts backfill` 補經文快取。每日發布設 `BIBLE_OFFLINE=true`，不使用 |
+| `FB_PAGE_ID` | 粉專的 Page id（數字）。用 Page token 呼叫 `GET https://graph.facebook.com/v27.0/me?fields=id,name`，回傳的 `id` 就是它。網址 `profile.php?id=61597144709713` 裡的數字可能相同，仍以這個呼叫為準。不要提交到 git |
+| `FB_PAGE_TOKEN` | Page access token，權限要有 `pages_manage_posts` 與 `pages_read_engagement`（若 App 還要求 `pages_show_list`，一併勾）。不要提交到 git。過期時 workflow 會失敗並在 log 寫明要換這一個 secret，GitHub 會寄失敗信 |
+
+Repository variable（Settings → Secrets and variables → Actions → Variables，不是 Secret）：
+
+| Variable | 用途 |
+|----------|------|
+| `FB_AUTOPOST_ENABLED` | 只有值剛好是 `true` 才會呼叫 Graph API。未設定或任何其他值，排程直接成功結束、不發文。先做 dry run 再打開 |
 
 `OPENAI_API_KEY` 與 `ANTHROPIC_API_KEY` 不再給每日發布使用。本機 `draft-en-prayers` 仍會讀這兩個環境變數。未設定郵件 Secrets 時，Watchdog 只讓 workflow 失敗（可搭配 GitHub 失敗通知）。
 
@@ -129,6 +137,22 @@ git push origin master
 
 站點說明：[`site/README.md`](site/README.md)  
 公開網址範例：`https://mannatoday.github.io/daily-texts/`
+
+### 5. Facebook 自動發文（預設關閉）
+
+工作流程：[`.github/workflows/facebook-autopost.yml`](.github/workflows/facebook-autopost.yml)
+
+圖卡與瀏覽器「分享圖片」同一支 `share-card.js`：淺色、舊約＋新約、1080×1350，中文用和合本（圖卡預設的公有領域譯本，不是頁面上預設的和合本修訂版）。Open Graph 圖是 1200×630，給 Facebook 連結預覽與 LINE；直式圖卡裁成橫圖會切到經文，所以預覽圖另外排版，仍用同一套斷行。
+
+發文打官方 Graph API：`POST /{page-id}/photos`，`published=false` 加上 `scheduled_publish_time`，排在台灣時間 06:00。每次涵蓋接下來還趕得上的三個早晨（至少還有 15 分鐘），所以 GitHub cron 晚到也不會錯過已經排好的那幾天。同一天不發第二次：`data/fb_schedule.json` 記下 post id，也會對一下粉專上已排程與已發出的文案網址。
+
+Caption 是中文：日期、兩節出處、一句「今天的舊約與新約箴言。」、當日頁面（`?utm_source=facebook&utm_medium=social&utm_campaign=daily_post`）、和合本與 © Evangelische Brüder-Unität – Herrnhuter Brüdergemeine，以及一個 hashtag `#摩拉維亞每日箴言`。經文在圖上，不重複進文案。
+
+乾跑（不呼叫 API）：Actions → Facebook Auto-post → Run workflow，`dry_run` 維持預設 true。產物裡有 PNG 和 caption。
+
+打開自動發文：確認 master 已包含 2026 年 12 月經課修正（pull request #29，`cursor/december-2026-lectionary-1312`）之後，把 variable `FB_AUTOPOST_ENABLED` 設成 `true`，再手動跑一次並把 `dry_run` 改成 false。在那之前不要打開。這條分支不改經課資料。
+
+Token 無效或過期時，這支 workflow 會失敗，log 以 `::error::` 寫明要更新 `FB_PAGE_TOKEN`。
 
 ### 自己的裝置不計入統計
 

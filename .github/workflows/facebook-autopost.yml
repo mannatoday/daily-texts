@@ -1,0 +1,153 @@
+# Schedule the daily share card on the Facebook Page.
+# Posting is off until the repository variable FB_AUTOPOST_ENABLED is the
+# string true. workflow_dispatch defaults to dry_run, which writes the card
+# and caption as artifacts and does not call the Graph API.
+#
+# Schedule (UTC → Asia/Taipei), half an hour after Daily Publish's crons:
+#   30 19 * * *  → 03:30 Taiwan
+#   30 21 * * *  → 05:30 Taiwan
+#   30 23 * * *  → 07:30 Taiwan
+# Each run aims for the next three 06:00 Asia/Taipei mornings that are still
+# at least 15 minutes away, so a late GitHub cron does not miss the morning.
+
+name: Facebook Auto-post
+
+on:
+  schedule:
+    - cron: "30 19 * * *"
+    - cron: "30 21 * * *"
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render the card and caption only. Does not call Facebook."
+        type: boolean
+        default: true
+      ahead:
+        description: "How many 06:00 Asia/Taipei mornings to cover"
+        type: string
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: facebook-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Taipei
+      PROVIDER: dataset
+      BIBLE_OFFLINE: "true"
+      PUBLISHERS: static_site
+      FORMATS: html
+      INCLUDE_SOURCE_LINK: "false"
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_AUTOPOST_ENABLED: ${{ vars.FB_AUTOPOST_ENABLED }}
+
+    steps:
+      - name: Resolve mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            DRY="${{ inputs.dry_run }}"
+            AHEAD="${{ inputs.ahead }}"
+          else
+            DRY="false"
+            AHEAD="3"
+          fi
+          case "$AHEAD" in
+            ''|*[!0-9]*) AHEAD="3" ;;
+          esac
+          echo "dry_run=${DRY}" >> "$GITHUB_OUTPUT"
+          echo "ahead=${AHEAD}" >> "$GITHUB_OUTPUT"
+          echo "dry_run=${DRY} ahead=${AHEAD} enabled=${FB_AUTOPOST_ENABLED:-<unset>}"
+
+      - name: Skip while auto-posting is off
+        id: gate
+        run: |
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Dry run: render the card and caption, do not call Facebook."
+            exit 0
+          fi
+          if [ "${FB_AUTOPOST_ENABLED}" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "FB_AUTOPOST_ENABLED=true and dry_run is false. This run may schedule posts."
+            exit 0
+          fi
+          echo "run=false" >> "$GITHUB_OUTPUT"
+          echo "FB_AUTOPOST_ENABLED is not true. Auto-posting stays off. No Graph API call."
+
+      - name: Checkout
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -e .
+
+      - name: Plan posts
+        id: plan
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          args=(--plan-only --ahead "${{ steps.mode.outputs.ahead }}" --artifact-dir output/facebook)
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          daily-texts facebook "${args[@]}"
+
+      - name: Install card fonts and browser
+        if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
+        run: |
+          bash scripts/setup-card-fonts.sh
+          pip install -e ".[images]"
+          python -m playwright install --with-deps chromium
+
+      - name: Render card and schedule
+        if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
+        run: |
+          args=(--ahead "${{ steps.mode.outputs.ahead }}" --artifact-dir output/facebook)
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          daily-texts facebook "${args[@]}"
+
+      - name: Upload card and caption
+        if: steps.gate.outputs.run == 'true' && steps.plan.outputs.render == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-daily-card
+          path: |
+            output/facebook/*.png
+            output/facebook/*-caption.txt
+            output/facebook/plan.json
+          if-no-files-found: warn
+
+      - name: Record scheduled posts
+        if: steps.gate.outputs.run == 'true' && steps.mode.outputs.dry_run != 'true' && steps.plan.outputs.render == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fb_schedule.json
+          if git diff --staged --quiet; then
+            echo "Schedule state unchanged."
+            exit 0
+          fi
+          git commit -m "chore: record scheduled Facebook posts"
+          git pull --rebase origin master
+          git push origin HEAD:master

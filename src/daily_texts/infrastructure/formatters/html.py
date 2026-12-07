@@ -52,14 +52,24 @@ def icon_link_tags(prefix: str = "") -> str:
     )
 
 
-def social_meta(*, title: str, description: str, url: str, lang: str) -> str:
+def social_meta(
+    *,
+    title: str,
+    description: str,
+    url: str,
+    lang: str,
+    image: str | None = None,
+    image_alt: str | None = None,
+) -> str:
     """Open Graph and Twitter card so a pasted link shows a title, line, and image.
 
-    LINE and Facebook fetch these tags. The image is one site-wide card.
+    LINE and Facebook fetch these tags. Dated pages pass that day's image.
+    Other pages keep the site-wide card.
     """
     locale = "en_US" if lang == "en" else "zh_TW"
     site_name = "Moravian Daily Texts" if lang == "en" else "摩拉維亞每日箴言"
-    alt = "Moravian Daily Texts" if lang == "en" else "摩拉維亞每日箴言"
+    alt = image_alt or ("Moravian Daily Texts" if lang == "en" else "摩拉維亞每日箴言")
+    picture = image or _OG_IMAGE
 
     def q(value: str) -> str:
         return escape(value, quote=True)
@@ -71,14 +81,14 @@ def social_meta(*, title: str, description: str, url: str, lang: str) -> str:
         f'  <meta property="og:title" content="{q(title)}" />\n'
         f'  <meta property="og:description" content="{q(description)}" />\n'
         f'  <meta property="og:url" content="{q(url)}" />\n'
-        f'  <meta property="og:image" content="{_OG_IMAGE}" />\n'
+        f'  <meta property="og:image" content="{q(picture)}" />\n'
         f'  <meta property="og:image:width" content="{_OG_IMAGE_WIDTH}" />\n'
         f'  <meta property="og:image:height" content="{_OG_IMAGE_HEIGHT}" />\n'
         f'  <meta property="og:image:alt" content="{q(alt)}" />\n'
         f'  <meta name="twitter:card" content="summary_large_image" />\n'
         f'  <meta name="twitter:title" content="{q(title)}" />\n'
         f'  <meta name="twitter:description" content="{q(description)}" />\n'
-        f'  <meta name="twitter:image" content="{_OG_IMAGE}" />\n'
+        f'  <meta name="twitter:image" content="{q(picture)}" />\n'
     )
 
 
@@ -531,6 +541,8 @@ class HtmlFormatter:
         canonical_href: str | None = None,
         alternate_zh: str | None = None,
         alternate_en: str | None = None,
+        og_image: str | None = None,
+        og_image_alt: str | None = None,
     ) -> FormattedOutput:
         if lang not in ("zh", "en"):
             lang = "zh"
@@ -592,6 +604,8 @@ class HtmlFormatter:
                     description=raw_description,
                     url=canonical_href,
                     lang=page_lang,
+                    image=og_image,
+                    image_alt=og_image_alt or raw_description,
                 )
         else:
             css = load_devotional_css()
