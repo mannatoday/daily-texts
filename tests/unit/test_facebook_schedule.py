@@ -24,7 +24,7 @@ from daily_texts.infrastructure.images.facebook import (
     resolve_page_id,
     scheduled_at,
 )
-from daily_texts.infrastructure.images.job import run_facebook
+from daily_texts.infrastructure.images.job import publish_facebook_now, run_facebook
 from daily_texts.infrastructure.images.paths import rewrite_og_tags
 
 TAIPEI = ZoneInfo("Asia/Taipei")
@@ -332,6 +332,197 @@ def test_dry_run_checks_the_token_and_does_not_post(tmp_path: Path) -> None:
     assert "Daily Texts" in line
     assert "secret-token" not in line
     assert "does not expire" in line
+
+
+def _day_page(path: Path, day: str = "2026-12-08") -> None:
+    payload = {
+        "date": day,
+        "versions": [{"code": "CUV", "label": "和合本"}],
+        "ot": {
+            "reference_zh": "詩篇 96:2",
+            "translations": {"CUV": "要向耶和華歌唱，稱頌他的名！"},
+        },
+        "nt": {
+            "reference_zh": "羅馬書 12:1",
+            "translations": {"CUV": "新約不要出現"},
+        },
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = json.dumps(payload, ensure_ascii=False)
+    path.write_text(
+        f'<script type="application/json" id="day-data">{body}</script>',
+        encoding="utf-8",
+    )
+
+
+def _graph(handler, page_id: str = "999") -> PageGraph:
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    return PageGraph(page_id, "secret-token", client=client)
+
+
+def _me(page_id: str = "999") -> httpx.Response:
+    return httpx.Response(200, json={"id": page_id, "name": "Daily Texts"})
+
+
+def test_publish_photo_is_immediate_and_unscheduled() -> None:
+    seen: dict[str, bytes] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = request.read()
+        return httpx.Response(200, json={"id": "555", "post_id": "999_555"})
+
+    graph = _graph(handler)
+    try:
+        body = graph.publish_photo(b"\x89PNG\r\n", "12/8 詩篇 96:2")
+    finally:
+        graph.close()
+    raw = seen["body"]
+    assert body["post_id"] == "999_555"
+    assert b'name="published"' in raw
+    assert b"true" in raw
+    assert b"scheduled_publish_time" not in raw
+    assert b"false" not in raw
+
+
+def test_publish_now_skips_a_day_already_on_the_page(tmp_path: Path) -> None:
+    posted = "https://mannatoday.github.io/daily-texts/2026-12-08.html?utm_source=facebook"
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        calls.append(f"{request.method} {path}")
+        if path.endswith("/me"):
+            return _me()
+        if path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if path.endswith("/scheduled_posts"):
+            return httpx.Response(200, json={"data": []})
+        if path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": [{"id": "999_1", "message": posted}]})
+        if request.method == "POST":
+            raise AssertionError("publish-now posted a duplicate")
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    graph = _graph(handler)
+    try:
+        rows = publish_facebook_now(
+            site_dir=tmp_path / "site",
+            artifact_dir=tmp_path / "out",
+            day=datetime(2026, 12, 8).date(),
+            dry_run=False,
+            graph=graph,
+        )
+    finally:
+        graph.close()
+    assert rows == [{"date": "2026-12-08", "action": "skip-remote", "post_id": "999_1"}]
+    assert not any(call.endswith("/photos") for call in calls)
+
+
+def test_publish_now_skips_via_the_feed_fallback(tmp_path: Path) -> None:
+    posted = "see /2026-12-08.html on the page"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path.endswith("/me"):
+            return _me()
+        if path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if path.endswith("/scheduled_posts"):
+            return httpx.Response(400, json={"error": {"message": "unknown edge", "code": 100}})
+        if path.endswith("/feed"):
+            return httpx.Response(200, json={"data": [{"id": "999_2", "message": posted}]})
+        if path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": []})
+        if request.method == "POST":
+            raise AssertionError("publish-now posted a duplicate")
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    graph = _graph(handler)
+    try:
+        rows = publish_facebook_now(
+            site_dir=tmp_path / "site",
+            artifact_dir=tmp_path / "out",
+            day=datetime(2026, 12, 8).date(),
+            dry_run=False,
+            graph=graph,
+        )
+    finally:
+        graph.close()
+    assert rows[0]["action"] == "skip-remote"
+    assert rows[0]["post_id"] == "999_2"
+
+
+def test_publish_now_posts_when_the_day_is_absent(tmp_path: Path, capsys) -> None:
+    seen: dict[str, bytes] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path.endswith("/me"):
+            return _me()
+        if path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if path.endswith("/scheduled_posts") or path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": []})
+        if path.endswith("/photos") and request.method == "POST":
+            seen["body"] = request.read()
+            return httpx.Response(200, json={"id": "555", "post_id": "999_555"})
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    _day_page(tmp_path / "site" / "2026-12-08.html")
+    graph = _graph(handler)
+    try:
+        rows = publish_facebook_now(
+            site_dir=tmp_path / "site",
+            artifact_dir=tmp_path / "out",
+            day=datetime(2026, 12, 8).date(),
+            dry_run=False,
+            graph=graph,
+            png_loader=lambda _page: b"\x89PNG\r\n",
+        )
+    finally:
+        graph.close()
+    raw = seen["body"]
+    assert rows[0]["action"] == "published"
+    assert rows[0]["post_id"] == "999_555"
+    assert b'name="published"' in raw
+    assert b"true" in raw
+    assert b"scheduled_publish_time" not in raw
+    assert "新約不要出現" not in raw.decode("utf-8", errors="replace")
+    assert "Skip 2026-12-08" not in capsys.readouterr().out
+
+
+def test_publish_now_dry_run_does_not_post(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(f"{request.method} {request.url.path}")
+        if request.url.path.endswith("/me"):
+            return _me()
+        if request.url.path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if request.method == "POST":
+            raise AssertionError("dry run published")
+        return httpx.Response(200, json={"data": []})
+
+    _day_page(tmp_path / "site" / "2026-12-08.html")
+    graph = _graph(handler)
+    try:
+        rows = publish_facebook_now(
+            site_dir=tmp_path / "site",
+            artifact_dir=tmp_path / "out",
+            day=datetime(2026, 12, 8).date(),
+            dry_run=True,
+            graph=graph,
+            png_loader=lambda _page: b"\x89PNG\r\n",
+        )
+    finally:
+        graph.close()
+    assert rows[0]["action"] == "publish"
+    assert any(call.endswith("/me") for call in calls)
+    assert not any("/scheduled_posts" in call or call.endswith("/photos") for call in calls)
+    caption = (tmp_path / "out" / "2026-12-08-caption.txt").read_text(encoding="utf-8")
+    assert caption.startswith("12/8（二）摩拉維亞每日箴言\n")
+    assert "「要向耶和華歌唱，稱頌他的名！」" in caption
 
 
 def test_rewrite_og_tags_keeps_the_description_as_alt() -> None:
