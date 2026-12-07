@@ -11,7 +11,6 @@ from daily_texts.infrastructure.images.facebook import (
     DEFAULT_PAGE_ID,
     HASHTAG,
     LOSUNGEN_CREDIT,
-    SHORT_LINE,
     GraphError,
     PageGraph,
     candidate_days,
@@ -39,7 +38,10 @@ def _payload() -> dict:
         "ot": {
             "reference": "Psalm 96:2",
             "reference_zh": "詩篇 96:2",
-            "translations": {"CUV": "UNIQUE_VERSE_TEXT_OT", "RCUV": "修訂版舊約"},
+            "translations": {
+                "CUV": "要向耶和華歌唱，稱頌他的名！天天傳揚他的救恩！",
+                "RCUV": "修訂版舊約",
+            },
         },
         "nt": {
             "reference": "Romans 12:1",
@@ -50,21 +52,53 @@ def _payload() -> dict:
     }
 
 
-def test_caption_is_chinese_refs_link_and_one_hashtag() -> None:
+def test_caption_quotes_the_ot_watchword_only() -> None:
     text = caption_for(_payload())
-    assert "2026 年 12 月 8 日（星期二）" in text
-    assert "舊約　詩篇 96:2" in text
-    assert "新約　羅馬書 12:1" in text
-    assert SHORT_LINE in text
-    assert "2026-12-08.html?utm_source=facebook&utm_medium=social&utm_campaign=daily_post" in text
-    assert "和合本" in text
-    assert LOSUNGEN_CREDIT in text
-    assert text.strip().endswith(HASHTAG)
-    assert text.count("#") == 1
-    assert "UNIQUE_VERSE_TEXT_OT" not in text
+    assert text == (
+        "12/8（二）摩拉維亞每日箴言\n"
+        "\n"
+        "「要向耶和華歌唱，稱頌他的名！天天傳揚他的救恩！」\n"
+        "—— 詩篇 96:2\n"
+        "\n"
+        "📖 今日完整經文、讀經進度與禱告：\n"
+        "https://mannatoday.github.io/daily-texts/2026-12-08.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post\n"
+        "\n"
+        f"和合本｜{LOSUNGEN_CREDIT}\n"
+        f"{HASHTAG}\n"
+    )
+    assert "今天的舊約與新約箴言" not in text
+    assert "羅馬書" not in text
     assert "UNIQUE_VERSE_TEXT_NT" not in text
     assert "UNIQUE_PRAYER_TEXT" not in text
     assert "修訂版" not in text
+    assert text.count("#") == 1
+
+
+def test_long_ot_stops_at_the_first_sentence() -> None:
+    payload = _payload()
+    sentence = "甲" * 20 + "。"
+    payload["ot"]["translations"]["CUV"] = sentence + ("乙" * 50) + "。"
+    text = caption_for(payload)
+    assert f"「{sentence}」" in text
+    assert "乙" not in text
+
+
+def test_long_ot_without_a_stop_is_not_cut_mid_sentence() -> None:
+    verse = "丙" * 80
+    payload = _payload()
+    payload["ot"]["translations"]["CUV"] = verse
+    assert f"「{verse}」" in caption_for(payload)
+
+
+def test_caption_keeps_the_space_before_shen() -> None:
+    payload = _payload()
+    payload["date"] = "2026-12-10"
+    payload["ot"]["reference_zh"] = "詩篇 66:16"
+    payload["ot"]["translations"]["CUV"] = "凡敬畏 神的人，你們都來聽！我要述說他為我所行的事。"
+    text = caption_for(payload)
+    assert text.splitlines()[0] == "12/10（四）摩拉維亞每日箴言"
+    assert "「凡敬畏 神的人，你們都來聽！我要述說他為我所行的事。」" in text
 
 
 def test_schedule_window_skips_a_morning_that_already_passed() -> None:

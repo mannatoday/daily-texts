@@ -29,8 +29,11 @@ DEFAULT_AHEAD = 3
 UTM = "utm_source=facebook&utm_medium=social&utm_campaign=daily_post"
 SITE_PAGE = "https://mannatoday.github.io/daily-texts"
 LOSUNGEN_CREDIT = "© Evangelische Brüder-Unität – Herrnhuter Brüdergemeine"
-SHORT_LINE = "今天的舊約與新約箴言。"
 HASHTAG = "#摩拉維亞每日箴言"
+_WEEKDAY = "一二三四五六日"
+_OT_HAN_LIMIT = 60
+_SENTENCE_END = "。！？"
+_CJK_PUNCT = "，。、；：？！「」『』（）〔〕【】—…·・％《》〈〉“”"
 TOKEN_CODES = {102, 190, 463, 467}
 _HASHTAG = re.compile(r"(?:^|\s)#\S+")
 _TOKEN_IN_TEXT = re.compile(r"(?i)(access_token=)[^&\s]+")
@@ -213,31 +216,92 @@ def reference_zh(payload: dict, role: str) -> str:
     return str(block.get("reference_zh") or block.get("reference") or "").strip()
 
 
-def caption_for(payload: dict) -> str:
-    """Chinese caption: date, two references, one short line, link, attribution.
+def _is_han(ch: str) -> bool:
+    code = ord(ch)
+    return (0x3400 <= code <= 0x9FFF) or (0xF900 <= code <= 0xFAFF)
 
-    The verses stay on the card. The caption does not repeat them, and it
-    does not include a prayer or a private note.
+
+def _prepare_verse(text: str) -> str:
+    """Same spacing the share card uses, including the space before 神."""
+    flat = re.sub(r"[ \t\u3000]*\n[ \t\u3000]*", " ", text or "")
+    flat = re.sub(r"[ \t\u3000]+", " ", flat).strip()
+    out: list[str] = []
+    for index, ch in enumerate(flat):
+        if ch != " ":
+            out.append(ch)
+            continue
+        prev = out[-1] if out else ""
+        nxt = flat[index + 1] if index + 1 < len(flat) else ""
+        if not prev or not nxt:
+            continue
+        if nxt == "神":
+            out.append(" ")
+            continue
+        prev_cjk = _is_han(prev) or prev in _CJK_PUNCT
+        next_cjk = _is_han(nxt) or nxt in _CJK_PUNCT
+        if prev_cjk and next_cjk:
+            continue
+        out.append(" ")
+    return "".join(out)
+
+
+def _han_count(text: str) -> int:
+    return sum(1 for ch in text if _is_han(ch))
+
+
+def _first_sentence(text: str) -> str:
+    for index, ch in enumerate(text):
+        if ch in _SENTENCE_END:
+            return text[: index + 1]
+    return ""
+
+
+def caption_ot_text(text: str) -> str:
+    """Old Testament line for the caption, in the card's wording.
+
+    A verse longer than about 60 Chinese characters keeps its first complete
+    sentence. With no 。！？ to stop at, the whole verse stays.
+    """
+    prepared = _prepare_verse(text)
+    if _han_count(prepared) > _OT_HAN_LIMIT:
+        sentence = _first_sentence(prepared)
+        if sentence:
+            return sentence
+    return prepared
+
+
+def _verse_text(payload: dict, role: str, code: str) -> str:
+    block = payload.get(role) or {}
+    if not isinstance(block, dict):
+        return ""
+    translations = block.get("translations") or {}
+    if not isinstance(translations, dict):
+        return ""
+    return str(translations.get(code) or "").strip()
+
+
+def caption_for(payload: dict) -> str:
+    """Chinese caption: short date, the Old Testament watchword, link, credit.
+
+    The quote is the same Chinese version the share card draws. The New
+    Testament verse, the prayer, and private notes stay off the caption.
     """
     raw_day = str(payload.get("date") or "")
     day = date.fromisoformat(raw_day)
-    title = str(payload.get("date_title_zh") or raw_day).strip()
-    ot = reference_zh(payload, "ot")
-    nt = reference_zh(payload, "nt")
     label = version_label(payload, "zh")
+    ot = caption_ot_text(_verse_text(payload, "ot", CARD_VERSION["zh"]))
+    ref = reference_zh(payload, "ot")
+    heading = f"{day.month}/{day.day}（{_WEEKDAY[day.weekday()]}）摩拉維亞每日箴言"
     lines = [
-        title,
+        heading,
         "",
-        f"舊約　{ot}",
-        f"新約　{nt}",
+        f"「{ot}」",
+        f"—— {ref}",
         "",
-        SHORT_LINE,
-        "",
+        "📖 今日完整經文、讀經進度與禱告：",
         page_url(day),
         "",
-        label,
-        LOSUNGEN_CREDIT,
-        "",
+        f"{label}｜{LOSUNGEN_CREDIT}",
         HASHTAG,
     ]
     text = "\n".join(lines).strip() + "\n"
