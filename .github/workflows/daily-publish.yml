@@ -7,7 +7,10 @@
 #   0 19 * * *  → 03:00 Taiwan (primary)
 #   0 21 * * *  → 05:00 Taiwan (retry)
 #   0 23 * * *  → 07:00 Taiwan (retry)
-# If site/{today}.html already exists and NIV is present, later crons exit early.
+# If site/{today}.html already exists, NIV is present, and index/today
+# (zh and en) already feature that Taipei date, later crons exit early.
+# A prebuilt later page does not count: the front pages are rolled forward
+# without refetching verses.
 # Edit the cron lines below to change the schedule (GitHub cron is always UTC).
 # Note: GitHub scheduled workflows are often delayed (sometimes hours past the cron time).
 
@@ -105,15 +108,26 @@ jobs:
           if [ "$FORCE" = "true" ]; then
             echo "Force requested; will republish ${DAY}."
             echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "roll=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "roll=false" >> "$GITHUB_OUTPUT"
           if [ -f "site/${DAY}.html" ]; then
             # Chinese can already be live while NIV is still blank. In that
             # case run again so the later cron can fill the English text.
             if python3 -c 'import json,re,sys; from pathlib import Path; day=sys.argv[1]; html=Path("site/%s.html"%day).read_text(encoding="utf-8"); m=re.search(r"id=.day-data.>(.*?)</script>", html, re.S); data=json.loads(m.group(1)) if m else {}; miss=lambda b: isinstance(b, dict) and str(b.get("reference") or "").strip() and not str((b.get("translations") or {}).get("NIV") or "").strip(); sys.exit(1 if miss(data.get("ot")) or miss(data.get("nt")) else 0)' "$DAY"
             then
-              echo "site/${DAY}.html already on master; skipping fetch (save Actions minutes)."
-              echo "skip=true" >> "$GITHUB_OUTPUT"
+              # Same check as front_pages_current(): zh/en index and today
+              # must already name this date. A prebuilt page is not enough.
+              if python3 -c 'import sys; from pathlib import Path; day=sys.argv[1]; token=day+".html"; files=["site/index.html","site/today.html","site/en/index.html","site/en/today.html"]; sys.exit(0 if all(Path(p).is_file() and token in Path(p).read_text(encoding="utf-8") for p in files) else 1)' "$DAY"
+              then
+                echo "site/${DAY}.html already on master and the front pages show it; skipping fetch (save Actions minutes)."
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "site/${DAY}.html exists, but index/today do not show ${DAY}; rolling the front pages forward."
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+                echo "roll=true" >> "$GITHUB_OUTPUT"
+              fi
             else
               echo "site/${DAY}.html is missing NIV; republishing so English can be filled."
               echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -124,15 +138,19 @@ jobs:
           fi
 
       - name: Set up Python
-        if: steps.skip.outputs.skip != 'true'
+        if: steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
-        if: steps.skip.outputs.skip != 'true'
+        if: steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true'
         run: pip install -e .
+
+      - name: Roll front pages to today
+        if: steps.skip.outputs.roll == 'true'
+        run: daily-texts roll-front --date "${{ steps.dates.outputs.expect_date }}" -v
 
       - name: Fetch and generate daily texts
         if: steps.skip.outputs.skip != 'true'
@@ -197,12 +215,16 @@ jobs:
           PY
 
       - name: Verify site day page exists
-        if: steps.skip.outputs.skip != 'true' && success()
+        if: (steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true') && success()
         run: |
           DAY="${{ steps.dates.outputs.expect_date }}"
           test -f "site/${DAY}.html"
           test -f site/index.html
-          echo "Generated site/${DAY}.html and refreshed index.html"
+          grep -q "${DAY}.html" site/index.html
+          grep -q "${DAY}.html" site/today.html
+          grep -q "${DAY}.html" site/en/index.html
+          grep -q "${DAY}.html" site/en/today.html
+          echo "site/${DAY}.html is live and the front pages show it"
 
       - name: Install card fonts and browser
         if: steps.skip.outputs.skip != 'true' && success()
@@ -217,7 +239,7 @@ jobs:
 
       - name: Commit and push if changed
         id: push
-        if: steps.skip.outputs.skip != 'true' && success()
+        if: (steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true') && success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -242,7 +264,7 @@ jobs:
 
       # GITHUB_TOKEN pushes do not trigger other workflows; dispatch Pages explicitly.
       - name: Trigger Pages deploy
-        if: steps.skip.outputs.skip != 'true' && steps.push.outputs.pushed == 'true' && success()
+        if: (steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true') && steps.push.outputs.pushed == 'true' && success()
         uses: actions/github-script@v7
         with:
           script: |

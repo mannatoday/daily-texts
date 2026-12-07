@@ -5,7 +5,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from daily_texts.domain.models import LocalizedDailyText, LocalizedWatchword
-from daily_texts.infrastructure.publishers.static_site import StaticSitePublisher, featured_day
+from daily_texts.infrastructure.publishers.static_site import (
+    StaticSitePublisher,
+    daily_publish_action,
+    featured_day,
+    front_pages_current,
+)
 
 
 def _sample(day: date) -> LocalizedDailyText:
@@ -30,6 +35,40 @@ def _sample(day: date) -> LocalizedDailyText:
         prayer_zh="阿們。",
         source_url="https://www.moravian.org/the-daily-texts/",
     )
+
+
+def test_prebuilt_future_pages_still_roll_index_and_today_forward(tmp_path: Path) -> None:
+    """A day file that already exists must not freeze the homepage on yesterday."""
+    publisher = StaticSitePublisher(tmp_path)
+    yesterday = date(2026, 12, 7)
+    today = date(2026, 12, 8)
+    future = date(2026, 12, 31)
+    for day in (yesterday, today, future):
+        asyncio.run(publisher.publish([], _sample(day)))
+
+    # The skipped cron left the front pages on yesterday even though today's
+    # file, and later December files, were already on disk.
+    for name in ("index.html", "today.html", "en/index.html", "en/today.html"):
+        path = tmp_path / name
+        path.write_text(path.read_text(encoding="utf-8").replace("2026-12-08.html", "2026-12-07.html"), encoding="utf-8")
+    assert front_pages_current(tmp_path, yesterday)
+    assert not front_pages_current(tmp_path, today)
+    assert daily_publish_action(page_exists=True, niv_present=True, fronts_current=False) == "roll"
+
+    day_before = (tmp_path / "2026-12-08.html").read_text(encoding="utf-8")
+    shown = publisher.roll_front(today=today)
+    assert shown == today
+    assert (tmp_path / "2026-12-08.html").read_text(encoding="utf-8") == day_before
+    assert (tmp_path / "2026-12-31.html").is_file()
+
+    for name in ("index.html", "today.html", "en/index.html", "en/today.html"):
+        text = (tmp_path / name).read_text(encoding="utf-8")
+        assert "2026-12-08.html" in text
+        assert "2026-12-31.html" not in text
+    assert front_pages_current(tmp_path, today)
+    assert daily_publish_action(page_exists=True, niv_present=True, fronts_current=True) == "skip"
+    assert daily_publish_action(page_exists=False, niv_present=True, fronts_current=False) == "fetch"
+    assert daily_publish_action(page_exists=True, niv_present=True, fronts_current=True, force=True) == "fetch"
 
 
 def test_featured_day_keeps_today_when_later_pages_exist() -> None:
