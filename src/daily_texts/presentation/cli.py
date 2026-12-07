@@ -40,6 +40,19 @@ def main(argv: list[str] | None = None) -> None:
     sched = sub.add_parser("run-scheduler", help="Run the daily cron scheduler")
     sched.add_argument("-v", "--verbose", action="store_true")
 
+    roll = sub.add_parser(
+        "roll-front",
+        help="Point index and today at the Taipei date without refetching verses",
+    )
+    roll.add_argument(
+        "--date",
+        type=_parse_date,
+        default=None,
+        help="Taipei date YYYY-MM-DD (default: today in Asia/Taipei)",
+    )
+    roll.add_argument("--site", type=str, default=None, help="Site directory (default: SITE_DIR)")
+    roll.add_argument("-v", "--verbose", action="store_true")
+
     backfill = sub.add_parser(
         "backfill",
         help="Populate the local verse cache for the whole dataset (one-time, online)",
@@ -133,6 +146,8 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "fetch":
         asyncio.run(_cmd_fetch(args))
+    elif args.command == "roll-front":
+        _cmd_roll_front(args)
     elif args.command == "run-scheduler":
         run_scheduler(verbose=args.verbose)
     elif args.command == "backfill":
@@ -145,6 +160,20 @@ def main(argv: list[str] | None = None) -> None:
         _cmd_facebook(args)
     else:
         parser.error(f"Unknown command: {args.command}")
+
+
+def _cmd_roll_front(args: argparse.Namespace) -> None:
+    from pathlib import Path
+
+    from daily_texts.infrastructure.publishers.static_site import StaticSitePublisher
+
+    settings = Settings()
+    site = Path(args.site) if args.site else settings.site_dir
+    publisher = StaticSitePublisher(site, earliest_date=settings.site_earliest_date)
+    shown = publisher.roll_front(today=args.date)
+    if shown is None:
+        raise SystemExit("No day pages to feature")
+    print(f"Front pages now show {shown.isoformat()}")
 
 
 async def _cmd_fetch(args: argparse.Namespace) -> None:

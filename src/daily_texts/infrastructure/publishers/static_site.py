@@ -56,6 +56,46 @@ def featured_day(days: list[date], *, today: date | None = None) -> date | None:
         today = datetime.now(_SITE_TZ).date()
     eligible = [day for day in days if day <= today]
     return max(eligible) if eligible else max(days)
+
+
+_FRONT_PAGES = (
+    "index.html",
+    "today.html",
+    "en/index.html",
+    "en/today.html",
+)
+
+
+def front_pages_current(site_dir: Path, day: date) -> bool:
+    """True when the Chinese and English home and today pages feature ``day``."""
+    token = f"{day.isoformat()}.html"
+    root = Path(site_dir)
+    for name in _FRONT_PAGES:
+        path = root / name
+        if not path.is_file():
+            return False
+        if token not in path.read_text(encoding="utf-8"):
+            return False
+    return True
+
+
+def daily_publish_action(
+    *,
+    page_exists: bool,
+    niv_present: bool,
+    fronts_current: bool,
+    force: bool = False,
+) -> str:
+    """What Daily Publish should do: ``fetch``, ``roll``, or ``skip``.
+
+    A prebuilt day page is not enough. The front pages must already name
+    that Taipei date, or the homepage stays on yesterday.
+    """
+    if force or not page_exists or not niv_present:
+        return "fetch"
+    if fronts_current:
+        return "skip"
+    return "roll"
 # Public GitHub Pages base (project site). Used for sitemap.xml and robots.txt.
 _SITE_BASE_URL = "https://mannatoday.github.io/daily-texts"
 # Sized icons and the share card, copied from inputs/brand.
@@ -258,7 +298,8 @@ class StaticSitePublisher:
         day_path = self._site_dir / filename
 
         self._refresh_neighbor_nav(content.date, days)
-        self._write_today_page(featured_day(days))
+        shown = featured_day(days)
+        self._write_today_page(shown)
         index_path = self._site_dir / "index.html"
         self._write_index_and_archive(days)
         self._write_sitemap(days)
@@ -268,9 +309,26 @@ class StaticSitePublisher:
             f"Wrote {day_path}, en/{filename}, about.html, install.html, today.html, "
             f"archive.html, sitemap.xml, and updated {index_path}"
         )
-        self._write_service_worker()
+        self._write_service_worker(shown)
         logger.info(message)
         return PublishResult(channel=self.channel, success=True, message=message)
+
+    def roll_front(self, today: date | None = None) -> date | None:
+        """Point index and today at the Taipei date. Do not refetch verses.
+
+        Prebuilt pages after today stay on disk. They are not linked from
+        the home page or from today.html.
+        """
+        days = self._list_day_pages()
+        shown = featured_day(days, today=today)
+        if shown is None:
+            return None
+        self._write_today_page(shown)
+        self._write_index_and_archive(days)
+        self._write_sitemap(days)
+        self._write_robots_txt()
+        self._write_service_worker(shown)
+        return shown
 
     def _write_stylesheet(self) -> None:
         css_path = self._site_dir / "styles.css"
@@ -415,7 +473,7 @@ class StaticSitePublisher:
         """Write sitemap.xml for Search Console (home, about, archive, dated days)."""
         days = days if days is not None else self._list_day_pages()
         (self._site_dir / "sitemap.xml").write_text(
-            _build_sitemap(days),
+            _build_sitemap(days, featured=featured_day(days)),
             encoding="utf-8",
         )
 
@@ -447,22 +505,34 @@ class StaticSitePublisher:
         The copy keeps that day's canonical, so today.html is not a second URL
         for the same text. The language toggle still points at today.html.
         """
+        days = self._list_day_pages()
         if latest is None:
-            days = self._list_day_pages()
-            latest = days[0] if days else None
+            latest = featured_day(days)
         if latest is None:
             self._write_pair("today.html", _empty_today("zh"), _empty_today("en"))
             return
+        # today.html is the Taiwan date. A prebuilt later page is not "next".
+        prev_href, _next_href = _neighbors(latest, days)
         filename = f"{latest.isoformat()}.html"
         zh_src = self._site_dir / filename
         en_src = self._site_dir / "en" / filename
-        zh_html = _as_today_page(zh_src.read_text(encoding="utf-8"), lang="zh")
+        zh_html = _replace_day_nav(
+            _as_today_page(zh_src.read_text(encoding="utf-8"), lang="zh"),
+            prev_href,
+            None,
+            lang="zh",
+        )
         if not en_src.is_file():
             # An older day can be republished before its newer neighbor has an
             # English page. Keep the Chinese today URL working either way.
             (self._site_dir / "today.html").write_text(zh_html, encoding="utf-8")
             return
-        en_html = _as_today_page(en_src.read_text(encoding="utf-8"), lang="en")
+        en_html = _replace_day_nav(
+            _as_today_page(en_src.read_text(encoding="utf-8"), lang="en"),
+            prev_href,
+            None,
+            lang="en",
+        )
         self._write_pair("today.html", zh_html, en_html)
 
     def _list_day_pages(self) -> list[date]:
@@ -618,13 +688,14 @@ def _sitemap_pair(filename: str, lastmod: date | None) -> list[str]:
     ]
 
 
-def _build_sitemap(days: list[date]) -> str:
+def _build_sitemap(days: list[date], *, featured: date | None = None) -> str:
     """Sitemap for both languages: home, about, archive, and each dated page.
 
     Omits today.html (canonical points at the dated page), install.html, and
-    the Search Console verification file.
+    the Search Console verification file. Shell pages are dated with the
+    Taipei day on the home page, not a prebuilt later page.
     """
-    newest = days[0] if days else None
+    newest = featured if featured is not None else (days[0] if days else None)
     entries: list[str] = []
     entries.extend(_sitemap_pair("index.html", newest))
     entries.extend(_sitemap_pair("about.html", newest))
