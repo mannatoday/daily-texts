@@ -82,6 +82,41 @@ def main(argv: list[str] | None = None) -> None:
     )
     draft.add_argument("-v", "--verbose", action="store_true")
 
+    images = sub.add_parser(
+        "images",
+        help="Render the 1080×1350 share card and per-day Open Graph images",
+    )
+    images.add_argument("--date", type=_parse_date, default=None, help="One day YYYY-MM-DD")
+    images.add_argument("--all", action="store_true", help="Every dated page already in the site")
+    images.add_argument("--site", type=str, default=None, help="Site directory (default: SITE_DIR)")
+    images.add_argument(
+        "--compare",
+        type=str,
+        default=None,
+        help="Write a browser-vs-server comparison of --date into this directory",
+    )
+    images.add_argument("-v", "--verbose", action="store_true")
+
+    facebook = sub.add_parser(
+        "facebook",
+        help="Schedule Page cards. Publishing stays off unless FB_AUTOPOST_ENABLED=true",
+    )
+    facebook.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Check the Page token, write the card and caption, and do not publish.",
+    )
+    facebook.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="Decide which days need a post and write plan.json. Do not render.",
+    )
+    facebook.add_argument("--ahead", type=int, default=3, help="How many 06:00 mornings to cover")
+    facebook.add_argument("--site", type=str, default=None)
+    facebook.add_argument("--state", type=str, default=None, help="Schedule state JSON")
+    facebook.add_argument("--artifact-dir", type=str, default=None)
+    facebook.add_argument("-v", "--verbose", action="store_true")
+
     args = parser.parse_args(argv)
     _configure_logging(verbose=args.verbose)
 
@@ -93,6 +128,10 @@ def main(argv: list[str] | None = None) -> None:
         asyncio.run(_cmd_backfill(args))
     elif args.command == "draft-en-prayers":
         asyncio.run(_cmd_draft_en_prayers(args))
+    elif args.command == "images":
+        _cmd_images(args)
+    elif args.command == "facebook":
+        _cmd_facebook(args)
     else:
         parser.error(f"Unknown command: {args.command}")
 
@@ -188,6 +227,89 @@ async def _cmd_draft_en_prayers(args: argparse.Namespace) -> None:
         for day, error in report.failed:
             print(f"  - {day}: {error}")
         raise SystemExit(1)
+
+
+def _cmd_images(args: argparse.Namespace) -> None:
+    from pathlib import Path
+
+    from daily_texts.infrastructure.images.job import (
+        compare_with_browser,
+        render_all_published,
+        render_days,
+    )
+
+    site = Path(args.site) if args.site else Settings().site_dir
+    if args.all:
+        days = render_all_published(site)
+        print(f"Rendered {len(days)} published day(s) into {site}")
+    elif args.date is not None:
+        render_days(site, [args.date])
+        print(f"Rendered {args.date.isoformat()} into {site}")
+    else:
+        raise SystemExit("Pass --date YYYY-MM-DD or --all")
+    if args.compare:
+        if args.date is None:
+            raise SystemExit("--compare needs --date")
+        report = compare_with_browser(site, args.date, Path(args.compare))
+        for key, value in report.items():
+            print(f"{key}: {value}")
+
+
+def _cmd_facebook(args: argparse.Namespace) -> None:
+    import json
+    import os
+    from pathlib import Path
+
+    from daily_texts.infrastructure.images.facebook import GraphError, format_token_check
+    from daily_texts.infrastructure.images.job import run_facebook
+
+    if not args.dry_run and os.environ.get("FB_AUTOPOST_ENABLED") != "true":
+        message = (
+            "Refusing to publish to Facebook. "
+            "Set the repository variable FB_AUTOPOST_ENABLED to true. "
+            "A dry run still checks the Page token with GET /me and does not publish."
+        )
+        print(f"::error::{message}")
+        raise SystemExit(1)
+
+    site = Path(args.site) if args.site else Settings().site_dir
+    state = Path(args.state) if args.state else Path("data/fb_schedule.json")
+    artifact = Path(args.artifact_dir) if args.artifact_dir else Path("output/facebook")
+    try:
+        rows = run_facebook(
+            site_dir=site,
+            state_path=state,
+            artifact_dir=artifact,
+            ahead=args.ahead,
+            dry_run=args.dry_run,
+            page_id=os.environ.get("FB_PAGE_ID", ""),
+            token=os.environ.get("FB_PAGE_TOKEN", ""),
+            plan_only=args.plan_only,
+        )
+    except GraphError as exc:
+        print(f"::error::{exc}")
+        raise SystemExit(1) from exc
+
+    render = bool(rows) and (args.dry_run or any(row["action"] == "schedule" for row in rows))
+    for row in rows:
+        print(
+            f"{row['date']} {row['action']} at {row['scheduled_publish_time']}"
+            + (f" post_id={row['post_id']}" if row.get("post_id") else "")
+        )
+    if not rows:
+        print("No 06:00 Asia/Taipei slot is still inside the scheduling window.")
+    plan_path = artifact / "plan.json"
+    if plan_path.is_file():
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        token_summary = plan.get("token") or {}
+        if token_summary:
+            print(format_token_check(token_summary))
+    print(f"render={str(render).lower()}")
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as handle:
+            handle.write(f"render={str(render).lower()}\n")
+    print(f"Wrote {artifact / 'plan.json'}")
 
 
 def _save_verse_cache(bible: object) -> None:

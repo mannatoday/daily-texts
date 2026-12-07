@@ -177,6 +177,22 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert 'data-theme="dark"' in css
     assert "data-text-size" in css
     assert 'property="og:image"' in html
+    assert (
+        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.png"'
+        in html
+    )
+    assert (
+        'name="twitter:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.png"'
+        in html
+    )
+    english = (tmp_path / "en" / "2026-08-01.html").read_text(encoding="utf-8")
+    assert (
+        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/en/2026-08-01.png"'
+        in english
+    )
+    today = (tmp_path / "today.html").read_text(encoding="utf-8")
+    assert "og/2026-08-01.png" in today
+    assert 'content="https://mannatoday.github.io/daily-texts/og.png"' in index
     assert "icon-32.png" in html
     assert "traffic_type" in html
     assert "dailyTexts.notrack" in html

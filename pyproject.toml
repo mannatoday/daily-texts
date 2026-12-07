@@ -24,6 +24,10 @@ dev = [
     "pytest-asyncio>=0.23.0,<1",
     "respx>=0.21.0,<0.23",
 ]
+images = [
+    "playwright>=1.49",
+    "pillow>=10.4",
+]
 
 [project.scripts]
 daily-texts = "daily_texts.presentation.cli:main"
