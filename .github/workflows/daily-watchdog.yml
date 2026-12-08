@@ -1,5 +1,11 @@
-# Fail once per day if Daily Publish never produced today's site page.
-# Runs after the publish windows (19:00, 21:00, and 23:00 UTC), with delay buffer.
+# Fail once per day if Daily Publish never produced the page for this cron.
+# The cron is 05:00 UTC (13:00 Asia/Taipei), after the 19:00, 21:00, and
+# 23:00 UTC publish windows.
+#
+# GitHub may start the job late. After 16:00 UTC, Taipei is already the next
+# calendar day. A scheduled run checks the UTC date of this 05:00 cron, so a
+# start after Taipei midnight still verifies the day Daily Publish should
+# have produced by 13:00 Taipei (see daily_texts.watchdog.scheduled_expect_date).
 #
 # Optional email on failure — set all of:
 #   MAIL_USERNAME, MAIL_PASSWORD, MAIL_TO
@@ -61,8 +67,13 @@ jobs:
         run: |
           if [ -n "${{ inputs.expect_date }}" ]; then
             EXPECT="${{ inputs.expect_date }}"
+            echo "Manual date: ${EXPECT}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            EXPECT="$(PYTHONPATH=src python3 -c 'from datetime import datetime, timezone; from daily_texts.watchdog import scheduled_expect_date; print(scheduled_expect_date(datetime.now(timezone.utc)))')"
+            echo "Scheduled check date (05:00 UTC cron): ${EXPECT}"
           else
             EXPECT="$(TZ=Asia/Taipei date +%Y-%m-%d)"
+            echo "Manual run, Asia/Taipei today: ${EXPECT}"
           fi
           echo "expect_date=${EXPECT}" >> "$GITHUB_OUTPUT"
           echo "Checking publish for: ${EXPECT}"
@@ -125,9 +136,9 @@ jobs:
           to: ${{ env.MAIL_TO }}
           subject: "[daily-texts] Watchdog failed for ${{ steps.dates.outputs.expect_date }}"
           body: |
-            Daily Watchdog failed: today's site page is missing or incomplete.
+            Daily Watchdog failed: the site page for the scheduled check is missing or incomplete.
 
-            Date (Asia/Taipei): ${{ steps.dates.outputs.expect_date }}
+            Date: ${{ steps.dates.outputs.expect_date }}
             Trigger: ${{ steps.trigger.outputs.label }}
             Repository: ${{ github.repository }}
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
