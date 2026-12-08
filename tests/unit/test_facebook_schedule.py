@@ -544,3 +544,218 @@ def test_new_modules_do_not_send_note_text_to_analytics() -> None:
         text = path.read_text(encoding="utf-8")
         assert "gtag" not in text
         assert "note_saved" not in text
+
+
+_PHOTO_ID = "122102737995571490"
+_FIELD_ERROR = {
+    "error": {
+        "message": "(#100) Tried accessing nonexisting field (message)",
+        "type": "OAuthException",
+        "code": 100,
+    }
+}
+
+
+def _field_error(field: str) -> httpx.Response:
+    body = {
+        "error": {
+            "message": f"(#100) Tried accessing nonexisting field ({field})",
+            "type": "OAuthException",
+            "code": 100,
+        }
+    }
+    return httpx.Response(400, json=body)
+
+
+def test_stored_photo_id_is_still_present_without_requesting_message() -> None:
+    """The ids in fb_schedule.json are Photo ids. Photo has no message field."""
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        fields = request.url.params.get("fields") or ""
+        seen.append(fields)
+        if "message" in fields.split(","):
+            return httpx.Response(400, json=_FIELD_ERROR)
+        assert fields == "id"
+        return httpx.Response(200, json={"id": _PHOTO_ID})
+
+    graph = _graph(handler)
+    try:
+        assert graph.post_exists(_PHOTO_ID) is True
+    finally:
+        graph.close()
+    assert seen == ["id"]
+
+
+def test_deleted_photo_is_absent() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            400,
+            json={
+                "error": {
+                    "message": "(#803) Some of the aliases you requested do not exist",
+                    "code": 803,
+                }
+            },
+        )
+
+    graph = _graph(handler)
+    try:
+        assert graph.post_exists(_PHOTO_ID) is False
+    finally:
+        graph.close()
+
+
+def test_schedule_skips_a_stored_photo_and_does_not_post_again(tmp_path: Path) -> None:
+    """Reproduces runs 48002705506, 48008495351, and 48018758322.
+
+    scheduled_posts itself returned 200. The next call, GET of the Photo id
+    with fields=id,message,is_published, returned 400. That must count as
+    already scheduled.
+    """
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        fields = request.url.params.get("fields") or ""
+        calls.append(f"{request.method} {path} {fields}")
+        if path.endswith("/me"):
+            return _me()
+        if path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if path.endswith("/scheduled_posts") or path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": []})
+        if path.rstrip("/").endswith(_PHOTO_ID):
+            if fields != "id":
+                return httpx.Response(400, json=_FIELD_ERROR)
+            return httpx.Response(200, json={"id": _PHOTO_ID})
+        if request.method == "POST":
+            raise AssertionError("scheduled a duplicate of a photo that is still on the Page")
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    state_path = tmp_path / "fb_schedule.json"
+    state_path.write_text(
+        json.dumps(
+            {
+                "posts": {
+                    "2026-12-09": {
+                        "post_id": _PHOTO_ID,
+                        "photo_id": _PHOTO_ID,
+                        "scheduled_publish_time": "2026-12-09T06:00:00+08:00",
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    graph = _graph(handler)
+    now = datetime(2026, 12, 8, 14, 30, tzinfo=TAIPEI)
+    try:
+        rows = run_facebook(
+            site_dir=tmp_path / "site",
+            state_path=state_path,
+            artifact_dir=tmp_path / "out",
+            ahead=1,
+            dry_run=False,
+            now=now,
+            plan_only=True,
+            graph=graph,
+        )
+    finally:
+        graph.close()
+    assert rows == [
+        {
+            "date": "2026-12-09",
+            "action": "skip-state",
+            "scheduled_publish_time": "2026-12-09T06:00:00+08:00",
+            "post_id": _PHOTO_ID,
+        }
+    ]
+    photo_calls = [call for call in calls if _PHOTO_ID in call]
+    assert photo_calls == [f"GET /v27.0/{_PHOTO_ID} id"]
+    assert not any(call.startswith("POST") for call in calls)
+
+
+def test_deleted_photo_still_matches_a_scheduled_caption(tmp_path: Path) -> None:
+    posted = "https://mannatoday.github.io/daily-texts/2026-12-09.html?utm_source=facebook"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path.endswith("/me"):
+            return _me()
+        if path.endswith("/debug_token"):
+            return httpx.Response(400, json={"error": {"message": "app token", "code": 100}})
+        if path.endswith("/scheduled_posts"):
+            return httpx.Response(200, json={"data": [{"id": "999_9", "message": posted}]})
+        if path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": []})
+        if path.rstrip("/").endswith(_PHOTO_ID):
+            return httpx.Response(
+                400,
+                json={
+                    "error": {
+                        "message": "Unsupported get request. Object does not exist",
+                        "code": 100,
+                    }
+                },
+            )
+        if request.method == "POST":
+            raise AssertionError("scheduled a duplicate of a caption already on scheduled_posts")
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    state_path = tmp_path / "fb_schedule.json"
+    state_path.write_text(
+        json.dumps({"posts": {"2026-12-09": {"post_id": _PHOTO_ID}}}),
+        encoding="utf-8",
+    )
+    graph = _graph(handler)
+    now = datetime(2026, 12, 8, 14, 30, tzinfo=TAIPEI)
+    try:
+        rows = run_facebook(
+            site_dir=tmp_path / "site",
+            state_path=state_path,
+            artifact_dir=tmp_path / "out",
+            ahead=1,
+            dry_run=False,
+            now=now,
+            plan_only=True,
+            graph=graph,
+        )
+    finally:
+        graph.close()
+    assert rows[0]["action"] == "skip-remote"
+    assert rows[0]["post_id"] == "999_9"
+
+
+def test_listing_retries_without_message_and_reads_the_photo_caption() -> None:
+    posted = "https://mannatoday.github.io/daily-texts/2026-12-09.html?utm_source=facebook"
+    calls: list[tuple[str, str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        fields = request.url.params.get("fields") or ""
+        calls.append((path, fields))
+        if path.endswith("/scheduled_posts"):
+            names = fields.split(",")
+            if "message" in names:
+                return _field_error("message")
+            assert "name" in names
+            return httpx.Response(200, json={"data": [{"id": "photo_1", "name": posted}]})
+        if path.endswith("/published_posts"):
+            return httpx.Response(200, json={"data": []})
+        if path.endswith("/feed"):
+            raise AssertionError("scheduled_posts rejected message; feed is the wrong fallback")
+        return httpx.Response(404, json={"error": {"message": "no", "code": 100}})
+
+    graph = _graph(handler)
+    try:
+        found = graph.list_messages()
+    finally:
+        graph.close()
+    assert found == [("photo_1", posted)]
+    assert message_has_day(found[0][1], datetime(2026, 12, 9).date())
+    scheduled = [fields for path, fields in calls if path.endswith("/scheduled_posts")]
+    assert scheduled == [
+        "id,message,scheduled_publish_time,is_published",
+        "id,scheduled_publish_time,is_published,name",
+    ]

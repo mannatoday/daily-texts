@@ -37,6 +37,9 @@ _CJK_PUNCT = "，。、；：？！「」『』（）〔〕【】—…·・％�
 TOKEN_CODES = {102, 190, 463, 467}
 _HASHTAG = re.compile(r"(?:^|\s)#\S+")
 _TOKEN_IN_TEXT = re.compile(r"(?i)(access_token=)[^&\s]+")
+_UNSUPPORTED_FIELD = re.compile(r"nonexisting field \(([^)]+)\)", re.IGNORECASE)
+# Page Post fields. A Photo from POST /photos has no `message`; its caption is `name`.
+_LISTING_FIELDS = ("id", "message", "scheduled_publish_time", "is_published")
 
 
 class GraphError(RuntimeError):
@@ -380,6 +383,39 @@ def is_missing_object(err: dict) -> bool:
     return "does not exist" in message or "unsupported get request" in message
 
 
+def unsupported_field(err: dict) -> str:
+    """Field named by `(#100) Tried accessing nonexisting field (message)`.
+
+    Empty when the error is something else. Code 100 is also used for
+    unrelated failures such as an unknown edge, so the message has to match.
+    """
+    if err.get("code") not in (None, 100):
+        return ""
+    match = _UNSUPPORTED_FIELD.search(str(err.get("message") or ""))
+    return match.group(1) if match else ""
+
+
+def listing_text(item: dict) -> str:
+    """Caption text Graph stored for this scheduled or published photo.
+
+    A Page Post keeps the caption in `message`. A Photo node keeps it in `name`.
+    """
+    message = str(item.get("message") or "").strip()
+    if message:
+        return message
+    return str(item.get("name") or "").strip()
+
+
+def _listing_rows(response: httpx.Response) -> list[tuple[str, str]]:
+    rows: list[tuple[str, str]] = []
+    body = response.json()
+    data = body.get("data") if isinstance(body, dict) else None
+    for item in data or []:
+        if isinstance(item, dict):
+            rows.append((str(item.get("id") or ""), listing_text(item)))
+    return rows
+
+
 def token_failure_message(err: dict) -> str:
     detail = err.get("message") or "the token was rejected"
     return (
@@ -488,14 +524,7 @@ class PageGraph:
         return found
 
     def _edge_messages(self, edge: str) -> list[tuple[str, str]]:
-        response = self._client.get(
-            self._url(f"{self.page_id}/{edge}"),
-            params={
-                "fields": "id,message,scheduled_publish_time,is_published",
-                "limit": "100",
-                "access_token": self._token,
-            },
-        )
+        response = self._get_listing(f"{self.page_id}/{edge}")
         if response.status_code >= 400:
             err = parse_error(response, self._token)
             if is_token_error(err):
@@ -503,32 +532,59 @@ class PageGraph:
             if edge == "scheduled_posts":
                 return self._feed_messages()
             raise _error_from(response, self._token)
-        rows: list[tuple[str, str]] = []
-        for item in response.json().get("data") or []:
-            if isinstance(item, dict):
-                rows.append((str(item.get("id") or ""), str(item.get("message") or "")))
-        return rows
+        return _listing_rows(response)
 
     def _feed_messages(self) -> list[tuple[str, str]]:
-        response = self._client.get(
-            self._url(f"{self.page_id}/feed"),
-            params={
-                "fields": "id,message,scheduled_publish_time,is_published",
-                "limit": "100",
-                "access_token": self._token,
-            },
-        )
+        response = self._get_listing(f"{self.page_id}/feed")
         self._raise_for_status(response)
-        rows: list[tuple[str, str]] = []
-        for item in response.json().get("data") or []:
-            if isinstance(item, dict):
-                rows.append((str(item.get("id") or ""), str(item.get("message") or "")))
-        return rows
+        return _listing_rows(response)
+
+    def _get_listing(self, path: str) -> httpx.Response:
+        """GET a Page edge, dropping any field that node type does not have.
+
+        `scheduled_posts` and `published_posts` are Page Posts, and `message`
+        is valid there. The ids in `data/fb_schedule.json` are Photo ids from
+        `POST /photos`. A Photo has no `message`. If an edge rejects `message`,
+        retry with the Photo caption field `name` so the date URL is still
+        visible to the idempotency check.
+        """
+        fields = list(_LISTING_FIELDS)
+        dropped: set[str] = set()
+        while True:
+            response = self._client.get(
+                self._url(path),
+                params={
+                    "fields": ",".join(fields),
+                    "limit": "100",
+                    "access_token": self._token,
+                },
+            )
+            if response.status_code < 400:
+                return response
+            err = parse_error(response, self._token)
+            field = unsupported_field(err)
+            if not field or field not in fields or field in dropped:
+                return response
+            dropped.add(field)
+            fields.remove(field)
+            if field == "message" and "name" not in fields:
+                fields.append("name")
+            if not fields:
+                return response
 
     def post_exists(self, post_id: str) -> bool:
+        """Whether this id is still a Post or the Photo we uploaded.
+
+        `POST /{page-id}/photos` returns a Photo id. On this Page that id is
+        what gets stored as `post_id` (it matches `photo_id` in
+        `data/fb_schedule.json`). Photo has no `message` or `is_published`.
+        Requesting them returns
+        `(#100) Tried accessing nonexisting field (message)` even though the
+        photo is still scheduled. `id` exists on both Photo and Page Post.
+        """
         response = self._client.get(
             self._url(post_id),
-            params={"fields": "id,message,is_published", "access_token": self._token},
+            params={"fields": "id", "access_token": self._token},
         )
         if response.status_code < 400:
             return True
@@ -537,6 +593,10 @@ class PageGraph:
             raise _error_from(response, self._token)
         if is_missing_object(err):
             return False
+        if unsupported_field(err):
+            # The node was found. The field we asked for is absent on its type.
+            # Treat it as present so this day is not scheduled a second time.
+            return True
         raise _error_from(response, self._token)
 
     def publish_photo(self, png: bytes, caption: str) -> dict:
