@@ -1383,26 +1383,25 @@
     return text[key];
   }
 
-  function mountAdvent() {
-    var cal = document.querySelector("main .cal");
-    if (!cal || cal.closest(".cal-pop") || document.querySelector(".advent")) return;
-    var model = buildAdvent({ today: iso(new Date()), read: readMap(READ_KEY) });
-    if (!model) return;
-
+  // One star, built once per page. `compact` drops the note and shrinks it, for the
+  // home card, notebook and daily page. `headingTag` keeps the page's heading order.
+  function adventSection(model, compact, headingTag) {
     var section = document.createElement("section");
-    section.className = "advent";
+    section.className = "advent" + (compact ? " advent--compact" : "");
     section.setAttribute("aria-labelledby", "advent-title");
 
-    var title = document.createElement("h2");
+    var title = document.createElement(headingTag);
     title.className = "advent__title";
     title.id = "advent-title";
     title.textContent = adventText("title");
     section.appendChild(title);
 
-    var note = document.createElement("p");
-    note.className = "advent__note";
-    note.textContent = adventText("note");
-    section.appendChild(note);
+    if (!compact) {
+      var note = document.createElement("p");
+      note.className = "advent__note";
+      note.textContent = adventText("note");
+      section.appendChild(note);
+    }
 
     var size = 240;
     var ns = "http://www.w3.org/2000/svg";
@@ -1410,9 +1409,7 @@
     svg.setAttribute("viewBox", "0 0 " + size + " " + size);
     svg.setAttribute("class", "advent__star");
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", adventText("label", {
-      lit: model.litRays
-    }));
+    svg.setAttribute("aria-label", adventText("label", { lit: model.litRays }));
     var c = size / 2;
     var paths = adventPaths(c, c, 112, 36, Math.PI / 24);
     model.rays.forEach(function (ray, index) {
@@ -1438,8 +1435,35 @@
     summary.className = "advent__summary";
     summary.textContent = adventText("summary", { lit: model.litRays, centre: model.centre.lit });
     section.appendChild(summary);
+    return section;
+  }
 
-    cal.parentNode.insertBefore(section, cal.nextSibling);
+  // Each page gets at most one star, placed where it reads naturally:
+  // calendar (full, under the month grid), home card, notebook, daily page.
+  function mountAdvent() {
+    if (document.querySelector(".advent")) return;
+    var model = buildAdvent({ today: iso(new Date()), read: readMap(READ_KEY) });
+    if (!model) return;
+
+    var cal = document.querySelector("main .cal");
+    if (cal && !cal.closest(".cal-pop")) {
+      cal.parentNode.insertBefore(adventSection(model, false, "h2"), cal.nextSibling);
+      return;
+    }
+    var home = document.querySelector("section.today-open");
+    if (home) {
+      home.appendChild(adventSection(model, true, "p"));
+      return;
+    }
+    var notebook = document.querySelector("main section.notebook");
+    if (notebook) {
+      notebook.parentNode.insertBefore(adventSection(model, true, "h2"), notebook);
+      return;
+    }
+    var share = document.querySelector("article .day-share");
+    if (share) {
+      share.parentNode.insertBefore(adventSection(model, true, "p"), share.nextSibling);
+    }
   }
 
   function start() {

@@ -2553,3 +2553,21 @@ a.heatmap__cell:hover {
     transition: none;
   }
 }
+
+/* Compact star for the home card, notebook and daily page. */
+.advent--compact {
+  margin: 1rem 0 0;
+}
+
+.advent--compact .advent__title {
+  font-size: 0.9rem;
+}
+
+.advent--compact .advent__star {
+  width: min(140px, 50vw);
+  margin-top: 0.5rem;
+}
+
+.advent--compact .advent__summary {
+  font-size: 0.8rem;
+}
