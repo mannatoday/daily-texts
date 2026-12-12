@@ -29,6 +29,8 @@ DEFAULT_AHEAD = 3
 UTM = "utm_source=facebook&utm_medium=social&utm_campaign=daily_post"
 SITE_PAGE = "https://mannatoday.github.io/daily-texts"
 LOSUNGEN_CREDIT = "© Evangelische Brüder-Unität – Herrnhuter Brüdergemeine"
+HERRNHUTER_URL = "https://www.herrnhuter.de"
+LOSUNGEN_MORE_URL = "Weitere Informationen finden Sie hier: https://www.losungen.de"
 HASHTAG = "#摩拉維亞每日箴言"
 _WEEKDAY = "一二三四五六日"
 _OT_HAN_LIMIT = 60
@@ -305,6 +307,8 @@ def caption_for(payload: dict) -> str:
         page_url(day),
         "",
         f"{label}｜{LOSUNGEN_CREDIT}",
+        HERRNHUTER_URL,
+        LOSUNGEN_MORE_URL,
         HASHTAG,
     ]
     text = "\n".join(lines).strip() + "\n"
@@ -599,7 +603,7 @@ class PageGraph:
             return True
         raise _error_from(response, self._token)
 
-    def publish_photo(self, png: bytes, caption: str) -> dict:
+    def publish_photo(self, image: bytes, caption: str) -> dict:
         """Publish one photo now. No scheduled_publish_time."""
         response = self._client.post(
             self._url(f"{self.page_id}/photos"),
@@ -608,7 +612,7 @@ class PageGraph:
                 "published": "true",
                 "access_token": self._token,
             },
-            files={"source": ("daily-text.png", png, "image/png")},
+            files={"source": ("daily-text.jpg", image, "image/jpeg")},
         )
         self._raise_for_status(response)
         body = response.json()
@@ -616,7 +620,7 @@ class PageGraph:
             raise GraphError("Facebook accepted the upload but returned no post id.")
         return body
 
-    def schedule_photo(self, png: bytes, caption: str, when: datetime) -> dict:
+    def schedule_photo(self, image: bytes, caption: str, when: datetime) -> dict:
         # published=false plus scheduled_publish_time. temporary=true cannot be scheduled.
         response = self._client.post(
             self._url(f"{self.page_id}/photos"),
@@ -626,7 +630,7 @@ class PageGraph:
                 "scheduled_publish_time": str(int(when.timestamp())),
                 "access_token": self._token,
             },
-            files={"source": ("daily-text.png", png, "image/png")},
+            files={"source": ("daily-text.jpg", image, "image/jpeg")},
         )
         self._raise_for_status(response)
         body = response.json()

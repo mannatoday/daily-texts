@@ -493,8 +493,8 @@ LOSUNGEN_ATTRIBUTION_EN_HTML = (
     "Evangelische Brüder-Unität – Herrnhuter Brüdergemeine"
     "</a>"
     " · "
-    '<a href="https://www.losungen.de/" rel="noopener noreferrer">'
-    "More information at losungen.de"
+    '<a href="https://www.losungen.de/" rel="noopener noreferrer" lang="de">'
+    "Weitere Informationen finden Sie hier."
     "</a>"
     "</p>"
 )

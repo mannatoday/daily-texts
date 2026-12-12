@@ -35,22 +35,27 @@ _OG_DESCRIPTION = re.compile(r'<meta property="og:description" content="([^"]*)"
 _CANONICAL_DATE = re.compile(r'rel="canonical" href="[^"]*?(\d{4}-\d{2}-\d{2})\.html"')
 
 
+# Newly rendered cards and Open Graph images. Pages already pointing at a
+# committed .png keep that file; this suffix is only for the next render.
+IMAGE_SUFFIX = ".jpg"
+
+
 def og_image_url(day: date, lang: str) -> str:
-    name = f"{day.isoformat()}.png"
+    name = f"{day.isoformat()}{IMAGE_SUFFIX}"
     if lang == "en":
         return f"{SITE_ORIGIN}/og/en/{name}"
     return f"{SITE_ORIGIN}/og/{name}"
 
 
 def og_image_path(site_dir: Path, day: date, lang: str) -> Path:
-    name = f"{day.isoformat()}.png"
+    name = f"{day.isoformat()}{IMAGE_SUFFIX}"
     if lang == "en":
         return site_dir / "og" / "en" / name
     return site_dir / "og" / name
 
 
 def card_path(site_dir: Path, day: date) -> Path:
-    return site_dir / "cards" / f"{day.isoformat()}.png"
+    return site_dir / "cards" / f"{day.isoformat()}{IMAGE_SUFFIX}"
 
 
 def page_path(site_dir: Path, day: date, lang: str) -> Path:

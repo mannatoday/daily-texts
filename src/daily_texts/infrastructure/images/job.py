@@ -7,6 +7,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 
+from daily_texts.infrastructure.images.encode import encode_jpeg
 from daily_texts.infrastructure.images.facebook import (
     DEFAULT_AHEAD,
     PageGraph,
@@ -49,12 +50,12 @@ def render_published_day(renderer: CardRenderer, site_dir: Path, day: date) -> d
         raise FileNotFoundError(f"missing {zh}")
     card_png, _meta = renderer.render(zh, width=CARD_WIDTH, height=CARD_HEIGHT)
     card_dest = card_path(site_dir, day)
-    _write_bytes(card_dest, card_png)
+    _write_bytes(card_dest, encode_jpeg(card_png))
     written["card"] = card_dest
 
     og_png, _og_meta = renderer.render(zh, width=OG_WIDTH, height=OG_HEIGHT)
     og_dest = og_image_path(site_dir, day, "zh")
-    _write_bytes(og_dest, og_png)
+    _write_bytes(og_dest, encode_jpeg(og_png))
     written["og"] = og_dest
     apply_og_tags(zh, og_image_url(day, "zh"))
     _sync_today(site_dir, day, "zh")
@@ -62,7 +63,7 @@ def render_published_day(renderer: CardRenderer, site_dir: Path, day: date) -> d
     if en.is_file():
         en_png, _en_meta = renderer.render(en, width=OG_WIDTH, height=OG_HEIGHT)
         en_dest = og_image_path(site_dir, day, "en")
-        _write_bytes(en_dest, en_png)
+        _write_bytes(en_dest, encode_jpeg(en_png))
         written["og_en"] = en_dest
         apply_og_tags(en, og_image_url(day, "en"))
         _sync_today(site_dir, day, "en")
@@ -208,14 +209,15 @@ def publish_facebook_now(
         if png_loader is None:
             with CardRenderer() as renderer:
                 png, _meta = renderer.render(page, width=CARD_WIDTH, height=CARD_HEIGHT)
+            image = encode_jpeg(png)
         else:
-            png = png_loader(page)
-        _write_bytes(artifact_dir / f"{day.isoformat()}.png", png)
+            image = png_loader(page)
+        _write_bytes(artifact_dir / f"{day.isoformat()}.jpg", image)
         if dry_run:
             summary = [{"date": day.isoformat(), "action": "publish", "post_id": ""}]
             _write_plan(artifact_dir, summary, render=True, token_check=token_check)
             return summary
-        body = client.publish_photo(png, caption)
+        body = client.publish_photo(image, caption)
         post_id = str(body.get("post_id") or body.get("id") or "")
         print(f"Published {day.isoformat()} now (post {post_id}).")
         summary = [{"date": day.isoformat(), "action": "published", "post_id": post_id}]
@@ -287,13 +289,14 @@ def run_facebook(
                 if item.action != "schedule" and not dry_run:
                     continue
                 png, _meta = renderer.render(page, width=CARD_WIDTH, height=CARD_HEIGHT)
-                _write_bytes(artifact_dir / f"{item.day.isoformat()}.png", png)
+                image = encode_jpeg(png)
+                _write_bytes(artifact_dir / f"{item.day.isoformat()}.jpg", image)
                 if dry_run or item.action != "schedule":
                     continue
                 when = scheduled_at(item.day, current)
                 if when is None:
                     continue
-                body = client.schedule_photo(png, caption, when)
+                body = client.schedule_photo(image, caption, when)
                 state.setdefault("posts", {})[item.day.isoformat()] = {
                     "post_id": str(body.get("post_id") or body.get("id") or ""),
                     "photo_id": str(body.get("id") or ""),
