@@ -1039,12 +1039,242 @@
     loadDates();
   }
 
+  /* heatmap:begin — pure logic, no DOM. tests/unit/test_heatmap.py runs this block in node. */
+  var HM_DAY = 86400000;
+
+  function hmTwo(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function hmIso(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + hmTwo(d.getUTCMonth() + 1) + "-" + hmTwo(d.getUTCDate());
+  }
+
+  // "YYYY-MM-DD" to UTC milliseconds, or null when it is not a real calendar date.
+  // UTC keeps the day arithmetic free of time zones and daylight saving.
+  function hmParse(text) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+    if (!match) return null;
+    var ms = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    return isNaN(ms) || hmIso(ms) !== text ? null : ms;
+  }
+
+  // Weeks start on Sunday. A cell is null when it falls outside [start, today].
+  // The window is the last `span` days (default 365), but never earlier than
+  // `first`, the first day that has a page.
+  function buildHeatmap(opts) {
+    var todayMs = hmParse(opts && opts.today);
+    if (todayMs === null) return null;
+    var firstMs = hmParse(opts.first);
+    var span = opts.span > 0 ? Math.floor(opts.span) : 365;
+    var startMs = todayMs - (span - 1) * HM_DAY;
+    if (firstMs !== null && firstMs > startMs) startMs = firstMs;
+    if (startMs > todayMs) startMs = todayMs;
+    var read = opts.read || {};
+    var notes = opts.notes || {};
+    var available = opts.available || null;
+    var todayIso = hmIso(todayMs);
+
+    var weeks = [];
+    var labels = [];
+    var gridStart = startMs - new Date(startMs).getUTCDay() * HM_DAY;
+    for (var weekMs = gridStart; weekMs <= todayMs; weekMs += 7 * HM_DAY) {
+      var week = [];
+      var firstOfMonth = 0;
+      var firstMonth = 0;
+      for (var weekday = 0; weekday < 7; weekday++) {
+        var ms = weekMs + weekday * HM_DAY;
+        if (ms < startMs || ms > todayMs) {
+          week.push(null);
+          continue;
+        }
+        var iso = hmIso(ms);
+        var note = typeof notes[iso] === "string" ? notes[iso].trim() : "";
+        week.push({
+          date: iso,
+          weekday: weekday,
+          state: note ? "noted" : read[iso] ? "read" : "none",
+          linked: available ? !!available[iso] : true,
+          today: iso === todayIso
+        });
+        var dayOfMonth = Number(iso.slice(8));
+        if (!firstMonth) firstMonth = Number(iso.slice(5, 7));
+        if (dayOfMonth === 1) firstOfMonth = Number(iso.slice(5, 7));
+      }
+      if (firstOfMonth) labels.push({ col: weeks.length, month: firstOfMonth });
+      else if (!weeks.length) labels.push({ col: 0, month: firstMonth });
+      weeks.push(week);
+    }
+    // The opening label is dropped when the next month starts right after it.
+    if (labels.length > 1 && labels[1].col - labels[0].col < 3) labels.shift();
+
+    var year = todayIso.slice(0, 4);
+    var month = todayIso.slice(0, 7);
+    var summary = { year: 0, month: 0, notes: 0 };
+    Object.keys(read).forEach(function (key) {
+      if (!read[key] || hmParse(key) === null || key > todayIso) return;
+      if (key.slice(0, 4) === year) summary.year += 1;
+      if (key.slice(0, 7) === month) summary.month += 1;
+    });
+    Object.keys(notes).forEach(function (key) {
+      if (typeof notes[key] !== "string" || !notes[key].trim()) return;
+      if (hmParse(key) === null || key > todayIso) return;
+      if (key.slice(0, 4) === year) summary.notes += 1;
+    });
+    return { weeks: weeks, labels: labels, summary: summary, start: hmIso(startMs), end: todayIso };
+  }
+  /* heatmap:end */
+
+  function heatmapText(key) {
+    var en = english();
+    var text = {
+      title: en ? "Your year" : "年度紀錄",
+      none: en ? "Not read" : "未讀",
+      read: en ? "Read" : "已讀",
+      noted: en ? "With a note" : "有默想",
+      scroll: en ? "Reading record by day, scrolls sideways" : "每日讀經紀錄，可左右捲動"
+    };
+    return text[key];
+  }
+
+  function heatmapSummary(summary) {
+    if (english()) {
+      return "This month " + summary.month + (summary.month === 1 ? " day" : " days") +
+        " · This year " + summary.year + (summary.year === 1 ? " day" : " days") +
+        " · Notes " + summary.notes;
+    }
+    return "本月 " + summary.month + " 天 · 今年 " + summary.year + " 天 · 默想 " + summary.notes + " 則";
+  }
+
+  function heatmapCellLabel(cell) {
+    var parts = cell.date.split("-");
+    var month = Number(parts[1]);
+    var day = Number(parts[2]);
+    var state = heatmapText(cell.state);
+    if (english()) {
+      var names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      return days[cell.weekday] + ", " + names[month - 1] + " " + day + ": " + state;
+    }
+    var zhDays = ["日", "一", "二", "三", "四", "五", "六"];
+    return month + " 月 " + day + " 日（星期" + zhDays[cell.weekday] + "）：" + state;
+  }
+
+  function heatmapMonthName(month) {
+    if (english()) {
+      return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1];
+    }
+    return month + " 月";
+  }
+
+  function mountHeatmap() {
+    var cal = document.querySelector("main .cal");
+    if (!cal || cal.closest(".cal-pop") || document.querySelector(".heatmap")) return;
+    var available = {};
+    var first = "";
+    Array.prototype.forEach.call(document.querySelectorAll("main a.cal-day[data-date]"), function (link) {
+      var date = link.getAttribute("data-date") || "";
+      available[date] = true;
+      if (!first || date < first) first = date;
+    });
+    if (!first) return;
+    var model = buildHeatmap({
+      today: iso(new Date()),
+      first: first,
+      read: readMap(READ_KEY),
+      notes: readMap(NOTE_KEY),
+      available: available
+    });
+    if (!model || !model.weeks.length) return;
+
+    var section = document.createElement("section");
+    section.className = "heatmap";
+    section.setAttribute("aria-labelledby", "heatmap-title");
+
+    var title = document.createElement("h2");
+    title.className = "heatmap__title";
+    title.id = "heatmap-title";
+    title.textContent = heatmapText("title");
+    section.appendChild(title);
+
+    var summary = document.createElement("p");
+    summary.className = "heatmap__summary";
+    summary.textContent = heatmapSummary(model.summary);
+    section.appendChild(summary);
+
+    var scroll = document.createElement("div");
+    scroll.className = "heatmap__scroll";
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "group");
+    scroll.setAttribute("aria-label", heatmapText("scroll"));
+    var grid = document.createElement("div");
+    grid.className = "heatmap__grid";
+    grid.style.setProperty("--hm-cols", String(model.weeks.length));
+
+    model.labels.forEach(function (label) {
+      var node = document.createElement("span");
+      node.className = "heatmap__month";
+      node.textContent = heatmapMonthName(label.month);
+      node.style.gridRow = "1";
+      node.style.gridColumn = label.col + 2 + " / span 3";
+      grid.appendChild(node);
+    });
+    var dowNames = english() ? ["", "Mon", "", "Wed", "", "Fri", ""] : ["", "一", "", "三", "", "五", ""];
+    dowNames.forEach(function (name, index) {
+      if (!name) return;
+      var node = document.createElement("span");
+      node.className = "heatmap__dow";
+      node.textContent = name;
+      node.style.gridRow = String(index + 2);
+      node.style.gridColumn = "1";
+      grid.appendChild(node);
+    });
+    model.weeks.forEach(function (week, col) {
+      week.forEach(function (cell, row) {
+        if (!cell) return;
+        var label = heatmapCellLabel(cell);
+        var node = document.createElement(cell.linked ? "a" : "span");
+        node.className = "heatmap__cell heatmap__cell--" + cell.state + (cell.today ? " heatmap__cell--today" : "");
+        node.setAttribute("aria-label", label);
+        node.title = label;
+        if (cell.linked) {
+          node.setAttribute("href", cell.date + ".html");
+          // The month calendar above is the keyboard path; 90+ extra tab stops would bury it.
+          node.tabIndex = -1;
+        }
+        node.style.gridRow = String(row + 2);
+        node.style.gridColumn = String(col + 2);
+        grid.appendChild(node);
+      });
+    });
+    scroll.appendChild(grid);
+    section.appendChild(scroll);
+
+    var legend = document.createElement("p");
+    legend.className = "heatmap__legend";
+    ["none", "read", "noted"].forEach(function (state) {
+      var swatch = document.createElement("span");
+      swatch.className = "heatmap__cell heatmap__cell--" + state;
+      swatch.setAttribute("aria-hidden", "true");
+      var text = document.createElement("span");
+      text.textContent = heatmapText(state);
+      legend.appendChild(swatch);
+      legend.appendChild(text);
+    });
+    section.appendChild(legend);
+
+    cal.parentNode.insertBefore(section, cal.nextSibling);
+    try { scroll.scrollLeft = scroll.scrollWidth; } catch (err) {}
+  }
+
   function start() {
     var date = pageDate();
     if (date) mountDay(date);
     openThisMonth();
     openHashedDay();
     markCalendar();
+    mountHeatmap();
     markHome();
     mountNotebook();
     markTab();
