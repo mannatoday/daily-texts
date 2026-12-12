@@ -1133,18 +1133,20 @@
       none: en ? "Not read" : "未讀",
       read: en ? "Read" : "已讀",
       noted: en ? "With a note" : "有默想",
-      scroll: en ? "Reading record by day, scrolls sideways" : "每日讀經紀錄，可左右捲動"
+      scroll: en ? "Reading record by day, scrolls sideways" : "每日讀經紀錄，可左右捲動",
+      view: en ? "Calendar view" : "月曆檢視",
+      month: en ? "Month" : "月",
+      year: en ? "Year" : "年"
     };
     return text[key];
   }
 
   function heatmapSummary(summary) {
     if (english()) {
-      return "This month " + summary.month + (summary.month === 1 ? " day" : " days") +
-        " · This year " + summary.year + (summary.year === 1 ? " day" : " days") +
-        " · Notes " + summary.notes;
+      return "Read " + summary.year + (summary.year === 1 ? " day" : " days") + " this year, " +
+        summary.month + " this month, " + summary.notes + (summary.notes === 1 ? " note" : " notes");
     }
-    return "本月 " + summary.month + " 天 · 今年 " + summary.year + " 天 · 默想 " + summary.notes + " 則";
+    return "今年讀了 " + summary.year + " 天，本月 " + summary.month + " 天，默想 " + summary.notes + " 則";
   }
 
   function heatmapCellLabel(cell) {
@@ -1191,6 +1193,7 @@
     var section = document.createElement("section");
     section.className = "heatmap";
     section.setAttribute("aria-labelledby", "heatmap-title");
+    section.hidden = true;
 
     var title = document.createElement("h2");
     title.className = "heatmap__title";
@@ -1220,7 +1223,7 @@
       node.style.gridColumn = label.col + 2 + " / span 3";
       grid.appendChild(node);
     });
-    var dowNames = english() ? ["", "Mon", "", "Wed", "", "Fri", ""] : ["", "一", "", "三", "", "五", ""];
+    var dowNames = english() ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["日", "一", "二", "三", "四", "五", "六"];
     dowNames.forEach(function (name, index) {
       if (!name) return;
       var node = document.createElement("span");
@@ -1265,7 +1268,45 @@
     section.appendChild(legend);
 
     cal.parentNode.insertBefore(section, cal.nextSibling);
-    try { scroll.scrollLeft = scroll.scrollWidth; } catch (err) {}
+
+    // 月｜年: the month calendar stays the default; the year grid is one tap away.
+    var switcher = document.createElement("div");
+    switcher.className = "cal-view";
+    switcher.setAttribute("role", "group");
+    switcher.setAttribute("aria-label", heatmapText("view"));
+    var buttons = {};
+    ["month", "year"].forEach(function (name) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "cal-view__btn";
+      button.textContent = heatmapText(name);
+      button.setAttribute("aria-pressed", name === "month" ? "true" : "false");
+      button.addEventListener("click", function () {
+        var year = name === "year";
+        cal.hidden = year;
+        section.hidden = !year;
+        buttons.month.setAttribute("aria-pressed", year ? "false" : "true");
+        buttons.year.setAttribute("aria-pressed", year ? "true" : "false");
+        // Newest weeks are on the right; scrolling only works once the grid is visible.
+        if (year) {
+          try { scroll.scrollLeft = scroll.scrollWidth; } catch (err) {}
+        }
+      });
+      buttons[name] = button;
+      switcher.appendChild(button);
+    });
+    var before = cal.previousElementSibling;
+    var streakLine = before && before.classList.contains("practice-streak") ? before : null;
+    var streakHidden = streakLine ? streakLine.hidden : true;
+    var anchor = streakLine || cal;
+    anchor.parentNode.insertBefore(switcher, anchor);
+    buttons.year.addEventListener("click", function () {
+      // The year view stays purely encouraging, so the streak line only shows in the month view.
+      if (streakLine) streakLine.hidden = true;
+    });
+    buttons.month.addEventListener("click", function () {
+      if (streakLine) streakLine.hidden = streakHidden;
+    });
   }
 
   function start() {

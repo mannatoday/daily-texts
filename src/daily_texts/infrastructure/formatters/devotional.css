@@ -2384,7 +2384,7 @@ footer.site-foot {
 
 /* Year heatmap on the calendar page. Positive-only: an unread day is just a quiet cell. */
 .heatmap {
-  margin: 1.75rem 0 0;
+  margin: 1.75rem 0 2.25rem;
 }
 
 .heatmap__title {
@@ -2462,6 +2462,37 @@ a.heatmap__cell:hover {
 
 .heatmap__legend .heatmap__cell:not(:first-child) {
   margin-left: 0.5rem;
+}
+
+.cal[hidden],
+.heatmap[hidden] {
+  display: none;
+}
+
+.cal-view {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0 auto 1rem;
+}
+
+.cal-view__btn {
+  min-width: 3.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cal-view__btn[aria-pressed="true"] {
+  border-color: var(--lamp);
+  background: color-mix(in srgb, var(--lamp) 22%, transparent);
+  color: var(--text);
 }
 
 @media (max-width: 480px) {
