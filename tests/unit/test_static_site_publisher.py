@@ -71,6 +71,42 @@ def test_prebuilt_future_pages_still_roll_index_and_today_forward(tmp_path: Path
     assert daily_publish_action(page_exists=True, niv_present=True, fronts_current=True, force=True) == "fetch"
 
 
+def test_roll_front_refreshes_shared_assets(tmp_path: Path) -> None:
+    """Prebuilt days only roll the front pages, so the roll must also update assets."""
+    publisher = StaticSitePublisher(tmp_path)
+    today = date(2026, 12, 8)
+    asyncio.run(publisher.publish([], _sample(today)))
+    source = Path(__file__).resolve().parents[2] / "src/daily_texts/infrastructure/publishers"
+    expected_js = (source / "practice.js").read_text(encoding="utf-8")
+
+    # An older deploy left stale copies of the shared scripts and stylesheet.
+    (tmp_path / "practice.js").write_text("// stale\n", encoding="utf-8")
+    (tmp_path / "styles.css").write_text("/* stale */\n", encoding="utf-8")
+    sw = tmp_path / "sw.js"
+    sw.write_text(sw.read_text(encoding="utf-8").replace("daily-texts-", "daily-texts-stale", 1), encoding="utf-8")
+
+    assert publisher.roll_front(today=today) == today
+    assert (tmp_path / "practice.js").read_text(encoding="utf-8") == expected_js
+    assert "stale" not in (tmp_path / "styles.css").read_text(encoding="utf-8")
+    # The service worker cache name follows the assets, so installed apps drop the old copies.
+    assert (tmp_path / "sw.js").read_text(encoding="utf-8").splitlines()[0].startswith('var CACHE = "daily-texts-stale"') is False
+
+
+def test_published_site_assets_match_their_sources() -> None:
+    """site/ is what GitHub Pages serves; it must carry the current practice.js and stylesheet."""
+    root = Path(__file__).resolve().parents[2]
+    publishers = root / "src/daily_texts/infrastructure/publishers"
+    css = root / "src/daily_texts/infrastructure/formatters/devotional.css"
+    site = root / "site"
+    assert (site / "practice.js").read_text(encoding="utf-8") == (
+        publishers / "practice.js"
+    ).read_text(encoding="utf-8")
+    assert (site / "styles.css").read_text(encoding="utf-8") == css.read_text(encoding="utf-8") + "\n"
+    assert (site / "share-card.js").read_text(encoding="utf-8") == (
+        publishers / "share_card.js"
+    ).read_text(encoding="utf-8")
+
+
 def test_featured_day_keeps_today_when_later_pages_exist() -> None:
     days = [date(2026, 12, 31), date(2026, 12, 6), date(2026, 12, 1)]
     assert featured_day(days, today=date(2026, 12, 6)) == date(2026, 12, 6)
