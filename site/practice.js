@@ -1309,6 +1309,139 @@
     });
   }
 
+  /* advent:begin — pure logic, no DOM. tests/unit/test_advent.py runs this block in node. */
+  // The star has 25 points: 24 rays, one per day from 1 to 24 December, and a
+  // centre point that lights on 25 December. Season and rays use calendar dates
+  // so the design does not depend on the liturgical calendar.
+  var ADVENT_RAYS = 24;
+
+  // Returns null outside 1 to 25 December, so the star only appears in its season.
+  function buildAdvent(opts) {
+    var today = opts && opts.today;
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(today || "");
+    if (!match || match[2] !== "12") return null;
+    var day = Number(match[3]);
+    if (day < 1 || day > 25) return null;
+    var year = match[1];
+    var read = (opts && opts.read) || {};
+    var rays = [];
+    var litRays = 0;
+    for (var k = 1; k <= ADVENT_RAYS; k++) {
+      var key = year + "-12-" + (k < 10 ? "0" + k : String(k));
+      var lit = k <= day && !!read[key];
+      if (lit) litRays += 1;
+      rays.push({ day: k, date: key, lit: lit, today: k === day });
+    }
+    var centreKey = year + "-12-25";
+    var centreLit = day === 25 && !!read[centreKey];
+    return {
+      year: year,
+      today: today,
+      rays: rays,
+      centre: { date: centreKey, lit: centreLit },
+      litRays: litRays,
+      // Days 1 to today that have passed, so the text can say "N of 24" honestly.
+      elapsed: day > ADVENT_RAYS ? ADVENT_RAYS : day
+    };
+  }
+
+  // A stylised 24-ray sunburst with a centre point. Not an exact copy of the
+  // Herrnhut star, whose facets are three-dimensional; check against an official
+  // picture before printing it as a reference.
+  function adventPaths(cx, cy, outer, inner, half) {
+    var out = [];
+    for (var i = 0; i < ADVENT_RAYS; i++) {
+      var angle = (i * 2 * Math.PI) / ADVENT_RAYS - Math.PI / 2;
+      var tip = [cx + outer * Math.cos(angle), cy + outer * Math.sin(angle)];
+      var baseAngleL = angle - half;
+      var baseAngleR = angle + half;
+      var left = [cx + inner * Math.cos(baseAngleL), cy + inner * Math.sin(baseAngleL)];
+      var right = [cx + inner * Math.cos(baseAngleR), cy + inner * Math.sin(baseAngleR)];
+      out.push([tip, left, right].map(function (p) {
+        return p[0].toFixed(2) + "," + p[1].toFixed(2);
+      }).join(" "));
+    }
+    return out;
+  }
+  /* advent:end */
+
+  function adventText(key, values) {
+    values = values || {};
+    var en = english();
+    var text = {
+      title: en ? "Advent star" : "降臨節星星",
+      note: en
+        ? "One ray lights up for each day of Advent you read, and the centre on 25 December."
+        : "降臨節每讀一天亮起一道光芒，12 月 25 日亮起中心。",
+      summary: en
+        ? (values.lit + " of 24 rays lit" + (values.centre ? " · centre lit" : ""))
+        : ("已點亮 " + values.lit + " / 24 道光" + (values.centre ? " · 中心已亮" : "")),
+      label: en
+        ? "Advent star: " + values.lit + " of 24 days read"
+        : "降臨節星星：已讀 " + values.lit + " / 24 天"
+    };
+    return text[key];
+  }
+
+  function mountAdvent() {
+    var cal = document.querySelector("main .cal");
+    if (!cal || cal.closest(".cal-pop") || document.querySelector(".advent")) return;
+    var model = buildAdvent({ today: iso(new Date()), read: readMap(READ_KEY) });
+    if (!model) return;
+
+    var section = document.createElement("section");
+    section.className = "advent";
+    section.setAttribute("aria-labelledby", "advent-title");
+
+    var title = document.createElement("h2");
+    title.className = "advent__title";
+    title.id = "advent-title";
+    title.textContent = adventText("title");
+    section.appendChild(title);
+
+    var note = document.createElement("p");
+    note.className = "advent__note";
+    note.textContent = adventText("note");
+    section.appendChild(note);
+
+    var size = 240;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+    svg.setAttribute("class", "advent__star");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", adventText("label", {
+      lit: model.litRays
+    }));
+    var c = size / 2;
+    var paths = adventPaths(c, c, 112, 36, Math.PI / 24);
+    model.rays.forEach(function (ray, index) {
+      var poly = document.createElementNS(ns, "polygon");
+      poly.setAttribute("points", paths[index]);
+      poly.setAttribute("class", "advent__ray" + (ray.lit ? " advent__ray--lit" : "") +
+        (ray.today ? " advent__ray--today" : ""));
+      var t = document.createElementNS(ns, "title");
+      t.textContent = english() ? "Dec " + ray.day : "12 月 " + ray.day + " 日";
+      poly.appendChild(t);
+      svg.appendChild(poly);
+    });
+    var centre = document.createElementNS(ns, "polygon");
+    var r = 16;
+    centre.setAttribute("points", [
+      [c, c - r], [c + r * 0.6, c], [c, c + r], [c - r * 0.6, c]
+    ].map(function (p) { return p[0] + "," + p[1]; }).join(" "));
+    centre.setAttribute("class", "advent__centre" + (model.centre.lit ? " advent__centre--lit" : ""));
+    svg.appendChild(centre);
+    section.appendChild(svg);
+
+    var summary = document.createElement("p");
+    summary.className = "advent__summary";
+    summary.textContent = adventText("summary", { lit: model.litRays, centre: model.centre.lit });
+    section.appendChild(summary);
+
+    cal.parentNode.insertBefore(section, cal.nextSibling);
+  }
+
   function start() {
     var date = pageDate();
     if (date) mountDay(date);
@@ -1316,6 +1449,7 @@
     openHashedDay();
     markCalendar();
     mountHeatmap();
+    mountAdvent();
     markHome();
     mountNotebook();
     markTab();
