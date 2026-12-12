@@ -25,7 +25,8 @@ async () => {
   await Promise.all([
     document.fonts.load('500 72px "Noto Serif TC"'),
     document.fonts.load('400 32px "Noto Serif TC"'),
-    document.fonts.load('500 28px "Noto Serif TC"')
+    document.fonts.load('500 28px "Noto Serif TC"'),
+    document.fonts.load('400 20px "Noto Serif TC"')
   ]);
 }
 """

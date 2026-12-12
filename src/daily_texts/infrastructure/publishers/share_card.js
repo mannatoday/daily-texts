@@ -10,6 +10,9 @@
   var NO_END = "「『（〔【《〈“";
   var LINE = 1.6;
   var META_LINE = 1.45;
+  // Losungen Nutzungsbedingungen: every published copy of the text carries this.
+  var LOSUNGEN_CREDIT =
+    "© Evangelische Brüder-Unität – Herrnhuter Brüdergemeine · losungen.de";
   var SIZES = {
     card: { width: 1080, height: 1350 },
     story: { width: 1080, height: 1920 }
@@ -232,10 +235,10 @@
     var prayer = blockOf(texts.prayer, sizes.prayer, 400, maxWidth, measure, LINE);
     var source = blockOf(texts.prayerSource, 26, 400, maxWidth, measure, META_LINE);
     var height = ot.height + (otRef.lines.length ? 16 + otRef.height : 0);
-    if (texts.nt) height += 48 + nt.height + (ntRef.lines.length ? 12 + ntRef.height : 0);
-    if (texts.prayer) {
-      height += 40 + prayer.height + (source.lines.length ? 12 + source.height : 0);
-    }
+    if (texts.nt) height += 48 + nt.height;
+    if (ntRef.lines.length) height += 12 + ntRef.height;
+    if (texts.prayer) height += 40 + prayer.height;
+    if (source.lines.length) height += 12 + source.height;
     return {
       height: height,
       ot: ot,
@@ -306,11 +309,13 @@
         brand: blockOf(input.brand, 28, 500, innerW, measure, META_LINE),
         url: blockOf(input.url, 24, 400, innerW, measure, META_LINE),
         version: blockOf(input.versionLabel, 22, 400, innerW, measure, META_LINE),
-        notice: blockOf(input.notice, noticeSize, 400, innerW, measure, META_LINE)
+        notice: blockOf(input.notice, noticeSize, 400, innerW, measure, META_LINE),
+        credit: blockOf(LOSUNGEN_CREDIT, 20, 400, innerW, measure, META_LINE)
       };
       var footer = 2 + 22;
       footer += parts.brand.height + 8 + parts.url.height + 8 + parts.version.height;
       if (parts.notice.lines.length) footer += 8 + parts.notice.height;
+      if (parts.credit.lines.length) footer += 8 + parts.credit.height;
       return { parts: parts, footer: footer };
     }
 
@@ -318,7 +323,8 @@
     var bodyTop = marginY + chrome.parts.date.height + 40;
     var footerTop = height - marginY - chrome.footer;
     var budget = footerTop - 36 - bodyTop;
-    if (budget < 80) budget = 80;
+    // A floor here used to push the verse into the footer on a short frame.
+    if (budget < 0) budget = 0;
 
     var packed = searchSizes(texts, innerW, budget, measure);
     if (!packed && texts.prayer) {
@@ -348,15 +354,15 @@
       var fitSize = 40;
       var guard = 0;
       function clipFurther(text) {
-        var chars = Array.from(String(text || ""));
+        var chars = Array.from(String(text || "").replace(/…+$/, ""));
         if (chars.length <= 8) return "";
         var keep = Math.max(8, chars.length - Math.max(6, Math.round(chars.length * 0.2)));
+        if (keep >= chars.length) keep = chars.length - 1;
         var cut = chars.slice(0, keep).join("").replace(/[，。、；：？！,.!?;:：\s]+$/, "");
-        if (!cut) return "";
-        if (cut.charAt(cut.length - 1) !== "…") cut += "…";
-        return cut;
+        if (!cut || Array.from(cut).length >= chars.length) return "";
+        return cut + "…";
       }
-      while (guard < 30) {
+      while (guard < 80) {
         guard++;
         packed = assemble(
           texts,
@@ -377,7 +383,7 @@
           excerpted = true;
           continue;
         }
-        if (fitSize > 24) {
+        if (fitSize > 20) {
           fitSize -= 2;
           continue;
         }
@@ -453,8 +459,13 @@
     }
     addFoot(chrome.parts.brand, theme.text, 8);
     addFoot(chrome.parts.url, theme.muted, 8);
-    addFoot(chrome.parts.version, theme.muted, chrome.parts.notice.lines.length ? 8 : 0);
-    addFoot(chrome.parts.notice, theme.muted, 0);
+    addFoot(
+      chrome.parts.version,
+      theme.muted,
+      chrome.parts.notice.lines.length || chrome.parts.credit.lines.length ? 8 : 0
+    );
+    addFoot(chrome.parts.notice, theme.muted, chrome.parts.credit.lines.length ? 8 : 0);
+    addFoot(chrome.parts.credit, theme.muted, 0);
 
     return {
       width: width,
@@ -705,6 +716,9 @@
     }, 60000);
   }
 
+  // Reader downloads stay PNG. The repo's generated cards are JPEG; this
+  // file is one picture on the reader's device, and the share sheet already
+  // accepts image/png.
   function canvasFileSync(canvas, name) {
     if (!canvas || !canvas.toDataURL) return null;
     var dataUrl = canvas.toDataURL("image/png");
@@ -921,6 +935,7 @@
     layoutCard: layoutCard,
     cardSpec: cardSpec,
     draw: draw,
+    LOSUNGEN_CREDIT: LOSUNGEN_CREDIT,
     NO_START: NO_START,
     THEMES: THEMES
   };

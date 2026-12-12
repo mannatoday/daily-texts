@@ -65,6 +65,8 @@ def test_caption_quotes_the_ot_watchword_only() -> None:
         "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post\n"
         "\n"
         f"和合本｜{LOSUNGEN_CREDIT}\n"
+        "https://www.herrnhuter.de\n"
+        "Weitere Informationen finden Sie hier: https://www.losungen.de\n"
         f"{HASHTAG}\n"
     )
     assert "今天的舊約與新約箴言" not in text
@@ -235,6 +237,8 @@ def test_schedule_photo_is_unpublished() -> None:
     raw = seen["body"]
     assert b'name="published"' in raw
     assert b"false" in raw
+    assert b'filename="daily-text.jpg"' in raw
+    assert b"image/jpeg" in raw
     assert b'name="scheduled_publish_time"' in raw
     assert str(int(when.timestamp())).encode() in raw
     assert b"temporary" not in raw
@@ -382,6 +386,8 @@ def test_publish_photo_is_immediate_and_unscheduled() -> None:
     assert b"true" in raw
     assert b"scheduled_publish_time" not in raw
     assert b"false" not in raw
+    assert b'filename="daily-text.jpg"' in raw
+    assert b"image/jpeg" in raw
 
 
 def test_publish_now_skips_a_day_already_on_the_page(tmp_path: Path) -> None:
@@ -487,6 +493,8 @@ def test_publish_now_posts_when_the_day_is_absent(tmp_path: Path, capsys) -> Non
     assert b'name="published"' in raw
     assert b"true" in raw
     assert b"scheduled_publish_time" not in raw
+    assert b'filename="daily-text.jpg"' in raw
+    assert b"image/jpeg" in raw
     assert "新約不要出現" not in raw.decode("utf-8", errors="replace")
     assert "Skip 2026-12-08" not in capsys.readouterr().out
 
@@ -532,8 +540,8 @@ def test_rewrite_og_tags_keeps_the_description_as_alt() -> None:
         '<meta property="og:image:alt" content="摩拉維亞每日箴言" />\n'
         '<meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og.png" />\n'
     )
-    updated = rewrite_og_tags(html, "https://mannatoday.github.io/daily-texts/og/2026-12-08.png")
-    assert "og/2026-12-08.png" in updated
+    updated = rewrite_og_tags(html, "https://mannatoday.github.io/daily-texts/og/2026-12-08.jpg")
+    assert "og/2026-12-08.jpg" in updated
     assert "og.png" not in updated
     assert 'og:image:alt" content="12 月 8 日。舊約詩篇 96:2。"' in updated
 

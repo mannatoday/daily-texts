@@ -153,6 +153,8 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "document.fonts" in card_js
     assert "canShare" in card_js
     assert "，。、；：？！" in card_js
+    assert "© Evangelische Brüder-Unität – Herrnhuter Brüdergemeine · losungen.de" in card_js
+    assert 'toDataURL("image/png")' in card_js
     assert "經文引自《和合本修訂版》，版權屬於香港聖經公會。" in html
     assert "經文引自《新譯本》，版權屬於環球聖經公會。" in html
     assert "經文引自《中文標準譯本》，版權屬於亞洲聖經協會。" in html
@@ -217,20 +219,25 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "data-text-size" in css
     assert 'property="og:image"' in html
     assert (
-        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.png"'
+        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.jpg"'
         in html
     )
     assert (
-        'name="twitter:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.png"'
+        'name="twitter:image" content="https://mannatoday.github.io/daily-texts/og/2026-08-01.jpg"'
         in html
     )
     english = (tmp_path / "en" / "2026-08-01.html").read_text(encoding="utf-8")
     assert (
-        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/en/2026-08-01.png"'
+        'property="og:image" content="https://mannatoday.github.io/daily-texts/og/en/2026-08-01.jpg"'
         in english
     )
+    assert "Weitere Informationen finden Sie hier." in html
+    assert "https://www.herrnhuter.de/" in html
+    assert "https://www.losungen.de/" in html
+    assert "Weitere Informationen finden Sie hier." in english
+    assert "https://www.herrnhuter.de/" in english
     today = (tmp_path / "today.html").read_text(encoding="utf-8")
-    assert "og/2026-08-01.png" in today
+    assert "og/2026-08-01.jpg" in today
     assert 'content="https://mannatoday.github.io/daily-texts/og.png"' in index
     assert "icon-32.png" in html
     assert "traffic_type" in html

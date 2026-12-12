@@ -167,7 +167,7 @@ jobs:
         with:
           name: facebook-daily-card
           path: |
-            output/facebook/*.png
+            output/facebook/*.jpg
             output/facebook/*-caption.txt
             output/facebook/plan.json
           if-no-files-found: warn
