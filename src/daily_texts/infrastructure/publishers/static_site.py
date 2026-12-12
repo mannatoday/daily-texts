@@ -246,12 +246,8 @@ class StaticSitePublisher:
         # Days before this stay off the site (English-translated prayers).
         self._earliest_date = earliest_date
 
-    async def publish(
-        self,
-        outputs: list[FormattedOutput],
-        content: LocalizedDailyText,
-    ) -> PublishResult:
-        self._site_dir.mkdir(parents=True, exist_ok=True)
+    def _write_static_assets(self) -> None:
+        """Copy the shared scripts, stylesheet, icons and fonts into the site."""
         self._write_stylesheet()
         self._write_version_js()
         self._write_icons()
@@ -261,6 +257,14 @@ class StaticSitePublisher:
         self._write_share_js()
         self._write_share_card_js()
         self._write_fonts()
+
+    async def publish(
+        self,
+        outputs: list[FormattedOutput],
+        content: LocalizedDailyText,
+    ) -> PublishResult:
+        self._site_dir.mkdir(parents=True, exist_ok=True)
+        self._write_static_assets()
         self._write_about_page()
         self._write_more_page()
         self._write_sources_page()
@@ -323,6 +327,10 @@ class StaticSitePublisher:
         shown = featured_day(days, today=today)
         if shown is None:
             return None
+        # Days through the end of the year are prebuilt, so most daily runs only
+        # roll the front pages. Refresh the shared assets here too, or a change
+        # to practice.js or the stylesheet never reaches site/.
+        self._write_static_assets()
         self._write_today_page(shown)
         self._write_index_and_archive(days)
         self._write_sitemap(days)
