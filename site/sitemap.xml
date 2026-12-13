@@ -30,6 +30,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/about.html"/>
   </url>
   <url>
+    <loc>https://mannatoday.github.io/daily-texts/advent-star.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/advent-star.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/advent-star.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/advent-star.html"/>
+  </url>
+  <url>
+    <loc>https://mannatoday.github.io/daily-texts/en/advent-star.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/advent-star.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/advent-star.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/advent-star.html"/>
+  </url>
+  <url>
     <loc>https://mannatoday.github.io/daily-texts/more.html</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/more.html"/>

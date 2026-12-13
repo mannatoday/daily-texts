@@ -549,6 +549,91 @@ def test_more_page_links_to_the_facebook_page(tmp_path: Path) -> None:
 
 
 
+def test_advent_star_page_exists_in_both_languages(tmp_path: Path) -> None:
+    """advent-star.html (zh and en) is a full site page with the search terms and attribution."""
+    asyncio.run(StaticSitePublisher(tmp_path).publish([], _sample(date(2026, 8, 1))))
+    base = "https://mannatoday.github.io/daily-texts"
+    zh = (tmp_path / "advent-star.html").read_text(encoding="utf-8")
+    en = (tmp_path / "en" / "advent-star.html").read_text(encoding="utf-8")
+    for term in ("降臨節星星", "赫恩胡特星", "摩拉維亞之星"):
+        assert term in zh
+        assert term in zh[zh.index("<title>") : zh.index("</title>")] or term in zh[
+            zh.index("<h1>") : zh.index("</h1>")
+        ]
+    assert "<h1>降臨節星星：赫恩胡特星（摩拉維亞之星）</h1>" in zh
+    for term in ("Advent star", "Moravian star", "Herrnhut star"):
+        assert term in en
+    assert "<h1>Advent star: the Herrnhut (Moravian) star</h1>" in en
+    assert f'<link rel="canonical" href="{base}/advent-star.html" />' in zh
+    assert f'<link rel="canonical" href="{base}/en/advent-star.html" />' in en
+    for page in (zh, en):
+        assert f'hreflang="zh-Hant" href="{base}/advent-star.html"' in page
+        assert f'hreflang="en" href="{base}/en/advent-star.html"' in page
+        assert 'rel="icon" href="' in page and "?v=7" in page
+        assert 'property="og:title"' in page
+        assert 'name="description"' in page
+        # Required attribution stays on every public page.
+        assert 'href="https://www.herrnhuter.de/"' in page
+        assert "Weitere Informationen finden Sie hier." in page
+        assert 'href="https://www.losungen.de/"' in page
+    # The three parts of the page, and the geometry facts.
+    assert "星星的由來" in zh and "本站的降臨節星星怎麼玩" in zh and "為什麼是示意設計" in zh
+    assert "24 道光芒" in zh and 'href="archive.html"' in zh
+    assert "26 個面：18 個正方形和 8 個三角形" in zh
+    assert "25 個尖角" in zh
+    assert "12 月 1 日到 25 日" in zh
+    assert "18 squares and 8 triangles" in en
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert f"<loc>{base}/advent-star.html</loc>" in sitemap
+    assert f"<loc>{base}/en/advent-star.html</loc>" in sitemap
+    worker = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert '"advent-star.html"' in worker and '"en/advent-star.html"' in worker
+    # The about page leads to it, and the star widget links to it.
+    about = (tmp_path / "about.html").read_text(encoding="utf-8")
+    en_about = (tmp_path / "en" / "about.html").read_text(encoding="utf-8")
+    assert 'href="advent-star.html"' in about
+    assert 'href="advent-star.html"' in en_about
+    practice = (tmp_path / "practice.js").read_text(encoding="utf-8")
+    assert 'more.href = "advent-star.html"' in practice
+    assert "這顆星星的由來" in practice
+
+
+def test_about_page_leads_with_a_summary_and_corrected_history(tmp_path: Path) -> None:
+    """The first paragraph answers what this is; 1728 was a hymn stanza; verses are chosen ahead."""
+    asyncio.run(StaticSitePublisher(tmp_path).publish([], _sample(date(2026, 8, 1))))
+    about = (tmp_path / "about.html").read_text(encoding="utf-8")
+    en_about = (tmp_path / "en" / "about.html").read_text(encoding="utf-8")
+    lead = '<p class="about-lead">摩拉維亞每日箴言（Die Losungen，英文 Moravian Daily Texts）是自 1731 年印行的每日靈修讀本，每天包含一節舊約守望經文與一節新約教訓經文。'
+    assert lead in about
+    assert about.index(lead) < about.index("<h2>起源</h2>")
+    assert "按台灣日期每天更新" in about
+    assert about.index("<h1>") < about.index('class="about-lead"')
+    en_lead = '<p class="about-lead">The Moravian Daily Texts (<em>Die Losungen</em>) is a daily devotional that has been printed since 1731.'
+    assert en_lead in en_about
+    assert en_about.index(en_lead) < en_about.index("<h2>Beginnings</h2>")
+    # 3 May 1728: a hymn stanza, not a Bible verse.
+    assert "Liebe hat ihn hergetrieben, Liebe riss ihn von dem Thron, und wir sollten ihn nicht lieben?" in about
+    assert "愛將他催逼而來，愛使他離開寶座，我們豈不該愛他嗎？" in about
+    assert "親岑多夫把一句聖經交給會眾" not in about
+    assert "a hymn stanza" in en_about
+    assert "gave the congregation a Bible verse" not in en_about
+    # 1731: the title page, not "the cover".
+    assert "書名頁引用耶利米哀歌 3:22–23" in about
+    assert "封面引用耶利米哀歌" not in about
+    assert "The title page of that edition quoted Lamentations 3:22–23" in en_about
+    # The verses are chosen ahead of each year; the watchword is drawn by lot years ahead.
+    assert "每年的每日經文仍在德國赫恩胡特預先選定" in about
+    assert "每天的聖經章節仍在德國赫恩胡特選定" not in about
+    assert "2026 年 4 月在赫恩胡特抽出的，是 2029 年每一天的守望經文" in about
+    assert "一千八百多節" in about
+    assert "chosen ahead of time in Herrnhut" in en_about
+    assert "the watchwords for every day of 2029 were drawn in Herrnhut" in en_about
+    assert "more than 1,800 verses" in en_about
+    # The about page points to the Advent star page.
+    assert "<h2>降臨節星星</h2>" in about and 'href="advent-star.html"' in about
+
+
+
 def test_static_site_publisher_prev_next_navigation(tmp_path: Path) -> None:
     publisher = StaticSitePublisher(tmp_path)
     asyncio.run(publisher.publish([], _sample(date(2026, 7, 31))))

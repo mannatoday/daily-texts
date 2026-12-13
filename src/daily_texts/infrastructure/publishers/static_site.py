@@ -132,6 +132,7 @@ _SHELL_PAGES = [
     "index.html",
     "today.html",
     "about.html",
+    "advent-star.html",
     "more.html",
     "sources.html",
     "archive.html",
@@ -155,6 +156,7 @@ _SHELL_PAGES = [
     "en/index.html",
     "en/today.html",
     "en/about.html",
+    "en/advent-star.html",
     "en/more.html",
     "en/sources.html",
     "en/archive.html",
@@ -270,6 +272,7 @@ class StaticSitePublisher:
         self._site_dir.mkdir(parents=True, exist_ok=True)
         self._write_static_assets()
         self._write_about_page()
+        self._write_advent_star_page()
         self._write_more_page()
         self._write_sources_page()
         self._write_notes_page()
@@ -418,6 +421,9 @@ class StaticSitePublisher:
 
     def _write_about_page(self) -> None:
         self._write_pair("about.html", _about_html("zh"), _about_html("en"))
+
+    def _write_advent_star_page(self) -> None:
+        self._write_pair("advent-star.html", _advent_star_html("zh"), _advent_star_html("en"))
 
     def _write_more_page(self) -> None:
         self._write_pair("more.html", _more_html("zh"), _more_html("en"))
@@ -711,6 +717,7 @@ def _build_sitemap(days: list[date], *, featured: date | None = None) -> str:
     entries: list[str] = []
     entries.extend(_sitemap_pair("index.html", newest))
     entries.extend(_sitemap_pair("about.html", newest))
+    entries.extend(_sitemap_pair("advent-star.html", newest))
     entries.extend(_sitemap_pair("more.html", newest))
     entries.extend(_sitemap_pair("sources.html", newest))
     entries.extend(_sitemap_pair("archive.html", newest))
@@ -925,10 +932,20 @@ _HOME_DESCRIPTION_EN = (
     "each day, for personal and family devotion."
 )
 _ABOUT_DESCRIPTION = (
-    "摩拉維亞每日箴言的由來，以及本站的每日靈修經文、讀經進度，如何用於家庭靈修。"
+    "摩拉維亞每日箴言（Die Losungen）是自 1731 年印行的每日靈修讀本，每天一節舊約守望經文、一節新約教訓經文。"
+    "本站的由來、讀經進度，如何用於家庭靈修。"
 )
 _ABOUT_DESCRIPTION_EN = (
-    "The history of the Moravian Daily Texts, and how this site is used for daily and family devotion."
+    "The Moravian Daily Texts (Die Losungen) has been printed since 1731: an Old Testament watchword "
+    "and a New Testament text each day. Its history, and how this site is used for devotion."
+)
+_ADVENT_STAR_DESCRIPTION = (
+    "降臨節星星是什麼？赫恩胡特星（摩拉維亞之星）的由來，以及本站 12 月 1 日到 25 日、"
+    "每讀一天點亮一道光芒的降臨節星星怎麼玩。"
+)
+_ADVENT_STAR_DESCRIPTION_EN = (
+    "What is an Advent star? The story of the Moravian (Herrnhut) star, and how this site’s "
+    "Advent star lights one ray for each day you read, from 1 to 25 December."
 )
 _ARCHIVE_DESCRIPTION = "摩拉維亞每日箴言歷日檔案，按日期回看每日靈修經文。"
 _ARCHIVE_DESCRIPTION_EN = "Archive of the Moravian Daily Texts, by date."
@@ -2359,15 +2376,17 @@ _INSTALL_JS = """\
 _ABOUT_BODY_ZH = """\
       <h1>關於 Moravian Daily Texts</h1>
 
+      <p class="about-lead">摩拉維亞每日箴言（Die Losungen，英文 Moravian Daily Texts）是自 1731 年印行的每日靈修讀本，每天包含一節舊約守望經文與一節新約教訓經文。本站是它的中文整理：按台灣日期每天更新，附一段簡短的每日禱文，也可以切換成英文。</p>
+
       <h2>起源</h2>
       <p>《Die Losungen》（摩拉維亞每日箴言，英文 Moravian Daily Texts）自 1731 年印行以來每年出版，是持續最久的每日靈修讀本之一。</p>
-      <p>1722 年，波希米亞與摩拉維亞的信仰難民來到親岑多夫伯爵（Nikolaus Ludwig von Zinzendorf，1700–1760）的領地，建立赫恩胡特（Herrnhut，「主的守望」）。1727 年 8 月 13 日，弟兄合一會在那裡經歷屬靈更新。1728 年 5 月 3 日晚間聚會，親岑多夫把一句聖經交給會眾，作為第二天整天的口令。他稱這句話為 Losung，意思是守望的口令。此後每天有人把這句話送到村裡三十二戶，並一起談論。</p>
-      <p>親岑多夫為一整年編了 365 則守望經文，1731 年在赫恩胡特印出第一本。封面引用耶利米哀歌：主的慈愛每早晨都是新的。早期版本就把經文和一節聖詩放在一起：經文是神對人說的話，詩節是會眾的回應。1732 年弟兄會開始海外宣教，箴言也跟著傳到各地。今天以六十多種語言出版。每天的聖經章節仍在德國赫恩胡特選定，再分送到各地的語言版本。</p>
+      <p>1722 年，波希米亞與摩拉維亞的信仰難民來到親岑多夫伯爵（Nikolaus Ludwig von Zinzendorf，1700–1760）的領地，建立赫恩胡特（Herrnhut，「主的守望」）。1727 年 8 月 13 日，弟兄合一會在那裡經歷屬靈更新。1728 年 5 月 3 日晚間聚會，親岑多夫給會眾一句短短的話，作為第二天整天的口令。這第一句 Losung 是一節聖詩的詩節：「Liebe hat ihn hergetrieben, Liebe riss ihn von dem Thron, und wir sollten ihn nicht lieben?」（愛將他催逼而來，愛使他離開寶座，我們豈不該愛他嗎？）。Losung 的意思是守望的口令。此後每天有人把當天的口令送到村裡三十二戶，並一起談論；內容幾經演變，才成為現在每天一節舊約、一節新約經文的樣子。</p>
+      <p>親岑多夫為一整年編了 365 則守望經文，1731 年在赫恩胡特印出第一本。這一版的書名頁引用耶利米哀歌 3:22–23：主的慈愛每早晨都是新的，並承諾每天有新的話語。早期版本就把經文和一節聖詩放在一起：經文是神對人說的話，詩節是會眾的回應。1732 年弟兄會開始海外宣教，箴言也跟著傳到各地。今天以五十多種語言出版。每年的每日經文仍在德國赫恩胡特預先選定，再分送到各地的語言版本。</p>
 
       <h2>Losung 與 Lehrtext</h2>
       <p>現在每一天有兩節，選法不同。</p>
-      <p>舊約的 Losung（守望經文，Watchword）是抽籤得出的。自 1788 年起，從一批適合日常的舊約經文中抽籤；到 1812 年確定，守望經文一律出自舊約。它多半是應許、鼓勵、勸勉或安慰，陪伴人過這一天。親岑多夫說，這些箴言是救主與教會持續的對話。</p>
-      <p>新約的 Lehrtext（教訓經文）不是抽籤，而是按當天的守望經文挑選。這個做法從親岑多夫為小組編的經文匯編長出來。1760 年他過世後，同工把守望經文和教訓經文分開保存，1762 年在巴爾比印成四卷。1801 年的說明是：守望經文是應許、鼓勵、勸戒或安慰；教訓經文則點出一項已經啟示的道理。十九世紀末起，兩節在主題上彼此呼應。</p>
+      <p>舊約的 Losung（守望經文，Watchword）是抽籤得出的。自 1788 年起，從一批適合日常的舊約經文（今天有一千八百多節）中抽籤；到 1812 年確定，守望經文一律出自舊約。抽籤是提前數年進行的：例如 2026 年 4 月在赫恩胡特抽出的，是 2029 年每一天的守望經文。它多半是應許、鼓勵、勸勉或安慰，陪伴人過這一天。親岑多夫說，這些箴言是救主與教會持續的對話。</p>
+      <p>新約的 Lehrtext（教訓經文）不是抽籤，而是在守望經文抽出之後，由編輯按當天的守望經文挑選，另外再配上一段禱文或聖詩。這個做法從親岑多夫為小組編的經文匯編長出來。1760 年他過世後，同工把守望經文和教訓經文分開保存，1762 年在巴爾比印成四卷。1801 年的說明是：守望經文是應許、鼓勵、勸戒或安慰；教訓經文則點出一項已經啟示的道理。十九世紀末起，兩節在主題上彼此呼應。</p>
 
       <h2>每日內容</h2>
       <p>每一天通常包含：</p>
@@ -2387,21 +2406,26 @@ _ABOUT_BODY_ZH = """\
       <p>頁面上稱為「經文選讀」。詩篇、舊約、新約各自按順序往下讀。</p>
       <p>照這進度，詩篇大約一年讀完一遍；詩篇以外的舊約與新約大約兩年讀完。一年大約讀完整本聖經的一半。跟著每天的選讀走，大約兩年可以讀完聖經一遍。</p>
 
+      <h2>降臨節星星</h2>
+      <p>每年 12 月 1 日到 25 日，日曆、首頁、默想本和每日頁會出現一顆降臨節星星：每讀一天，就點亮一道光芒。它的由來，以及和赫恩胡特星（摩拉維亞之星）的關係，見<a href="advent-star.html">降臨節星星：赫恩胡特星的由來與玩法</a>。</p>
+
       <p class="meta">筆記只存在你的裝置上，經文的授權與出處見<a href="sources.html">隱私與版權來源</a>。</p>
 """
 
 _ABOUT_BODY_EN = """\
       <h1>About Moravian Daily Texts</h1>
 
+      <p class="about-lead">The Moravian Daily Texts (<em>Die Losungen</em>) is a daily devotional that has been printed since 1731. Each day has an Old Testament watchword and a New Testament teaching text. This site is an unofficial Chinese edition of it, updated each day by the Taiwan date, with a short daily prayer, and it can be switched to English.</p>
+
       <h2>Beginnings</h2>
       <p><em>Die Losungen</em> (Moravian Daily Texts) has been published every year since 1731. It is one of the longest-running daily devotionals.</p>
-      <p>In 1722, refugees from Bohemia and Moravia settled on the estate of Count Nikolaus Ludwig von Zinzendorf (1700–1760) and founded Herrnhut, “the Lord’s watch.” On 13 August 1727 the Moravian Church experienced a spiritual renewal there. On the evening of 3 May 1728, Zinzendorf gave the congregation a Bible verse to carry through the next day. He called it a <em>Losung</em>, a watchword. The verse was then carried to the village’s thirty-two households, and they talked about it together.</p>
-      <p>Zinzendorf prepared 365 watchwords for a full year, and the first book was printed at Herrnhut in 1731. The cover quoted Lamentations: the steadfast love of the Lord is new every morning. Early editions already set a Bible text beside a hymn verse. The text is God speaking; the verse is the congregation’s reply. In 1732 the Moravians began mission overseas, and the texts traveled with them. They are now published in more than sixty languages. The verses for each day are still chosen in Herrnhut, Germany, and then sent to the different language editions.</p>
+      <p>In 1722, refugees from Bohemia and Moravia settled on the estate of Count Nikolaus Ludwig von Zinzendorf (1700–1760) and founded Herrnhut, “the Lord’s watch.” On 13 August 1727 the Moravian Church experienced a spiritual renewal there. On the evening of 3 May 1728, Zinzendorf gave the congregation a short word to carry through the next day. That first <em>Losung</em> was a hymn stanza: “Liebe hat ihn hergetrieben, Liebe riss ihn von dem Thron, und wir sollten ihn nicht lieben?” (“Love drove him here, love tore him from the throne, and should we not love him?”). <em>Losung</em> means a watchword. The word for the day was then carried to the village’s thirty-two households, and they talked about it together. The content changed over the years before it became today’s Old Testament verse and New Testament text.</p>
+      <p>Zinzendorf prepared 365 watchwords for a full year, and the first book was printed at Herrnhut in 1731. The title page of that edition quoted Lamentations 3:22–23, that the steadfast love of the Lord is new every morning, and promised a new word each day. Early editions already set a Bible text beside a hymn verse. The text is God speaking; the verse is the congregation’s reply. In 1732 the Moravians began mission overseas, and the texts traveled with them. They are now published in more than fifty languages. Each year’s daily verses are still chosen ahead of time in Herrnhut, Germany, and then sent to the different language editions.</p>
 
       <h2>Watchword and doctrinal text</h2>
       <p>Each day now has two texts, chosen in different ways.</p>
-      <p>The Old Testament <em>Losung</em> (Watchword) is drawn by lot. From 1788 it was drawn from Old Testament verses suited to daily life; by 1812 the watchword was always from the Old Testament. It is usually a promise, an encouragement, an admonition, or a comfort for the day. Zinzendorf said these texts were an ongoing conversation between the Savior and the church.</p>
-      <p>The New Testament <em>Lehrtext</em> (Doctrinal Text) is not drawn by lot. It is chosen to go with that day’s watchword. The practice grew out of the collections Zinzendorf prepared for small groups. After his death in 1760, his colleagues kept the two texts separately, and in 1762 they were printed in four volumes at Barby. An explanation from 1801 said that the watchword is a promise, encouragement, warning, or comfort, and the doctrinal text names a truth already revealed. Since the late nineteenth century the two texts have answered each other.</p>
+      <p>The Old Testament <em>Losung</em> (Watchword) is drawn by lot. From 1788 it was drawn from Old Testament verses suited to daily life (today more than 1,800 verses); by 1812 the watchword was always from the Old Testament. The drawing is done years ahead: in April 2026, for example, the watchwords for every day of 2029 were drawn in Herrnhut. It is usually a promise, an encouragement, an admonition, or a comfort for the day. Zinzendorf said these texts were an ongoing conversation between the Savior and the church.</p>
+      <p>The New Testament <em>Lehrtext</em> (Doctrinal Text) is not drawn by lot. Once the watchword has been drawn, an editor chooses the text to go with that day’s watchword, and adds a prayer or a hymn verse. The practice grew out of the collections Zinzendorf prepared for small groups. After his death in 1760, his colleagues kept the two texts separately, and in 1762 they were printed in four volumes at Barby. An explanation from 1801 said that the watchword is a promise, encouragement, warning, or comfort, and the doctrinal text names a truth already revealed. Since the late nineteenth century the two texts have answered each other.</p>
 
       <h2>What each day contains</h2>
       <p>A day usually includes:</p>
@@ -2422,7 +2446,87 @@ _ABOUT_BODY_EN = """\
       <p>On the page these are the Readings. The Psalms, the Old Testament, and the New Testament each continue in their own order.</p>
       <p>At this pace the Psalms are read through about once a year, and the rest of the Bible about once in two years. One year covers about half of the Bible. Following the daily readings, the Bible is read through in about two years.</p>
 
+      <h2>The Advent star</h2>
+      <p>From 1 to 25 December each year, an Advent star appears on the calendar, home page, notes, and daily pages: each day you read lights one ray. Its story, and how it relates to the Moravian (Herrnhut) star, is on <a href="advent-star.html">Advent star: the Herrnhut star and how it works here</a>.</p>
+
       <p class="meta">Notes stay on your device. Where the texts come from is on <a href="sources.html">Privacy and sources</a>.</p>
+"""
+
+
+_ADVENT_STAR_BODY_ZH = """\
+      <h1>降臨節星星：赫恩胡特星（摩拉維亞之星）</h1>
+
+      <p class="about-lead">降臨節星星，指的是在降臨節期間點亮的赫恩胡特星（Herrnhuter Stern，英文 Moravian star，也稱摩拉維亞之星），源自摩拉維亞弟兄會。本站的「降臨節星星」借用這個意象：12 月 1 日到 24 日，每讀一天就點亮一道光芒，12 月 25 日點亮中心。</p>
+
+      <h2>星星的由來</h2>
+      <p>赫恩胡特星出自赫恩胡特的弟兄會（摩拉維亞弟兄會）。弟兄會的資料說，它誕生在十九世紀弟兄會的寄宿學校裡：老師把星星當作幾何教具，讓住校的孩子動手做。這些孩子很多是宣教士的子女，離家在外，降臨節特別想家；星星也成了伯利恆之星的記號。</p>
+      <p>最早的這類星星，可以確定是在尼斯基（Niesky）弟兄會的寄宿學校做出來的。口耳相傳的說法是，有一位數學很好的老師，想讓學生的幾何課輕鬆一點，就帶他們動手做星星。確切的年代和經過並沒有完全釐清，各處的說法不一，大致落在十九世紀。</p>
+      <p>十九世紀末開始有人販售星星。1897 年起，量產的星星採用同一種幾何形體；1925 年，Pieter Hendrik Verbeek 為自撐式的星星結構申請專利，並成立了星星公司。今天 Herrnhuter Sterne GmbH 的歷史，最晚就是從這時開始。</p>
+      <p>傳統上，星星從降臨節第一個主日開始掛，經過聖誕節，一直掛到顯現節（1 月 6 日）前後。弟兄會的家庭也習慣在降臨節第一個主日，全家一起把星星組裝起來。</p>
+      <p>星星提醒人想起伯利恆的那顆星，也指向基督：聖經說祂像明亮的晨星。對基督徒來說，星星是個記號，神在最黑暗的日子裡來到我們中間。</p>
+
+      <h2>本站的降臨節星星怎麼玩</h2>
+      <ul>
+        <li>星星有 24 道光芒，對應 12 月 1 日到 24 日。中心一點，在 12 月 25 日讀完當天經文後亮起。</li>
+        <li>在每日頁讀完當天的經文，按「阿們」，那一天的光芒就會亮起。漏掉的日子，補讀後按阿們，那一道光芒也會亮。</li>
+        <li>星星出現在<a href="archive.html">日曆頁</a>、首頁、默想本和每日頁，只在 12 月 1 日到 25 日顯示。</li>
+        <li>讀經記錄只存在這台裝置的瀏覽器裡，不會上傳。換手機或清除資料後星星會重新開始，可以在<a href="more.html#backup">更多</a>裡備份。</li>
+      </ul>
+      <p>星星的日期固定在 12 月 1 日到 25 日（用西曆日期），沒有跟著教會曆的降臨節走。教會曆的降臨節從聖誕節前的第四個主日開始，每年的日期不同；固定日期，24 道光芒才能剛好對應 24 天。</p>
+      <p><a href="archive.html">前往日曆頁看看這顆星星 →</a></p>
+
+      <h2>為什麼是示意設計</h2>
+      <p>本站的星星是一張平面的示意圖：24 道光芒向外放射，中間加一個點。它不是真正的立體赫恩胡特星，也沒有照著實物的比例畫。</p>
+      <p>真正的赫恩胡特星是立體的。量產的標準款以「菱形立方八面體」為基底，這個形體有 26 個面：18 個正方形和 8 個三角形，每個面向外長出一根尖角。實際的星星有 25 個尖角（17 個四角、8 個三角），因為有一個面留作懸掛的開口。</p>
+      <p>本站選擇平面的光芒，是為了讓一道光芒剛好對應一天，也讓它在手機的小螢幕上一眼就能看清楚。標準款的尖角是 25 個，不會剛好等於 24 天，立體的形狀也很難在小小的平面上畫清楚。</p>
+      <p>想看真正的星星，可以到 <a href="https://www.herrnhuter-sterne.de/" rel="noopener noreferrer">Herrnhuter Sterne</a> 的官方網站。</p>
+
+      <h2>資料來源</h2>
+      <ul>
+        <li><a href="https://www.ebu.de/2025/sternepatent" rel="noopener noreferrer">Evangelische Brüder-Unität：Der Herrnhuter Stern – ein Unikat mit 100-jährigem Patent</a>（2025）</li>
+        <li><a href="https://www.herrnhuter-sterne.de/de/Entstehungsgeschichte.html" rel="noopener noreferrer">Herrnhuter Sterne：Entstehungsgeschichte</a></li>
+        <li><a href="https://niesky.ebu.de/aktuelles/stern" rel="noopener noreferrer">Evangelische Brüdergemeine Niesky：Der Herrnhuter Stern</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Moravian_star" rel="noopener noreferrer">Wikipedia：Moravian star</a>（形體說明）</li>
+      </ul>
+      <p class="meta">每日經文的出處與授權見<a href="sources.html">隱私與版權來源</a>，本站的由來見<a href="about.html">關於</a>。</p>
+"""
+
+_ADVENT_STAR_BODY_EN = """\
+      <h1>Advent star: the Herrnhut (Moravian) star</h1>
+
+      <p class="about-lead">An Advent star is the Moravian star (<em>Herrnhuter Stern</em>, also called the Herrnhut star), an illuminated star lit during Advent that comes from the Moravian Church. This site’s Advent star borrows the idea: from 1 to 24 December each day you read lights one ray, and on 25 December the centre lights.</p>
+
+      <h2>Where the star comes from</h2>
+      <p>The Herrnhut star comes from the Moravian Church. According to the church’s own material, it began in the Moravian boarding schools of the nineteenth century: a teacher used the star as a geometry lesson, and the boarders built stars themselves. Many of those children were missionaries’ children, far from home, and Advent made them homesick; the star also became a sign of the Star of Bethlehem.</p>
+      <p>It is certain that the first stars of this kind were made at the Moravian boarding school in Niesky. Oral tradition says a teacher gifted in mathematics wanted to make geometry more enjoyable and had his pupils build stars. The exact date and course of events are not fully settled; accounts differ, but they fall roughly in the nineteenth century.</p>
+      <p>Stars began to be sold at the end of the nineteenth century. From 1897 the stars made in quantity used one geometric form. In 1925 Pieter Hendrik Verbeek applied for a patent on a self-supporting star and a star company was founded; the history of today’s Herrnhuter Sterne GmbH goes back to this point at the latest.</p>
+      <p>By tradition the star is hung from the first Sunday of Advent, through Christmas, until around Epiphany (6 January). Moravian families also like to assemble their star together on the first Sunday of Advent.</p>
+      <p>The star reminds us of the star of Bethlehem and points to Christ, whom Scripture calls the bright morning star. For Christians it is a sign that God comes to us in the darkest time of the year.</p>
+
+      <h2>How the Advent star works on this site</h2>
+      <ul>
+        <li>The star has 24 rays, one for each day from 1 to 24 December. The centre point lights on 25 December, once you have read that day.</li>
+        <li>Read the day’s texts on its daily page and tap “Amen,” and that day’s ray lights. If you missed a day, read it later and tap Amen, and its ray lights too.</li>
+        <li>The star appears on the <a href="archive.html">calendar page</a>, the home page, the notes page, and the daily pages, and only from 1 to 25 December.</li>
+        <li>Your reading record stays in this device’s browser and is never uploaded. A new phone or cleared data starts the star over; you can back it up under <a href="more.html#backup">More</a>.</li>
+      </ul>
+      <p>The dates are fixed at 1 to 25 December (calendar dates) and do not follow the liturgical Advent. The church’s Advent begins on the fourth Sunday before Christmas, which changes every year; fixed dates let 24 rays match 24 days exactly.</p>
+      <p><a href="archive.html">Go to the calendar to see the star →</a></p>
+
+      <h2>Why it is an illustration</h2>
+      <p>The star on this site is a flat illustration: 24 rays spreading outward with a point in the middle. It is not the real three-dimensional Herrnhut star and is not drawn to its proportions.</p>
+      <p>The real Herrnhut star is three-dimensional. The standard star made in quantity is based on a rhombicuboctahedron, a solid with 26 faces: 18 squares and 8 triangles, and each face grows a point. The finished star has 25 points (17 square-based, 8 triangular), because one face is left open for hanging.</p>
+      <p>This site uses flat rays so that one ray matches one day and so that it reads clearly at a glance on a phone. The standard star has 25 points, which does not equal 24 days, and a three-dimensional shape is hard to draw clearly at a small size.</p>
+      <p>To see a real star, visit the official <a href="https://www.herrnhuter-sterne.de/" rel="noopener noreferrer">Herrnhuter Sterne</a> website.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.ebu.de/2025/sternepatent" rel="noopener noreferrer">Evangelische Brüder-Unität: Der Herrnhuter Stern – ein Unikat mit 100-jährigem Patent</a> (2025)</li>
+        <li><a href="https://www.herrnhuter-sterne.de/de/Entstehungsgeschichte.html" rel="noopener noreferrer">Herrnhuter Sterne: Entstehungsgeschichte</a></li>
+        <li><a href="https://niesky.ebu.de/aktuelles/stern" rel="noopener noreferrer">Evangelische Brüdergemeine Niesky: Der Herrnhuter Stern</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Moravian_star" rel="noopener noreferrer">Wikipedia: Moravian star</a> (for the shape)</li>
+      </ul>
+      <p class="meta">Where the daily texts come from is on <a href="sources.html">Privacy and sources</a>, and the story of this site is on <a href="about.html">About</a>.</p>
 """
 
 
@@ -2643,6 +2747,24 @@ _SOURCES_BODY_EN = """\
       <h2>The prayer</h2>
       <p>The source is the name printed at the end of that day’s prayer. Copyright in the hymns and prayers depends on each work. For formal publication, reprinting, or commercial use, contact each original publisher and follow the terms of each Bible version and each quoted work.</p>
 """
+
+
+def _advent_star_html(lang: str) -> str:
+    body = _ADVENT_STAR_BODY_EN if lang == "en" else _ADVENT_STAR_BODY_ZH
+    return _shell_page(
+        lang=lang,
+        filename="advent-star.html",
+        title=pick(
+            lang,
+            "降臨節星星與赫恩胡特星（摩拉維亞之星）· 摩拉維亞每日箴言",
+            "Advent star: the Moravian (Herrnhut) star · Moravian Daily Texts",
+        ),
+        description=pick(lang, _ADVENT_STAR_DESCRIPTION, _ADVENT_STAR_DESCRIPTION_EN),
+        body=body,
+        extra_class="about-page",
+        footer_blurb=False,
+        nav_html=_page_nav(lang, "降臨節星星", "Advent star"),
+    )
 
 
 def _sources_html(lang: str) -> str:
