@@ -2449,6 +2449,7 @@ def _page_nav(
 
 # A blank URL omits the row. The form opens in a new tab.
 _FEEDBACK_URL = "https://forms.gle/nUYaKNCqsRAW6Da27"
+_FACEBOOK_PAGE_URL = "https://www.facebook.com/profile.php?id=61597144709713"
 
 _MORE_ICON_HOME = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
@@ -2481,6 +2482,13 @@ _MORE_ICON_FEEDBACK = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
     'stroke-linecap="round" stroke-linejoin="round">'
     '<path d="M5 6.5h14v9H8l-3 3z"/></svg>'
+)
+
+_MORE_ICON_FACEBOOK = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M15.5 3.5h-2a3.5 3.5 0 0 0-3.5 3.5v13"/>'
+    '<path d="M7.5 10.5h6.5"/></svg>'
 )
 
 
@@ -2534,6 +2542,18 @@ def _more_html(lang: str) -> str:
             ui(lang, "筆記只在這台裝置，以及經文從哪來", "Notes stay on this device, and where the texts come from"),
         ),
     ]
+    rows.append(
+        _more_row(
+            _FACEBOOK_PAGE_URL,
+            _MORE_ICON_FACEBOOK,
+            ui(lang, "追蹤 Facebook 粉絲專頁", "Follow us on Facebook"),
+            ui(
+                lang,
+                "每天早上 6 點（台灣時間）分享當日經文",
+                "Today’s texts shared every morning at 6:00 Taiwan time",
+            ),
+        )
+    )
     if _FEEDBACK_URL:
         rows.append(
             _more_row(
