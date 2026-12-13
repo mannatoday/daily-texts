@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -17,14 +18,17 @@ PRACTICE = (
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 
 
-def _build(**opts: object) -> dict | None:
+def _build(tz: str | None = None, **opts: object) -> dict | None:
     text = PRACTICE.read_text(encoding="utf-8")
     core = text[text.index("/* advent:begin"): text.index("/* advent:end */")]
     script = (
         "(function () {\n" + core
         + "\nprocess.stdout.write(JSON.stringify(buildAdvent(" + json.dumps(opts) + ")));\n})();"
     )
-    done = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True, timeout=30)
+    env = {**os.environ, "TZ": tz} if tz else None
+    done = subprocess.run(
+        ["node", "-e", script], capture_output=True, text=True, check=True, timeout=30, env=env
+    )
     return json.loads(done.stdout)
 
 
@@ -79,3 +83,29 @@ def test_year_follows_today() -> None:
     assert model["year"] == "2031"
     assert model["rays"][2]["date"] == "2031-12-03"
     assert model["litRays"] == 1
+
+
+def test_season_edges_are_inclusive() -> None:
+    assert _build(today="2026-12-01", read={})["litRays"] == 0
+    assert _build(today="2026-12-01", read={"2026-12-01": True})["litRays"] == 1
+    assert _build(today="2026-12-25", read={}) is not None
+    assert _build(today="2026-12-24", read={"2026-12-24": True})["rays"][23]["lit"] is True
+
+
+def test_only_this_years_december_counts() -> None:
+    model = _build(today="2027-12-10", read={"2026-12-03": True, "2027-12-03": True})
+    assert [ray["day"] for ray in model["rays"] if ray["lit"]] == [3]
+    assert model["rays"][2]["date"] == "2027-12-03"
+
+
+@pytest.mark.parametrize("tz", ["Pacific/Auckland", "America/Los_Angeles", "Asia/Taipei"])
+def test_result_does_not_depend_on_the_device_time_zone(tz: str) -> None:
+    opts = {"today": "2026-12-25", "read": {"2026-12-24": True, "2026-12-25": True}}
+    assert _build(tz=tz, **opts) == _build(tz="UTC", **opts)
+
+
+def test_advent_code_stays_local_and_never_uses_innerhtml() -> None:
+    text = PRACTICE.read_text(encoding="utf-8")
+    block = text[text.index("/* advent:begin") : text.index("  function start()")]
+    for forbidden in ("innerHTML", "insertAdjacentHTML", "track(", "gtag", "writeMap", "setItem"):
+        assert forbidden not in block, forbidden

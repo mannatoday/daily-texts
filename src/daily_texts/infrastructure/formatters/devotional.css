@@ -2504,7 +2504,7 @@ a.heatmap__cell:hover {
 
 /* Advent star on the calendar page. Shown only from 1 to 25 December. */
 .advent {
-  margin: 1.75rem 0 0;
+  margin: 1.75rem 0 2.25rem;
   text-align: center;
 }
 
@@ -2556,7 +2556,7 @@ a.heatmap__cell:hover {
 
 /* Compact star for the home card, notebook and daily page. */
 .advent--compact {
-  margin: 1rem 0 0;
+  margin: 1rem 0 0.25rem;
 }
 
 .advent--compact .advent__title {

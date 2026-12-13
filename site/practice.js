@@ -1371,8 +1371,8 @@
     var text = {
       title: en ? "Advent star" : "降臨節星星",
       note: en
-        ? "One ray lights up for each day of Advent you read, and the centre on 25 December."
-        : "降臨節每讀一天亮起一道光芒，12 月 25 日亮起中心。",
+        ? "From 1 to 24 December, one ray lights up for each day you read. The centre lights on 25 December."
+        : "12 月 1 日到 24 日，每讀一天亮起一道光芒；12 月 25 日讀經後，中心也會亮起。",
       summary: en
         ? (values.lit + " of 24 rays lit" + (values.centre ? " · centre lit" : ""))
         : ("已點亮 " + values.lit + " / 24 道光" + (values.centre ? " · 中心已亮" : "")),
@@ -1447,7 +1447,10 @@
 
     var cal = document.querySelector("main .cal");
     if (cal && !cal.closest(".cal-pop")) {
-      cal.parentNode.insertBefore(adventSection(model, false, "h2"), cal.nextSibling);
+      // Below the year grid when it is there, so the star follows whichever view is open.
+      var after = cal.nextElementSibling;
+      if (!after || !after.classList.contains("heatmap")) after = cal;
+      after.parentNode.insertBefore(adventSection(model, false, "h2"), after.nextSibling);
       return;
     }
     var home = document.querySelector("section.today-open");
