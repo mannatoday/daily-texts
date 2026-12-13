@@ -2155,12 +2155,6 @@ _INSTALL_JS = """\
     return english ? "Auto" : "自動";
   }
 
-  function nextTheme(theme) {
-    if (theme === "system") return "dark";
-    if (theme === "dark") return "light";
-    return "system";
-  }
-
   function mountReadingControls() {
     var picker = document.querySelector(".version-picker");
     if (!picker || picker.querySelector(".reading-controls")) return;
@@ -2217,17 +2211,33 @@ _INSTALL_JS = """\
 
     var smaller = makeBtn("A−", english ? "Smaller text" : "縮小文字");
     var larger = makeBtn("A+", english ? "Larger text" : "放大文字");
-    var themeBtn = makeBtn("", english ? "Color scheme" : "外觀");
-    themeBtn.classList.add("reading-controls__theme");
+
+    // Appearance: three choices side by side, so one tap picks 自動, 淺色 or 深色.
+    var themes = document.createElement("div");
+    themes.className = "reading-controls reading-controls--theme";
+    themes.setAttribute("role", "group");
+    themes.setAttribute("aria-label", english ? "Appearance" : "外觀");
+    var themeBtns = ["system", "light", "dark"].map(function (value) {
+      var btn = makeBtn(themeLabel(value, english), themeLabel(value, english));
+      btn.classList.add("reading-controls__theme");
+      btn.setAttribute("data-theme-choice", value);
+      btn.addEventListener("click", function () {
+        writePref(THEME_KEY, value === "system" ? null : value);
+        paint();
+      });
+      themes.appendChild(btn);
+      return btn;
+    });
 
     function paint() {
       var current = applyReadingPrefs();
       var index = SIZES.indexOf(current.size);
       smaller.disabled = index <= 0;
       larger.disabled = index >= SIZES.length - 1;
-      themeBtn.textContent = themeLabel(current.theme, english);
-      var actionName = themeLabel(nextTheme(current.theme), english);
-      themeBtn.setAttribute("aria-label", (english ? "Switch to " : "改為") + actionName);
+      themeBtns.forEach(function (btn) {
+        var on = btn.getAttribute("data-theme-choice") === current.theme;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
     }
 
     smaller.addEventListener("click", function () {
@@ -2242,17 +2252,10 @@ _INSTALL_JS = """\
       writePref(SIZE_KEY, SIZES[index + 1]);
       paint();
     });
-    themeBtn.addEventListener("click", function () {
-      var theme = nextTheme(savedTheme());
-      if (theme === "system") writePref(THEME_KEY, null);
-      else writePref(THEME_KEY, theme);
-      paint();
-    });
-
     group.appendChild(smaller);
     group.appendChild(larger);
-    group.appendChild(themeBtn);
     panel.appendChild(group);
+    panel.appendChild(themes);
     paint();
 
     try {

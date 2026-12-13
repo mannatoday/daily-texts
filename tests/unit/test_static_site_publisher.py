@@ -107,6 +107,17 @@ def test_published_site_assets_match_their_sources() -> None:
     ).read_text(encoding="utf-8")
 
 
+def test_appearance_choices_are_three_pressed_buttons() -> None:
+    """自動 / 淺色 / 深色 are separate buttons, not one button that cycles."""
+    root = Path(__file__).resolve().parents[2]
+    js = (root / "site/install.js").read_text(encoding="utf-8")
+    assert '["system", "light", "dark"].map' in js
+    assert 'btn.setAttribute("aria-pressed"' in js
+    assert "nextTheme" not in js
+    css = (root / "site/styles.css").read_text(encoding="utf-8")
+    assert '.reading-controls__theme[aria-pressed="true"]' in css
+
+
 def test_featured_day_keeps_today_when_later_pages_exist() -> None:
     days = [date(2026, 12, 31), date(2026, 12, 6), date(2026, 12, 1)]
     assert featured_day(days, today=date(2026, 12, 6)) == date(2026, 12, 6)
