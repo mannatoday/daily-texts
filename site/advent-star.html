@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-page-lang="zh" data-href-zh="advent-star.html" data-href-en="en/advent-star.html">
+<head>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
+<script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="降臨節星星是什麼？赫恩胡特星（摩拉維亞之星）的由來，以及本站 12 月 1 日到 25 日、每讀一天點亮一道光芒的降臨節星星怎麼玩。" />
+  <title>降臨節星星與赫恩胡特星（摩拉維亞之星）· 摩拉維亞每日箴言</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="摩拉維亞每日箴言" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="降臨節星星與赫恩胡特星（摩拉維亞之星）· 摩拉維亞每日箴言" />
+  <meta property="og:description" content="降臨節星星是什麼？赫恩胡特星（摩拉維亞之星）的由來，以及本站 12 月 1 日到 25 日、每讀一天點亮一道光芒的降臨節星星怎麼玩。" />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="摩拉維亞每日箴言" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="降臨節星星與赫恩胡特星（摩拉維亞之星）· 摩拉維亞每日箴言" />
+  <meta name="twitter:description" content="降臨節星星是什麼？赫恩胡特星（摩拉維亞之星）的由來，以及本站 12 月 1 日到 25 日、每讀一天點亮一道光芒的降臨節星星怎麼玩。" />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var page = root.getAttribute("data-page-lang") === "en" ? "en" : "zh";
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get("lang");
+      var version = params.get("version");
+      var english = { NIV: 1, KJV: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
+      var target = null;
+      if (qLang === "en" || qLang === "zh") target = qLang;
+      else if (version && english[version]) target = "en";
+      else if (version && chinese[version]) target = "zh";
+      else {
+        try {
+          var saved = window.localStorage.getItem("dailyTexts.lang");
+          if (saved === "en" || saved === "zh") target = saved;
+        } catch (err) {}
+      }
+      var explicit = qLang === "en" || qLang === "zh" ||
+        !!(version && (english[version] || chinese[version]));
+      if (explicit && target) {
+        try { window.localStorage.setItem("dailyTexts.lang", target); } catch (err) {}
+      }
+      if (!target || target === page) return;
+      var href = root.getAttribute(target === "en" ? "data-href-en" : "data-href-zh");
+      if (!href) return;
+      var url = new URL(href, window.location.href);
+      if (version && ((target === "en" && english[version]) || (target === "zh" && chinese[version]))) {
+        url.searchParams.set("version", version);
+      }
+      window.__dailyTextsRedirect = true;
+      window.location.replace(url.toString());
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="canonical" href="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/advent-star.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <script src="local-date.js"></script>
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico?v=7" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="icon-48.png?v=7" type="image/png" sizes="48x48" />
+  <link rel="icon" href="icon-96.png?v=7" type="image/png" sizes="96x96" />
+  <link rel="icon" href="icon-192.png?v=7" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="application-name" content="摩拉維亞每日箴言" />
+  <meta name="apple-mobile-web-app-title" content="摩拉維亞每日箴言" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="version.js" defer></script>
+  <script src="practice.js" defer></script>
+  <script src="install.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至內容</a>
+  <div class="site-shell about-page">
+  <div class="version-picker">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <a class="lang-toggle__btn" href="advent-star.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
+      <a class="lang-toggle__btn" href="en/advent-star.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
+    </div>
+  </div>
+    <nav class="day-nav" aria-label="網站導覽">
+      <a class="day-nav__prev" href="more.html">← 更多</a>
+      <span class="day-nav__home" aria-current="page">降臨節星星</span>
+      <span class="day-nav__next" aria-disabled="true">後一日 →</span>
+    </nav>
+    <main id="main">
+      <h1>降臨節星星：赫恩胡特星（摩拉維亞之星）</h1>
+
+      <p class="about-lead">降臨節星星，指的是在降臨節期間點亮的赫恩胡特星（Herrnhuter Stern，英文 Moravian star，也稱摩拉維亞之星），源自摩拉維亞弟兄會。本站的「降臨節星星」借用這個意象：12 月 1 日到 24 日，每讀一天就點亮一道光芒，12 月 25 日點亮中心。</p>
+
+      <h2>星星的由來</h2>
+      <p>赫恩胡特星出自赫恩胡特的弟兄會（摩拉維亞弟兄會）。弟兄會的資料說，它誕生在十九世紀弟兄會的寄宿學校裡：老師把星星當作幾何教具，讓住校的孩子動手做。這些孩子很多是宣教士的子女，離家在外，降臨節特別想家；星星也成了伯利恆之星的記號。</p>
+      <p>最早的這類星星，可以確定是在尼斯基（Niesky）弟兄會的寄宿學校做出來的。口耳相傳的說法是，有一位數學很好的老師，想讓學生的幾何課輕鬆一點，就帶他們動手做星星。確切的年代和經過並沒有完全釐清，各處的說法不一，大致落在十九世紀。</p>
+      <p>十九世紀末開始有人販售星星。1897 年起，量產的星星採用同一種幾何形體；1925 年，Pieter Hendrik Verbeek 為自撐式的星星結構申請專利，並成立了星星公司。今天 Herrnhuter Sterne GmbH 的歷史，最晚就是從這時開始。</p>
+      <p>傳統上，星星從降臨節第一個主日開始掛，經過聖誕節，一直掛到顯現節（1 月 6 日）前後。弟兄會的家庭也習慣在降臨節第一個主日，全家一起把星星組裝起來。</p>
+      <p>星星提醒人想起伯利恆的那顆星，也指向基督：聖經說祂像明亮的晨星。對基督徒來說，星星是個記號，神在最黑暗的日子裡來到我們中間。</p>
+
+      <h2>本站的降臨節星星怎麼玩</h2>
+      <ul>
+        <li>星星有 24 道光芒，對應 12 月 1 日到 24 日。中心一點，在 12 月 25 日讀完當天經文後亮起。</li>
+        <li>在每日頁讀完當天的經文，按「阿們」，那一天的光芒就會亮起。漏掉的日子，補讀後按阿們，那一道光芒也會亮。</li>
+        <li>星星出現在<a href="archive.html">日曆頁</a>、首頁、默想本和每日頁，只在 12 月 1 日到 25 日顯示。</li>
+        <li>讀經記錄只存在這台裝置的瀏覽器裡，不會上傳。換手機或清除資料後星星會重新開始，可以在<a href="more.html#backup">更多</a>裡備份。</li>
+      </ul>
+      <p>星星的日期固定在 12 月 1 日到 25 日（用西曆日期），沒有跟著教會曆的降臨節走。教會曆的降臨節從聖誕節前的第四個主日開始，每年的日期不同；固定日期，24 道光芒才能剛好對應 24 天。</p>
+      <p><a href="archive.html">前往日曆頁看看這顆星星 →</a></p>
+
+      <h2>為什麼是示意設計</h2>
+      <p>本站的星星是一張平面的示意圖：24 道光芒向外放射，中間加一個點。它不是真正的立體赫恩胡特星，也沒有照著實物的比例畫。</p>
+      <p>真正的赫恩胡特星是立體的。量產的標準款以「菱形立方八面體」為基底，這個形體有 26 個面：18 個正方形和 8 個三角形，每個面向外長出一根尖角。實際的星星有 25 個尖角（17 個四角、8 個三角），因為有一個面留作懸掛的開口。</p>
+      <p>本站選擇平面的光芒，是為了讓一道光芒剛好對應一天，也讓它在手機的小螢幕上一眼就能看清楚。標準款的尖角是 25 個，不會剛好等於 24 天，立體的形狀也很難在小小的平面上畫清楚。</p>
+      <p>想看真正的星星，可以到 <a href="https://www.herrnhuter-sterne.de/" rel="noopener noreferrer">Herrnhuter Sterne</a> 的官方網站。</p>
+
+      <h2>資料來源</h2>
+      <ul>
+        <li><a href="https://www.ebu.de/2025/sternepatent" rel="noopener noreferrer">Evangelische Brüder-Unität：Der Herrnhuter Stern – ein Unikat mit 100-jährigem Patent</a>（2025）</li>
+        <li><a href="https://www.herrnhuter-sterne.de/de/Entstehungsgeschichte.html" rel="noopener noreferrer">Herrnhuter Sterne：Entstehungsgeschichte</a></li>
+        <li><a href="https://niesky.ebu.de/aktuelles/stern" rel="noopener noreferrer">Evangelische Brüdergemeine Niesky：Der Herrnhuter Stern</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Moravian_star" rel="noopener noreferrer">Wikipedia：Moravian star</a>（形體說明）</li>
+      </ul>
+      <p class="meta">每日經文的出處與授權見<a href="sources.html">隱私與版權來源</a>，本站的由來見<a href="about.html">關於</a>。</p>
+    </main>
+    <footer class="site-foot">
+      <p class="foot-credit">摩拉維亞每日箴言 · 中文整理</p>
+      <p class="foot-attribution" lang="de">© <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> · <a href="https://www.losungen.de/" rel="noopener noreferrer">Weitere Informationen finden Sie hier.</a></p>
+    </footer>
+  <nav class="tabbar" aria-label="主要導覽">
+    <a class="tab" href="today.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></span><span class="tab__label">今日</span></a>
+    <a class="tab" href="archive.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="tab__label">日曆</span></a>
+    <a class="tab" href="notes.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg></span><span class="tab__label">默想本</span></a>
+    <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">更多</span></a>
+  </nav>
+  </div>
+</body>
+</html>

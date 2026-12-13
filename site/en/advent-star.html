@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-href-zh="../advent-star.html" data-href-en="advent-star.html">
+<head>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
+<script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="What is an Advent star? The story of the Moravian (Herrnhut) star, and how this site’s Advent star lights one ray for each day you read, from 1 to 25 December." />
+  <title>Advent star: the Moravian (Herrnhut) star · Moravian Daily Texts</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moravian Daily Texts" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Advent star: the Moravian (Herrnhut) star · Moravian Daily Texts" />
+  <meta property="og:description" content="What is an Advent star? The story of the Moravian (Herrnhut) star, and how this site’s Advent star lights one ray for each day you read, from 1 to 25 December." />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/en/advent-star.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Moravian Daily Texts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Advent star: the Moravian (Herrnhut) star · Moravian Daily Texts" />
+  <meta name="twitter:description" content="What is an Advent star? The story of the Moravian (Herrnhut) star, and how this site’s Advent star lights one ray for each day you read, from 1 to 25 December." />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og.png" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var page = root.getAttribute("data-page-lang") === "en" ? "en" : "zh";
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get("lang");
+      var version = params.get("version");
+      var english = { NIV: 1, KJV: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
+      var target = null;
+      if (qLang === "en" || qLang === "zh") target = qLang;
+      else if (version && english[version]) target = "en";
+      else if (version && chinese[version]) target = "zh";
+      else {
+        try {
+          var saved = window.localStorage.getItem("dailyTexts.lang");
+          if (saved === "en" || saved === "zh") target = saved;
+        } catch (err) {}
+      }
+      var explicit = qLang === "en" || qLang === "zh" ||
+        !!(version && (english[version] || chinese[version]));
+      if (explicit && target) {
+        try { window.localStorage.setItem("dailyTexts.lang", target); } catch (err) {}
+      }
+      if (!target || target === page) return;
+      var href = root.getAttribute(target === "en" ? "data-href-en" : "data-href-zh");
+      if (!href) return;
+      var url = new URL(href, window.location.href);
+      if (version && ((target === "en" && english[version]) || (target === "zh" && chinese[version]))) {
+        url.searchParams.set("version", version);
+      }
+      window.__dailyTextsRedirect = true;
+      window.location.replace(url.toString());
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="canonical" href="https://mannatoday.github.io/daily-texts/en/advent-star.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/advent-star.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/advent-star.html" />
+  <script src="../local-date.js"></script>
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="icon" href="../favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico?v=7" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="../icon-48.png?v=7" type="image/png" sizes="48x48" />
+  <link rel="icon" href="../icon-96.png?v=7" type="image/png" sizes="96x96" />
+  <link rel="icon" href="../icon-192.png?v=7" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=7" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daily Texts" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../version.js" defer></script>
+  <script src="../practice.js" defer></script>
+  <script src="../install.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell about-page">
+  <div class="version-picker">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <a class="lang-toggle__btn" href="../advent-star.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh">中文</a>
+      <a class="lang-toggle__btn" href="advent-star.html" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
+    </div>
+  </div>
+    <nav class="day-nav" aria-label="Site">
+      <a class="day-nav__prev" href="more.html">← More</a>
+      <span class="day-nav__home" aria-current="page">Advent star</span>
+      <span class="day-nav__next" aria-disabled="true">Next →</span>
+    </nav>
+    <main id="main">
+      <h1>Advent star: the Herrnhut (Moravian) star</h1>
+
+      <p class="about-lead">An Advent star is the Moravian star (<em>Herrnhuter Stern</em>, also called the Herrnhut star), an illuminated star lit during Advent that comes from the Moravian Church. This site’s Advent star borrows the idea: from 1 to 24 December each day you read lights one ray, and on 25 December the centre lights.</p>
+
+      <h2>Where the star comes from</h2>
+      <p>The Herrnhut star comes from the Moravian Church. According to the church’s own material, it began in the Moravian boarding schools of the nineteenth century: a teacher used the star as a geometry lesson, and the boarders built stars themselves. Many of those children were missionaries’ children, far from home, and Advent made them homesick; the star also became a sign of the Star of Bethlehem.</p>
+      <p>It is certain that the first stars of this kind were made at the Moravian boarding school in Niesky. Oral tradition says a teacher gifted in mathematics wanted to make geometry more enjoyable and had his pupils build stars. The exact date and course of events are not fully settled; accounts differ, but they fall roughly in the nineteenth century.</p>
+      <p>Stars began to be sold at the end of the nineteenth century. From 1897 the stars made in quantity used one geometric form. In 1925 Pieter Hendrik Verbeek applied for a patent on a self-supporting star and a star company was founded; the history of today’s Herrnhuter Sterne GmbH goes back to this point at the latest.</p>
+      <p>By tradition the star is hung from the first Sunday of Advent, through Christmas, until around Epiphany (6 January). Moravian families also like to assemble their star together on the first Sunday of Advent.</p>
+      <p>The star reminds us of the star of Bethlehem and points to Christ, whom Scripture calls the bright morning star. For Christians it is a sign that God comes to us in the darkest time of the year.</p>
+
+      <h2>How the Advent star works on this site</h2>
+      <ul>
+        <li>The star has 24 rays, one for each day from 1 to 24 December. The centre point lights on 25 December, once you have read that day.</li>
+        <li>Read the day’s texts on its daily page and tap “Amen,” and that day’s ray lights. If you missed a day, read it later and tap Amen, and its ray lights too.</li>
+        <li>The star appears on the <a href="archive.html">calendar page</a>, the home page, the notes page, and the daily pages, and only from 1 to 25 December.</li>
+        <li>Your reading record stays in this device’s browser and is never uploaded. A new phone or cleared data starts the star over; you can back it up under <a href="more.html#backup">More</a>.</li>
+      </ul>
+      <p>The dates are fixed at 1 to 25 December (calendar dates) and do not follow the liturgical Advent. The church’s Advent begins on the fourth Sunday before Christmas, which changes every year; fixed dates let 24 rays match 24 days exactly.</p>
+      <p><a href="archive.html">Go to the calendar to see the star →</a></p>
+
+      <h2>Why it is an illustration</h2>
+      <p>The star on this site is a flat illustration: 24 rays spreading outward with a point in the middle. It is not the real three-dimensional Herrnhut star and is not drawn to its proportions.</p>
+      <p>The real Herrnhut star is three-dimensional. The standard star made in quantity is based on a rhombicuboctahedron, a solid with 26 faces: 18 squares and 8 triangles, and each face grows a point. The finished star has 25 points (17 square-based, 8 triangular), because one face is left open for hanging.</p>
+      <p>This site uses flat rays so that one ray matches one day and so that it reads clearly at a glance on a phone. The standard star has 25 points, which does not equal 24 days, and a three-dimensional shape is hard to draw clearly at a small size.</p>
+      <p>To see a real star, visit the official <a href="https://www.herrnhuter-sterne.de/" rel="noopener noreferrer">Herrnhuter Sterne</a> website.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.ebu.de/2025/sternepatent" rel="noopener noreferrer">Evangelische Brüder-Unität: Der Herrnhuter Stern – ein Unikat mit 100-jährigem Patent</a> (2025)</li>
+        <li><a href="https://www.herrnhuter-sterne.de/de/Entstehungsgeschichte.html" rel="noopener noreferrer">Herrnhuter Sterne: Entstehungsgeschichte</a></li>
+        <li><a href="https://niesky.ebu.de/aktuelles/stern" rel="noopener noreferrer">Evangelische Brüdergemeine Niesky: Der Herrnhuter Stern</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Moravian_star" rel="noopener noreferrer">Wikipedia: Moravian star</a> (for the shape)</li>
+      </ul>
+      <p class="meta">Where the daily texts come from is on <a href="sources.html">Privacy and sources</a>, and the story of this site is on <a href="about.html">About</a>.</p>
+    </main>
+    <footer class="site-foot">
+      <p class="foot-credit">Moravian Daily Texts</p>
+      <p class="foot-attribution">© <a href="https://www.herrnhuter.de/" rel="noopener noreferrer" lang="de">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> · <a href="https://www.losungen.de/" rel="noopener noreferrer" lang="de">Weitere Informationen finden Sie hier.</a></p>
+    </footer>
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" href="today.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></span><span class="tab__label">Today</span></a>
+    <a class="tab" href="archive.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="tab__label">Calendar</span></a>
+    <a class="tab" href="notes.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg></span><span class="tab__label">Notes</span></a>
+    <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
+  </nav>
+  </div>
+</body>
+</html>

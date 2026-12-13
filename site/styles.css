@@ -1972,6 +1972,12 @@ a.cal-day.is-after-local {
   margin: 0 0 1rem;
 }
 
+.about-page main p.about-lead {
+  margin: 0 0 1.6rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
 .about-page main p.meta {
   font-size: 0.92rem;
   line-height: 1.7;
@@ -2597,5 +2603,19 @@ a.heatmap__cell:hover {
 
 .advent--compact .advent__summary {
   font-size: 0.8rem;
+}
+
+.advent__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--link);
+}
+
+.advent__more:hover,
+.advent__more:focus-visible {
+  color: var(--link-hover);
 }
 

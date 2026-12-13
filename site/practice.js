@@ -795,6 +795,7 @@
       file === "index.html" ||
       file === "install.html" ||
       file === "about.html" ||
+      file === "advent-star.html" ||
       file === "sources.html"
     ) {
       active = "more.html";
@@ -1378,7 +1379,8 @@
         : ("已點亮 " + values.lit + " / 24 道光" + (values.centre ? " · 中心已亮" : "")),
       label: en
         ? "Advent star: " + values.lit + " of 24 days read"
-        : "降臨節星星：已讀 " + values.lit + " / 24 天"
+        : "降臨節星星：已讀 " + values.lit + " / 24 天",
+      more: en ? "About this star →" : "這顆星星的由來 →"
     };
     return text[key];
   }
@@ -1435,6 +1437,13 @@
     summary.className = "advent__summary";
     summary.textContent = adventText("summary", { lit: model.litRays, centre: model.centre.lit });
     section.appendChild(summary);
+
+    // The star's story lives on its own page; a relative link stays in the page's language.
+    var more = document.createElement("a");
+    more.className = "advent__more";
+    more.href = "advent-star.html";
+    more.textContent = adventText("more");
+    section.appendChild(more);
     return section;
   }
 
