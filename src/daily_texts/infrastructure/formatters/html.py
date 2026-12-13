@@ -35,7 +35,7 @@ from daily_texts.infrastructure.formatters.day_payload import day_payload
 _FONT_LINKS = ""
 
 # Bump when the favicon or app icon changes so browsers refetch them.
-ICON_VERSION = "5"
+ICON_VERSION = "6"
 
 _SITE_ORIGIN = "https://mannatoday.github.io/daily-texts"
 _OG_IMAGE = f"{_SITE_ORIGIN}/og.png"
@@ -44,10 +44,18 @@ _OG_IMAGE_HEIGHT = "630"
 
 
 def icon_link_tags(prefix: str = "") -> str:
-    """Small tab icon plus the iOS home-screen icon. Sized files live at the site root."""
+    """Tab, search and home-screen icons. Sized files live at the site root.
+
+    Google reads the favicon from the site, and prefers sizes that are a
+    multiple of 48px, so 48, 96 and 192 are declared next to the SVG and ICO.
+    """
     v = ICON_VERSION
     return (
-        f'  <link rel="icon" href="{prefix}icon-32.png?v={v}" type="image/png" sizes="32x32" />\n'
+        f'  <link rel="icon" href="{prefix}favicon.svg?v={v}" type="image/svg+xml" />\n'
+        f'  <link rel="icon" href="{prefix}favicon.ico?v={v}" sizes="16x16 32x32 48x48" />\n'
+        f'  <link rel="icon" href="{prefix}icon-48.png?v={v}" type="image/png" sizes="48x48" />\n'
+        f'  <link rel="icon" href="{prefix}icon-96.png?v={v}" type="image/png" sizes="96x96" />\n'
+        f'  <link rel="icon" href="{prefix}icon-192.png?v={v}" type="image/png" sizes="192x192" />\n'
         f'  <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v={v}" />\n'
     )
 

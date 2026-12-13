@@ -6,6 +6,7 @@
 
 ### Changed
 
+- 網站圖示（favicon）改畫得更粗、更大，小尺寸也看得清楚，並新增 `favicon.svg`、`favicon.ico`（內含 16／32／48）和 `icon-48.png`、`icon-96.png`。每一頁的 `<head>` 都宣告 SVG、ICO、48／96／192 PNG 和 apple-touch-icon，`?v=` 從 5 升到 6；`site.webmanifest` 也加入新尺寸。Google 搜尋結果的圖示是以主機名稱為單位，還需要在 `mannatoday.github.io` 根目錄放同一組圖示。
 - Aa 閱讀設定裡的外觀切換：原本是一顆循環按鈕（自動 → 深色 → 淺色），而且那一列被拉寬、按鈕只有 36px 高。現在改成「自動｜淺色｜深色」三顆並排的按鈕，一按就選到；每顆至少 44×44px，目前選的那顆有金色底和框，並以 `aria-pressed` 標示。文字大小 A−／A+ 放在上一列，面板寬度改成貼合內容。
 - 讓年度紀錄熱圖真正上線：把 `site/practice.js`、`site/styles.css` 更新成目前的原始檔，並更新 `site/sw.js` 的快取名稱。另外修正發布流程：年底前的每日頁都已預先產生，每日發布多半只會把首頁往前推（`roll-front`），而這一步以前不會更新共用檔案；現在 `roll-front` 也會重新寫入 `practice.js`、樣式表等共用檔案。新增測試確認 `roll-front` 會更新共用檔案，以及 `site/` 的共用檔案和原始檔一致。
 - 中文主畫面與 PWA 名稱統一為「摩拉維亞每日箴言」：`site.webmanifest` 的 `name` 與 `short_name`、繁體中文頁的 `apple-mobile-web-app-title` 與 `application-name`，以及安裝說明裡的圖示名稱。英文頁維持 Daily Texts。
