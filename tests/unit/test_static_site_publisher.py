@@ -525,6 +525,30 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     assert "Sitemap: https://mannatoday.github.io/daily-texts/sitemap.xml" in robots
 
 
+def test_more_page_links_to_the_facebook_page(tmp_path: Path) -> None:
+    """The More page (zh and en) offers a tappable link to the Facebook Page."""
+    day = date(2026, 8, 1)
+    publisher = StaticSitePublisher(tmp_path)
+    asyncio.run(publisher.publish([], _sample(day)))
+    fb = 'href="https://www.facebook.com/profile.php?id=61597144709713"'
+    more = (tmp_path / "more.html").read_text(encoding="utf-8")
+    assert fb in more
+    assert "追蹤 Facebook 粉絲專頁" in more
+    tag = more[more.index(fb) : more.index(">", more.index(fb))]
+    assert 'target="_blank"' in tag
+    assert "noopener" in tag
+    row = more[more.index(fb) : more.index("</a>", more.index(fb))]
+    assert "<svg" in row
+    en_more = (tmp_path / "en" / "more.html").read_text(encoding="utf-8")
+    assert fb in en_more
+    assert "Follow us on Facebook" in en_more
+    # The published copies carry the same link.
+    site = Path(__file__).resolve().parents[2] / "site"
+    for name in ("more.html", "en/more.html"):
+        assert fb in (site / name).read_text(encoding="utf-8"), name
+
+
+
 def test_static_site_publisher_prev_next_navigation(tmp_path: Path) -> None:
     publisher = StaticSitePublisher(tmp_path)
     asyncio.run(publisher.publish([], _sample(date(2026, 7, 31))))
