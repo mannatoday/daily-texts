@@ -382,8 +382,35 @@ html[data-lang="en"] .prayer-block {
   cursor: default;
 }
 
-.reading-controls__theme {
-  min-width: 3.2rem;
+.reading-controls__btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+/* Text size on one row, appearance choices on the next. Each row is only as wide
+   as its buttons, and the panel is only as wide as its rows. */
+.reading-settings {
+  min-width: 0;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+
+.reading-settings .reading-controls {
+  width: auto;
+  align-self: flex-start;
+}
+
+.reading-controls--theme .reading-controls__theme {
+  min-width: 3.5rem;
+  padding: 0.2rem 0.9rem;
+  color: var(--text-muted);
+}
+
+.reading-controls__theme[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--lamp) 28%, var(--surface));
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--lamp);
 }
 
 .version-notice {
