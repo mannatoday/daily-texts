@@ -2502,3 +2502,73 @@ a.heatmap__cell:hover {
   }
 }
 
+/* Advent star on the calendar page. Shown only from 1 to 25 December. */
+.advent {
+  margin: 1.75rem 0 2.25rem;
+  text-align: center;
+}
+
+.advent__title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.advent__note,
+.advent__summary {
+  margin: 0.25rem auto;
+  max-width: 28rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.advent__star {
+  display: block;
+  width: min(240px, 70vw);
+  height: auto;
+  margin: 0.75rem auto 0.25rem;
+}
+
+.advent__ray,
+.advent__centre {
+  fill: color-mix(in srgb, var(--text-soft) 22%, transparent);
+  stroke: color-mix(in srgb, var(--text-soft) 35%, transparent);
+  stroke-width: 0.5;
+  transition: fill 0.4s ease;
+}
+
+.advent__ray--lit,
+.advent__centre--lit {
+  fill: var(--lamp);
+  stroke: var(--lamp);
+}
+
+.advent__ray--today {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advent__ray,
+  .advent__centre {
+    transition: none;
+  }
+}
+
+/* Compact star for the home card, notebook and daily page. */
+.advent--compact {
+  margin: 1rem 0 0.25rem;
+}
+
+.advent--compact .advent__title {
+  font-size: 0.9rem;
+}
+
+.advent--compact .advent__star {
+  width: min(140px, 50vw);
+  margin-top: 0.5rem;
+}
+
+.advent--compact .advent__summary {
+  font-size: 0.8rem;
+}
+

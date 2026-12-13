@@ -12,6 +12,8 @@
 
 ### Added
 
+- 降臨節星星也放在首頁今日卡、默想本和每日頁（精簡版，不顯示說明文字）；每頁最多一顆，日曆頁仍是完整版。
+- 日曆頁的降臨節星星（只在 12 月 1 日到 25 日顯示）：24 道光對應 12 月 1 日到 24 日，讀過的那天就亮起來；12 月 25 日讀過則中心亮起。會補亮過去的日子，未到的日子即使有紀錄也不亮。樣式是示意的 24 射線加中心，並非赫恩胡特星的精確幾何，正式使用前請對照官方圖片。純邏輯在 `practice.js` 的 `advent:begin`／`advent:end` 之間，`tests/unit/test_advent.py` 測試。
 - 日曆頁的年度紀錄熱圖：日曆頁上方有「月｜年」切換，預設仍是月曆；切到「年」會看到最近 365 天（或從第一個有頁面的日子起）的方格圖，每天一格，週日起算，分「未讀」「已讀」「有默想」三種金色深淺，深色模式用另一組色。上方有一行摘要（今年讀了幾天、本月幾天、默想幾則），沒讀的日子只是淡色格，不顯示連續中斷。點一格回到那天，沒有頁面的日子不能點。只用瀏覽器裡已有的讀經與筆記紀錄，不新增儲存、不新增分析事件，備份格式與隱私說明不變。純邏輯在 `practice.js` 的 `heatmap:begin`／`heatmap:end` 之間，`tests/unit/test_heatmap.py` 用 node 測試。
 - 每日圖卡與 Open Graph 圖：發布時用瀏覽器同一支 `share-card.js` 畫 1080×1350 圖卡，以及 1200×630 的當日預覽圖。日期頁與 `today.html` 的 `og:image`／`twitter:image` 指向該日的圖。首頁等其餘頁面仍用 `og.png`。
 - Facebook 粉專排程（預設關閉）：`facebook-autopost.yml` 以 Graph API `POST /{page-id}/photos` 排到台灣時間 06:00。Secret `FB_PAGE_TOKEN` 是長期 Page token。`FB_PAGE_ID` 可放 secret 或 variable，不設時用 `61597144709713`。Variable `FB_AUTOPOST_ENABLED=true` 才發文。乾跑仍打 `GET /me` 與可用的 `debug_token` 檢查 token，但不發文。2026 年 12 月經課修正（#29）已在 master；確認 dry run 之前不要打開自動發文。
