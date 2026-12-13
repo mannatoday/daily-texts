@@ -118,6 +118,37 @@ def test_appearance_choices_are_three_pressed_buttons() -> None:
     assert '.reading-controls__theme[aria-pressed="true"]' in css
 
 
+def test_every_site_page_declares_the_favicon_set() -> None:
+    """Search engines look for a square icon that is a multiple of 48px on every page."""
+    root = Path(__file__).resolve().parents[2]
+    site = root / "site"
+    pages = [p for p in site.rglob("*.html") if not p.name.startswith("google")]
+    assert len(pages) > 20
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        prefix = "../" if page.parent.name == "en" else ""
+        for name in ("favicon.svg", "favicon.ico", "icon-48.png", "icon-96.png", "icon-192.png"):
+            assert f'rel="icon" href="{prefix}{name}?v=7"' in text, (page, name)
+        assert f'rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v=7"' in text, page
+        assert "icon-32.png" not in text, page
+    brand = root / "src/daily_texts/inputs/brand"
+    for name in ("favicon.svg", "favicon.ico", "icon-32.png", "icon-48.png", "icon-96.png", "icon-192.png"):
+        assert (site / name).read_bytes() == (brand / name).read_bytes(), name
+
+
+def test_favicon_ico_holds_16_32_and_48() -> None:
+    import struct
+
+    data = (Path(__file__).resolve().parents[2] / "site/favicon.ico").read_bytes()
+    reserved, kind, count = struct.unpack("<HHH", data[:6])
+    assert (reserved, kind) == (0, 1)
+    sizes = set()
+    for i in range(count):
+        width, height = data[6 + 16 * i], data[7 + 16 * i]
+        sizes.add((width or 256, height or 256))
+    assert sizes == {(16, 16), (32, 32), (48, 48)}
+
+
 def test_featured_day_keeps_today_when_later_pages_exist() -> None:
     days = [date(2026, 12, 31), date(2026, 12, 6), date(2026, 12, 1)]
     assert featured_day(days, today=date(2026, 12, 6)) == date(2026, 12, 6)
@@ -286,7 +317,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     today = (tmp_path / "today.html").read_text(encoding="utf-8")
     assert "og/2026-08-01.jpg" in today
     assert 'content="https://mannatoday.github.io/daily-texts/og.png"' in index
-    assert "icon-32.png" in html
+    assert 'href="favicon.svg?v=7"' in html
     assert "traffic_type" in html
     assert "dailyTexts.notrack" in html
     assert "if (optedOut) return;" in html

@@ -101,7 +101,11 @@ _SITE_BASE_URL = "https://mannatoday.github.io/daily-texts"
 # Sized icons and the share card, copied from inputs/brand.
 _BRAND_DIR = Path(__file__).resolve().parents[2] / "inputs" / "brand"
 _BRAND_FILES = (
+    "favicon.svg",
+    "favicon.ico",
     "icon-32.png",
+    "icon-48.png",
+    "icon-96.png",
     "icon-192.png",
     "icon-512.png",
     "apple-touch-icon.png",
@@ -1628,9 +1632,12 @@ _MANIFEST_JSON = f"""\
   "background_color": "#f7f6f2",
   "theme_color": "#f7f6f2",
   "icons": [
+    {{ "src": "icon-48.png?v={ICON_VERSION}", "sizes": "48x48", "type": "image/png", "purpose": "any" }},
+    {{ "src": "icon-96.png?v={ICON_VERSION}", "sizes": "96x96", "type": "image/png", "purpose": "any" }},
     {{ "src": "icon-192.png?v={ICON_VERSION}", "sizes": "192x192", "type": "image/png", "purpose": "any" }},
     {{ "src": "icon-512.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "any" }},
-    {{ "src": "icon-512.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }}
+    {{ "src": "icon-512.png?v={ICON_VERSION}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }},
+    {{ "src": "favicon.svg?v={ICON_VERSION}", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }}
   ]
 }}
 """
