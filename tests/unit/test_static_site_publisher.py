@@ -128,8 +128,8 @@ def test_every_site_page_declares_the_favicon_set() -> None:
         text = page.read_text(encoding="utf-8")
         prefix = "../" if page.parent.name == "en" else ""
         for name in ("favicon.svg", "favicon.ico", "icon-48.png", "icon-96.png", "icon-192.png"):
-            assert f'rel="icon" href="{prefix}{name}?v=6"' in text, (page, name)
-        assert f'rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v=6"' in text, page
+            assert f'rel="icon" href="{prefix}{name}?v=7"' in text, (page, name)
+        assert f'rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v=7"' in text, page
         assert "icon-32.png" not in text, page
     brand = root / "src/daily_texts/inputs/brand"
     for name in ("favicon.svg", "favicon.ico", "icon-32.png", "icon-48.png", "icon-96.png", "icon-192.png"):
@@ -317,7 +317,7 @@ def test_static_site_publisher_writes_day_and_index(tmp_path: Path) -> None:
     today = (tmp_path / "today.html").read_text(encoding="utf-8")
     assert "og/2026-08-01.jpg" in today
     assert 'content="https://mannatoday.github.io/daily-texts/og.png"' in index
-    assert 'href="favicon.svg?v=6"' in html
+    assert 'href="favicon.svg?v=7"' in html
     assert "traffic_type" in html
     assert "dailyTexts.notrack" in html
     assert "if (optedOut) return;" in html

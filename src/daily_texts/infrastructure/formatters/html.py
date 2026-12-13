@@ -35,7 +35,7 @@ from daily_texts.infrastructure.formatters.day_payload import day_payload
 _FONT_LINKS = ""
 
 # Bump when the favicon or app icon changes so browsers refetch them.
-ICON_VERSION = "6"
+ICON_VERSION = "7"
 
 _SITE_ORIGIN = "https://mannatoday.github.io/daily-texts"
 _OG_IMAGE = f"{_SITE_ORIGIN}/og.png"
