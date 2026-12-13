@@ -618,9 +618,11 @@ def test_about_page_leads_with_a_summary_and_corrected_history(tmp_path: Path) -
     assert "a hymn stanza" in en_about
     assert "gave the congregation a Bible verse" not in en_about
     # 1731: the title page, not "the cover".
-    assert "書名頁引用耶利米哀歌 3:22–23" in about
+    assert "這一版的書名頁引用了耶利米哀歌 3:23：「每早晨，這些都是新的；你的信實極其廣大！」並承諾每天有新的話語。" in about
+    assert "耶利米哀歌 3:22–23" not in about
     assert "封面引用耶利米哀歌" not in about
-    assert "The title page of that edition quoted Lamentations 3:22–23" in en_about
+    assert "The title page of that edition quoted Lamentations 3:23, “They are new every morning: great is thy faithfulness,” and promised a new word each day." in en_about
+    assert "Lamentations 3:22–23" not in en_about
     # The verses are chosen ahead of each year; the watchword is drawn by lot years ahead.
     assert "每年的每日經文仍在德國赫恩胡特預先選定" in about
     assert "每天的聖經章節仍在德國赫恩胡特選定" not in about
