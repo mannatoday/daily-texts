@@ -2938,6 +2938,7 @@ def _install_html(lang: str) -> str:
             </figure>
           </li>
         </ol>
+        <p class="install-note">{ui(lang, "如果是從 Facebook 或 Instagram 裡點開這個網站，請先點右上角的選單，選擇「在 Chrome 中開啟」（或「在外部瀏覽器開啟」），再用上面的步驟加入主畫面。", "If you opened this site inside Facebook or Instagram, first tap the menu and choose “Open in Chrome” (or “Open in external browser”), then follow the steps above.")}</p>
       </section>
 """
     return _shell_page(
