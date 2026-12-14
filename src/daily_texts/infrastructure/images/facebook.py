@@ -32,6 +32,10 @@ LOSUNGEN_CREDIT = "© Evangelische Brüder-Unität – Herrnhuter Brüdergemeine
 HERRNHUTER_URL = "https://www.herrnhuter.de"
 LOSUNGEN_MORE_URL = "Weitere Informationen finden Sie hier: https://www.losungen.de"
 HASHTAG = "#摩拉維亞每日箴言"
+# One short line inviting readers to keep the site close for tomorrow.
+RETURN_HINT = "📲 加到手機主畫面，每天早上一點就打開："
+INSTALL_UTM = "utm_source=facebook&utm_medium=social&utm_campaign=daily_post_install"
+INSTALL_PAGE_URL = f"{SITE_PAGE}/install.html?{INSTALL_UTM}"
 _WEEKDAY = "一二三四五六日"
 _OT_HAN_LIMIT = 60
 _SENTENCE_END = "。！？"
@@ -305,6 +309,9 @@ def caption_for(payload: dict) -> str:
         "",
         "📖 今日完整經文、讀經進度與禱告：",
         page_url(day),
+        "",
+        RETURN_HINT,
+        INSTALL_PAGE_URL,
         "",
         f"{label}｜{LOSUNGEN_CREDIT}",
         HERRNHUTER_URL,

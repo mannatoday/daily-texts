@@ -64,6 +64,10 @@ def test_caption_quotes_the_ot_watchword_only() -> None:
         "https://mannatoday.github.io/daily-texts/2026-12-08.html"
         "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post\n"
         "\n"
+        "📲 加到手機主畫面，每天早上一點就打開：\n"
+        "https://mannatoday.github.io/daily-texts/install.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post_install\n"
+        "\n"
         f"和合本｜{LOSUNGEN_CREDIT}\n"
         "https://www.herrnhuter.de\n"
         "Weitere Informationen finden Sie hier: https://www.losungen.de\n"
@@ -767,3 +771,25 @@ def test_listing_retries_without_message_and_reads_the_photo_caption() -> None:
         "id,message,scheduled_publish_time,is_published",
         "id,scheduled_publish_time,is_published,name",
     ]
+
+
+def test_caption_links_to_the_date_page_and_invites_readers_back() -> None:
+    """The link is that day's date page (with the usual UTM), followed by the add-to-home line."""
+    payload = _payload()
+    payload["date"] = "2026-12-15"
+    lines = caption_for(payload).splitlines()
+    link = lines.index("📖 今日完整經文、讀經進度與禱告：") + 1
+    assert lines[link] == (
+        "https://mannatoday.github.io/daily-texts/2026-12-15.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post"
+    )
+    assert "today.html" not in "\n".join(lines)
+    assert lines[link + 1] == ""
+    assert lines[link + 2] == "📲 加到手機主畫面，每天早上一點就打開："
+    assert lines[link + 3] == (
+        "https://mannatoday.github.io/daily-texts/install.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post_install"
+    )
+    credit = next(i for i, line in enumerate(lines) if LOSUNGEN_CREDIT in line)
+    assert lines[credit + 1] == "https://www.herrnhuter.de"
+    assert lines[credit + 2] == "Weitere Informationen finden Sie hier: https://www.losungen.de"
