@@ -59,6 +59,13 @@
     return apple && !installedApp();
   }
 
+  // Android phones, including the Facebook and Instagram in-app browsers
+  // (their user agents still say Android), when not opened from the home screen.
+  function androidBrowser() {
+    var ua = window.navigator.userAgent || "";
+    return /Android/.test(ua) && !installedApp();
+  }
+
   function pageDate() {
     var el = document.getElementById("day-data");
     if (!el) return "";
@@ -189,7 +196,7 @@
     note.appendChild(noteLabel);
     note.appendChild(area);
     note.appendChild(saveStatus);
-    if (iosBrowser()) {
+    if (iosBrowser() || androidBrowser()) {
       var keep = document.createElement("p");
       keep.className = "day-note__keep";
       keep.innerHTML = en
