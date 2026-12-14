@@ -64,7 +64,9 @@ def test_caption_quotes_the_ot_watchword_only() -> None:
         "https://mannatoday.github.io/daily-texts/2026-12-08.html"
         "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post\n"
         "\n"
-        "📲 加到手機主畫面，每天早上一點就打開\n"
+        "📲 加到手機主畫面，每天早上一點就打開：\n"
+        "https://mannatoday.github.io/daily-texts/install.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post_install\n"
         "\n"
         f"和合本｜{LOSUNGEN_CREDIT}\n"
         "https://www.herrnhuter.de\n"
@@ -783,7 +785,11 @@ def test_caption_links_to_the_date_page_and_invites_readers_back() -> None:
     )
     assert "today.html" not in "\n".join(lines)
     assert lines[link + 1] == ""
-    assert lines[link + 2] == "📲 加到手機主畫面，每天早上一點就打開"
+    assert lines[link + 2] == "📲 加到手機主畫面，每天早上一點就打開："
+    assert lines[link + 3] == (
+        "https://mannatoday.github.io/daily-texts/install.html"
+        "?utm_source=facebook&utm_medium=social&utm_campaign=daily_post_install"
+    )
     credit = next(i for i, line in enumerate(lines) if LOSUNGEN_CREDIT in line)
     assert lines[credit + 1] == "https://www.herrnhuter.de"
     assert lines[credit + 2] == "Weitere Informationen finden Sie hier: https://www.losungen.de"
