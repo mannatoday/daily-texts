@@ -195,8 +195,15 @@ async def test_provider_publishes_only_approved_english(tmp_path: Path) -> None:
     )
     adapted_day = await _provider_files(tmp_path / "adapted", review_rows=[adapted]).fetch(date(2026, 12, 4))
     assert adapted_day.metadata["prayer_en_text"] == "Lord, give us your light."
-    assert adapted_day.metadata["prayer_en_citation"] == "Adapted prayer"
+    # A reviewed credit is shown; the bare label stays only when none is given.
+    assert adapted_day.metadata["prayer_en_citation"] == "John Morison"
     assert "prayer_en_media_url" not in adapted_day.metadata
+
+    labelled = dict(adapted, citation_en="Adapted prayer")
+    labelled_day = await _provider_files(
+        tmp_path / "labelled", review_rows=[labelled]
+    ).fetch(date(2026, 12, 4))
+    assert labelled_day.metadata["prayer_en_citation"] == "Adapted prayer"
 
 
 @pytest.mark.asyncio

@@ -1049,6 +1049,11 @@ p.prayer {
   color: var(--text);
 }
 
+/* English hymns are stored with one verse line per line. Keep those breaks. */
+html[data-page-lang="en"] p.prayer {
+  white-space: pre-line;
+}
+
 p.prayer-source {
   margin: 0.55rem 0 0;
   font-family: var(--font-sans);
