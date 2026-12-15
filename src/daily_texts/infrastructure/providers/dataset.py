@@ -164,7 +164,10 @@ def _approved_english(
             return {}
         return {
             "prayer_en_text": text,
-            "prayer_en_citation": ADAPTED_CITATION,
+            # A reviewed credit in the table replaces the bare label, so a
+            # translation of a named source can say where it comes from.
+            "prayer_en_citation": (review.get("citation_en") or "").strip()
+            or ADAPTED_CITATION,
             "prayer_en_kind": "adapted",
         }
     return {}

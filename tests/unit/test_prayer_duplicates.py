@@ -88,8 +88,9 @@ def _window() -> set[str]:
 
 def test_duplicate_check_finds_known_repeats_and_clears_the_new_window() -> None:
     groups = duplicate_groups()
-    assert ["2026-12-15", "2027-01-09"] in groups["id"]
-    assert ["2026-12-15", "2027-01-09"] in groups["zh"]
+    # 2027-01-09 used to repeat the 12/15 Ephrem prayer; it now has its own hymn.
+    assert ["2026-12-15", "2027-01-09"] not in groups["id"]
+    assert ["2026-12-15", "2027-01-09"] not in groups["zh"]
     window = _window()
     for kind, grouped in groups.items():
         for dates in grouped:
