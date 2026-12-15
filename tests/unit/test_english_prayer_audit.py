@@ -34,13 +34,27 @@ def test_former_adapted_rows_name_their_source() -> None:
         "2026-12-28": "Martin Luther, evening prayer (Small Catechism), translated for this site",
         "2026-12-30": 'Yang Shaotang, "The Worker of God," translated for this site',
         "2027-01-07": 'Edward Dering, "Godly Private Prayers for Householders," modernized',
-        "2027-01-09": "Prayer of St. Ephrem the Syrian, translated for this site",
     }
     for day, citation in expected.items():
         assert REVIEW[day]["citation_en"] == citation, day
-    # The same prayer on 12/15 and 01/09 has the same English.
-    assert REVIEW["2026-12-15"]["prayer_zh"] == REVIEW["2027-01-09"]["prayer_zh"]
-    assert REVIEW["2026-12-15"]["prayer_en"] == REVIEW["2027-01-09"]["prayer_en"]
+
+
+def test_january_9_uses_faber_instead_of_repeating_december_15() -> None:
+    row = REVIEW["2027-01-09"]
+    assert row["third_text_id"] == "hh-faber-mercy"
+    assert row["kind"] == "primary"
+    assert row["prayer_zh"] == "救主歡迎悔罪人們，加倍施恩善義人；救主滿懷慈悲憐憫，寶血含有醫治恩。"
+    assert row["prayer_zh"] == SOURCES["hh-faber-mercy"]["text_zh_excerpt"]
+    assert "待考" in SOURCES["hh-faber-mercy"]["translator"]
+    assert row["prayer_en"] == (
+        "There is welcome for the sinner,\n"
+        "And more graces for the good;\n"
+        "There is mercy with the Saviour;\n"
+        "There is healing in His Blood."
+    )
+    assert row["prayer_en"] == SOURCES["hh-faber-mercy"]["text_en_excerpt"]
+    assert row["citation_en"] == 'Frederick W. Faber, "There\'s a Wideness in God\'s Mercy"'
+    assert row["prayer_en"] != REVIEW["2026-12-15"]["prayer_en"]
 
 
 def test_adapted_english_no_longer_adds_sentences_from_the_verses() -> None:
