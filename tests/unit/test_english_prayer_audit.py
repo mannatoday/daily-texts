@@ -113,7 +113,8 @@ def test_january_hymns_have_verse_line_breaks() -> None:
             assert "\n" in row["prayer_en"], day
             assert row["prayer_en"] == SOURCES[row["third_text_id"]]["text_en_excerpt"], day
     css = (SITE / "styles.css").read_text(encoding="utf-8")
-    assert 'html[data-page-lang="en"] p.prayer' in css
+    # Chinese verse prayers (2026-12-17) keep their line breaks too.
+    assert "\np.prayer {\n  white-space: pre-line;\n}" in css
     assert "white-space: pre-line;" in css
 
 

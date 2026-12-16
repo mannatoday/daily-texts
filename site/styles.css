@@ -1049,8 +1049,8 @@ p.prayer {
   color: var(--text);
 }
 
-/* English hymns are stored with one verse line per line. Keep those breaks. */
-html[data-page-lang="en"] p.prayer {
+/* Hymns and verse prayers are stored with one verse line per line. Keep those breaks. */
+p.prayer {
   white-space: pre-line;
 }
 
