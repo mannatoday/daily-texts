@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import calendar
 import hashlib
+import html
 import json
 import logging
 import re
@@ -405,7 +406,29 @@ class StaticSitePublisher:
             encoding="utf-8",
         )
         script = _LOCAL_DATE_JS.replace("__PUBLISHED_DATES_JSON__", json.dumps(days), 1)
+        script = script.replace(
+            "__HOME_DAYS_JSON__",
+            json.dumps(self._home_days(), ensure_ascii=False).replace("</", "<\\/"),
+            1,
+        )
         (self._site_dir / "local-date.js").write_text(script, encoding="utf-8")
+
+    def _home_days(self) -> dict[str, dict[str, dict[str, object]]]:
+        """Home-page text for every built day, so the page can show the Taiwan
+        day even when Daily Publish has not rolled the static front pages yet."""
+        out: dict[str, dict[str, dict[str, object]]] = {"zh": {}, "en": {}}
+        for day in sorted(self._list_day_pages()):
+            for lang in ("zh", "en"):
+                verses = self._baked_watchwords(day, lang)
+                if len(verses) != 2:
+                    continue
+                out[lang][day.isoformat()] = {
+                    "label": format_date_zh(day) if lang == "zh" else format_date_en(day),
+                    "verses": [
+                        [html.unescape(text), html.unescape(ref)] for text, ref in verses
+                    ],
+                }
+        return out
 
     def _write_service_worker(self, today: date | None = None) -> None:
         self._write_dates()
@@ -1159,19 +1182,22 @@ def _replace_day_nav(
 
 # Dates are filled in when the file is written. The script never calls analytics
 # and never requests a day that is missing from this list or later than its last entry.
-_LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publish day.
-// If this device's calendar date is an earlier published day, open that page.
-// A date later than the latest published day is never requested.
+_LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whatever the device zone.
+// Static HTML stays on the last day Daily Publish rolled the front pages to.
+// At view time, the home page shows the Taiwan day and today.html opens its
+// dated page, so a late publish does not leave yesterday on the front pages.
+// A later prebuilt day is not shown before its Taiwan date.
 (function () {
   "use strict";
 
   var DATES = __PUBLISHED_DATES_JSON__;
+  var HOME = __HOME_DAYS_JSON__;
 
   function pad(n) {
     return (n < 10 ? "0" : "") + n;
   }
 
-  function localISO() {
+  function deviceISO() {
     try {
       var now = new Date();
       if (isNaN(now.getTime())) return "";
@@ -1183,6 +1209,36 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
     } catch (err) {
       return "";
     }
+  }
+
+  function taipeiISO() {
+    try {
+      var now = new Date();
+      if (isNaN(now.getTime())) return "";
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(now);
+      var y = "";
+      var m = "";
+      var d = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "year") y = parts[i].value;
+        if (parts[i].type === "month") m = parts[i].value;
+        if (parts[i].type === "day") d = parts[i].value;
+      }
+      var iso = y + "-" + m + "-" + d;
+      return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  // The Taiwan day, or the device day when the browser has no time zone data.
+  function siteISO() {
+    return taipeiISO() || deviceISO();
   }
 
   function published() {
@@ -1225,21 +1281,22 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
     return match ? match[1] : "";
   }
 
-  function localTarget(dates) {
-    var local = localISO();
-    if (!local || !dates.length) return "";
-    var latest = dates[dates.length - 1];
-    if (local > latest) return "";
+  // The newest built day on or before the Taiwan day. "" when every built day
+  // is later (or none is built).
+  function siteTarget(dates) {
+    var today = siteISO();
+    if (!today || !dates.length) return "";
+    var pick = "";
     for (var i = 0; i < dates.length; i++) {
-      if (dates[i] === local) return local;
+      if (dates[i] <= today) pick = dates[i];
     }
-    return "";
+    return pick;
   }
 
   if (window.__dailyTextsRedirect) return;
 
   var dates = published();
-  var target = localTarget(dates);
+  var target = siteTarget(dates);
   var latest = dates.length ? dates[dates.length - 1] : "";
 
   if (isTodayPage() && target) {
@@ -1250,6 +1307,74 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
       } catch (err) {}
       return;
     }
+  }
+
+  function pageLang() {
+    var lang = document.documentElement.getAttribute("data-page-lang");
+    return lang === "en" ? "en" : "zh";
+  }
+
+  // Show the Taiwan day's verses and date on the home page, and list that day
+  // and the two before it. The static markup stays as the no-script fallback.
+  function showHomeDay() {
+    var open = document.querySelector(".today-open[data-date]");
+    if (!open || !target) return;
+    var shownDay = open.getAttribute("data-date") || "";
+    if (!shownDay || shownDay === target) return;
+    var lang = pageLang();
+    var table = HOME && HOME[lang] ? HOME[lang] : {};
+    var entry = table[target];
+    if (!entry || !entry.verses || entry.verses.length !== 2) return;
+    var verses = open.querySelectorAll(".verse-block");
+    if (verses.length !== 2) return;
+    for (var i = 0; i < 2; i++) {
+      var text = verses[i].querySelector(".verse");
+      var ref = verses[i].querySelector(".ref");
+      if (!text || !ref) return;
+    }
+    for (var j = 0; j < 2; j++) {
+      verses[j].querySelector(".verse").textContent = entry.verses[j][0];
+      verses[j].querySelector(".ref").textContent = "— " + entry.verses[j][1];
+    }
+    var label = open.querySelector(".today-open__date");
+    if (label && entry.label) label.textContent = entry.label;
+    open.setAttribute("data-date", target);
+    var go = open.querySelector(".today-open__go");
+    if (go) go.setAttribute("href", target + ".html" + choiceQuery());
+
+    var list = document.querySelector("ul.archive-list");
+    if (!list) return;
+    var recent = [];
+    for (var k = dates.length - 1; k >= 0 && recent.length < 3; k--) {
+      if (dates[k] <= target && table[dates[k]]) recent.push(dates[k]);
+    }
+    if (recent.length < 3 || recent[0] !== target) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    for (var n = 0; n < recent.length; n++) {
+      var day = recent[n];
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.setAttribute("href", day + ".html");
+      a.setAttribute("data-date", day);
+      var name = document.createElement("span");
+      name.textContent = table[day].label || day;
+      var iso = document.createElement("span");
+      iso.className = "iso";
+      iso.textContent = day;
+      a.appendChild(name);
+      a.appendChild(iso);
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+  }
+
+  // Days after the Taiwan day stay hidden in the calendar. A reader whose own
+  // date is still earlier keeps seeing only up to their own date.
+  function archiveLimit() {
+    var site = siteISO();
+    var device = deviceISO();
+    if (site && device) return site < device ? site : device;
+    return site || device;
   }
 
   function hideArchive(local) {
@@ -1301,6 +1426,7 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
   }
 
   function applyDom() {
+    showHomeDay();
     if (target && latest && target !== latest) {
       var query = choiceQuery();
       var links = document.querySelectorAll('a[href="today.html"]');
@@ -1308,7 +1434,7 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
         link.setAttribute("href", target + ".html" + query);
       });
     }
-    hideArchive(localISO());
+    hideArchive(archiveLimit());
   }
 
   if (document.readyState === "loading") {
@@ -1316,6 +1442,21 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
   } else {
     applyDom();
   }
+
+  // An installed app or a tab left open across Taiwan midnight shows the new
+  // day when it comes back to the screen (or within a minute while open).
+  var openedOn = siteISO();
+  function refreshIfDayChanged() {
+    try {
+      if (document.visibilityState && document.visibilityState !== "visible") return;
+      if (siteISO() && siteISO() !== openedOn) window.location.reload();
+    } catch (err) {}
+  }
+  document.addEventListener("visibilitychange", refreshIfDayChanged);
+  window.addEventListener("pageshow", function (event) {
+    if (event && event.persisted) refreshIfDayChanged();
+  });
+  window.setInterval(refreshIfDayChanged, 60000);
 })();
 """
 
