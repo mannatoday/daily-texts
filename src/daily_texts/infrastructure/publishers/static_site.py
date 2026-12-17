@@ -42,6 +42,8 @@ from daily_texts.infrastructure.images.paths import og_image_url
 logger = logging.getLogger(__name__)
 
 _DAY_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
+# Days of home-page text kept before the build day (recent list plus time-zone slack).
+_HOME_BACK_DAYS = 5
 _SITE_TZ = ZoneInfo("Asia/Taipei")
 
 
@@ -398,7 +400,7 @@ class StaticSitePublisher:
                 continue
             (dest / name).write_bytes(source.read_bytes())
 
-    def _write_dates(self) -> None:
+    def _write_dates(self, today: date | None = None) -> None:
         """Published days for the date popup. Unpublished days are the gaps."""
         days = sorted(day.isoformat() for day in self._list_day_pages())
         (self._site_dir / "dates.json").write_text(
@@ -408,16 +410,22 @@ class StaticSitePublisher:
         script = _LOCAL_DATE_JS.replace("__PUBLISHED_DATES_JSON__", json.dumps(days), 1)
         script = script.replace(
             "__HOME_DAYS_JSON__",
-            json.dumps(self._home_days(), ensure_ascii=False).replace("</", "<\\/"),
+            json.dumps(self._home_days(today), ensure_ascii=False).replace("</", "<\\/"),
             1,
         )
         (self._site_dir / "local-date.js").write_text(script, encoding="utf-8")
 
-    def _home_days(self) -> dict[str, dict[str, dict[str, object]]]:
-        """Home-page text for every built day, so the page can show the Taiwan
-        day even when Daily Publish has not rolled the static front pages yet."""
+    def _home_days(self, today: date | None = None) -> dict[str, dict[str, dict[str, object]]]:
+        """Home-page text for the days a home page can show: a few days back
+        (the "recent three" list, plus slack for time zones and late publishes)
+        through the last built day. The table stays small as the site grows,
+        because local-date.js loads on every page."""
+        today = date.today() if today is None else today
+        first = today - timedelta(days=_HOME_BACK_DAYS)
         out: dict[str, dict[str, dict[str, object]]] = {"zh": {}, "en": {}}
         for day in sorted(self._list_day_pages()):
+            if day < first:
+                continue
             for lang in ("zh", "en"):
                 verses = self._baked_watchwords(day, lang)
                 if len(verses) != 2:
@@ -431,8 +439,8 @@ class StaticSitePublisher:
         return out
 
     def _write_service_worker(self, today: date | None = None) -> None:
-        self._write_dates()
         today = date.today() if today is None else today
+        self._write_dates(today)
         shell = list(_SHELL_PAGES) + _precached_days(self._site_dir, today)
         token = _cache_token(self._site_dir, shell)
         script = _SW_JS.replace("__CACHE__", f"daily-texts-{token}", 1).replace(
@@ -1182,11 +1190,12 @@ def _replace_day_nav(
 
 # Dates are filled in when the file is written. The script never calls analytics
 # and never requests a day that is missing from this list or later than its last entry.
-_LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whatever the device zone.
-// Static HTML stays on the last day Daily Publish rolled the front pages to.
-// At view time, the home page shows the Taiwan day and today.html opens its
-// dated page, so a late publish does not leave yesterday on the front pages.
-// A later prebuilt day is not shown before its Taiwan date.
+_LOCAL_DATE_JS = r"""// The reader's own calendar day, in any time zone. Dated pages are built days
+// ahead, so the home page and today.html can follow the device clock instead
+// of waiting for Daily Publish to roll the static front pages. The static
+// copies stay on the Taiwan publish day for readers without JavaScript and
+// for crawlers. A day that is not built yet is never requested: the newest
+// built day on or before the device date is shown.
 (function () {
   "use strict";
 
@@ -1211,34 +1220,9 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
     }
   }
 
-  function taipeiISO() {
-    try {
-      var now = new Date();
-      if (isNaN(now.getTime())) return "";
-      var parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Taipei",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(now);
-      var y = "";
-      var m = "";
-      var d = "";
-      for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === "year") y = parts[i].value;
-        if (parts[i].type === "month") m = parts[i].value;
-        if (parts[i].type === "day") d = parts[i].value;
-      }
-      var iso = y + "-" + m + "-" + d;
-      return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : "";
-    } catch (err) {
-      return "";
-    }
-  }
-
-  // The Taiwan day, or the device day when the browser has no time zone data.
+  // The device's own day. Kept under this name for the code below.
   function siteISO() {
-    return taipeiISO() || deviceISO();
+    return deviceISO();
   }
 
   function published() {
@@ -1281,7 +1265,7 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
     return match ? match[1] : "";
   }
 
-  // The newest built day on or before the Taiwan day. "" when every built day
+  // The newest built day on or before the device day. "" when every built day
   // is later (or none is built).
   function siteTarget(dates) {
     var today = siteISO();
@@ -1314,7 +1298,7 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
     return lang === "en" ? "en" : "zh";
   }
 
-  // Show the Taiwan day's verses and date on the home page, and list that day
+  // Show the device day's verses and date on the home page, and list that day
   // and the two before it. The static markup stays as the no-script fallback.
   function showHomeDay() {
     var open = document.querySelector(".today-open[data-date]");
@@ -1368,13 +1352,9 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
     }
   }
 
-  // Days after the Taiwan day stay hidden in the calendar. A reader whose own
-  // date is still earlier keeps seeing only up to their own date.
+  // Days after the reader's own day stay hidden in the calendar.
   function archiveLimit() {
-    var site = siteISO();
-    var device = deviceISO();
-    if (site && device) return site < device ? site : device;
-    return site || device;
+    return deviceISO();
   }
 
   function hideArchive(local) {
@@ -1435,6 +1415,7 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
       });
     }
     hideArchive(archiveLimit());
+    if (isTodayPage() || document.querySelector(".today-open[data-date]")) startMidnightWatch();
   }
 
   if (document.readyState === "loading") {
@@ -1443,20 +1424,29 @@ _LOCAL_DATE_JS = r"""// Site day is the Taiwan calendar day (Asia/Taipei), whate
     applyDom();
   }
 
-  // An installed app or a tab left open across Taiwan midnight shows the new
-  // day when it comes back to the screen (or within a minute while open).
-  var openedOn = siteISO();
-  function refreshIfDayChanged() {
-    try {
-      if (document.visibilityState && document.visibilityState !== "visible") return;
-      if (siteISO() && siteISO() !== openedOn) window.location.reload();
-    } catch (err) {}
+  // An installed app or a tab left open past the reader's own midnight shows the
+  // new day when it comes back to the screen (or within a minute while open).
+  // Only the home page and today.html do this, and never while a field is focused.
+  function startMidnightWatch() {
+    var openedOn = siteISO();
+    function typing() {
+      var el = document.activeElement;
+      return !!el && /^(TEXTAREA|INPUT|SELECT)$/.test(el.tagName || "");
+    }
+    function refreshIfDayChanged() {
+      try {
+        if (document.visibilityState && document.visibilityState !== "visible") return;
+        if (typing()) return;
+        if (siteISO() && siteISO() !== openedOn) window.location.reload();
+      } catch (err) {}
+    }
+    document.addEventListener("visibilitychange", refreshIfDayChanged);
+    window.addEventListener("pageshow", function (event) {
+      if (event && event.persisted) refreshIfDayChanged();
+    });
+    window.setInterval(refreshIfDayChanged, 60000);
   }
-  document.addEventListener("visibilitychange", refreshIfDayChanged);
-  window.addEventListener("pageshow", function (event) {
-    if (event && event.persisted) refreshIfDayChanged();
-  });
-  window.setInterval(refreshIfDayChanged, 60000);
+
 })();
 """
 

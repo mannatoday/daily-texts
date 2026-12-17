@@ -7,10 +7,11 @@
 #   0 19 * * *  → 03:00 Taiwan (primary)
 #   0 21 * * *  → 05:00 Taiwan (retry)
 #   0 23 * * *  → 07:00 Taiwan (retry)
-# The home page and today.html choose the Taiwan day when a reader opens
-# them (local-date.js), from dated pages built ahead. So the front pages no
-# longer have to switch at midnight; the static copies are only the fallback
-# for readers without JavaScript and for crawlers.
+# The home page and today.html follow the reader's own calendar day when
+# they are opened (local-date.js), from dated pages built ahead. So the
+# front pages no longer have to switch at Taiwan midnight; the static copies
+# stay on the Taiwan day as the fallback for readers without JavaScript and
+# for crawlers.
 #
 # Every run, even when today's page and front pages are already current:
 #   - keeps a buffer of dated pages built 21 days ahead (scripts/build_ahead.py,
