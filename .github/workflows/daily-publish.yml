@@ -7,10 +7,17 @@
 #   0 19 * * *  → 03:00 Taiwan (primary)
 #   0 21 * * *  → 05:00 Taiwan (retry)
 #   0 23 * * *  → 07:00 Taiwan (retry)
-# If site/{today}.html already exists, NIV is present, and index/today
-# (zh and en) already feature that Taipei date, later crons exit early.
-# A prebuilt later page does not count: the front pages are rolled forward
-# without refetching verses.
+# The home page and today.html follow the reader's own calendar day when
+# they are opened (local-date.js), from dated pages built ahead. So the
+# front pages no longer have to switch at Taiwan midnight; the static copies
+# stay on the Taiwan day as the fallback for readers without JavaScript and
+# for crawlers.
+#
+# Every run, even when today's page and front pages are already current:
+#   - keeps a buffer of dated pages built 21 days ahead (scripts/build_ahead.py,
+#     which stops before days whose prayer is not chosen yet), and
+#   - rolls the static front pages to the Taipei date if they lag.
+# If nothing changed, the run commits nothing.
 # Edit the cron lines below to change the schedule (GitHub cron is always UTC).
 # Note: GitHub scheduled workflows are often delayed (sometimes hours past the cron time).
 
@@ -22,6 +29,10 @@ on:
     - cron: "0 19 * * *"
     - cron: "0 21 * * *"
     - cron: "0 23 * * *"
+    # Extra chances through the Taiwan day, in case the morning runs are
+    # delayed or dropped. They only fill the buffer and refresh the fallback.
+    - cron: "0 4 * * *"
+    - cron: "0 10 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -138,18 +149,31 @@ jobs:
           fi
 
       - name: Set up Python
-        if: steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
-        if: steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true'
         run: pip install -e .
 
       - name: Roll front pages to today
         if: steps.skip.outputs.roll == 'true'
+        run: daily-texts roll-front --date "${{ steps.dates.outputs.expect_date }}" -v
+
+      # Runs even when today's page is already published, so the buffer keeps
+      # growing and a skipped run still prepares the coming days.
+      - name: Build dated pages ahead
+        id: ahead
+        run: |
+          python scripts/build_ahead.py --site ./site --days 21 --date "${{ steps.dates.outputs.expect_date }}" > ahead.txt
+          cat ahead.txt
+          echo "built=$(grep -c . ahead.txt || true)" >> "$GITHUB_OUTPUT"
+
+      # The static front pages are the no-script fallback. Keep them on the
+      # Taipei date even when today's page needed no fetch.
+      - name: Refresh the static front pages
+        if: steps.skip.outputs.skip == 'true' && steps.skip.outputs.roll != 'true'
         run: daily-texts roll-front --date "${{ steps.dates.outputs.expect_date }}" -v
 
       - name: Fetch and generate daily texts
@@ -233,13 +257,29 @@ jobs:
           pip install -e ".[images]"
           python -m playwright install --with-deps chromium
 
+      - name: Install card fonts and browser for pages built ahead
+        if: steps.skip.outputs.skip == 'true' && steps.ahead.outputs.built != '0' && success()
+        run: |
+          bash scripts/setup-card-fonts.sh
+          pip install -e ".[images]"
+          python -m playwright install --with-deps chromium
+
       - name: Render share card and OG images
         if: steps.skip.outputs.skip != 'true' && success()
         run: daily-texts images --date "${{ steps.dates.outputs.expect_date }}" --site ./site
 
+      - name: Render share card and OG images for pages built ahead
+        if: success()
+        run: |
+          for day in $(cat ahead.txt); do
+            case "$day" in
+              [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) daily-texts images --date "$day" --site ./site ;;
+            esac
+          done
+
       - name: Commit and push if changed
         id: push
-        if: (steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true') && success()
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -264,7 +304,7 @@ jobs:
 
       # GITHUB_TOKEN pushes do not trigger other workflows; dispatch Pages explicitly.
       - name: Trigger Pages deploy
-        if: (steps.skip.outputs.skip != 'true' || steps.skip.outputs.roll == 'true') && steps.push.outputs.pushed == 'true' && success()
+        if: steps.push.outputs.pushed == 'true' && success()
         uses: actions/github-script@v7
         with:
           script: |

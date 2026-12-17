@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import calendar
 import hashlib
+import html
 import json
 import logging
 import re
@@ -41,6 +42,8 @@ from daily_texts.infrastructure.images.paths import og_image_url
 logger = logging.getLogger(__name__)
 
 _DAY_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.html$")
+# Days of home-page text kept before the build day (recent list plus time-zone slack).
+_HOME_BACK_DAYS = 5
 _SITE_TZ = ZoneInfo("Asia/Taipei")
 
 
@@ -397,7 +400,7 @@ class StaticSitePublisher:
                 continue
             (dest / name).write_bytes(source.read_bytes())
 
-    def _write_dates(self) -> None:
+    def _write_dates(self, today: date | None = None) -> None:
         """Published days for the date popup. Unpublished days are the gaps."""
         days = sorted(day.isoformat() for day in self._list_day_pages())
         (self._site_dir / "dates.json").write_text(
@@ -405,11 +408,39 @@ class StaticSitePublisher:
             encoding="utf-8",
         )
         script = _LOCAL_DATE_JS.replace("__PUBLISHED_DATES_JSON__", json.dumps(days), 1)
+        script = script.replace(
+            "__HOME_DAYS_JSON__",
+            json.dumps(self._home_days(today), ensure_ascii=False).replace("</", "<\\/"),
+            1,
+        )
         (self._site_dir / "local-date.js").write_text(script, encoding="utf-8")
 
-    def _write_service_worker(self, today: date | None = None) -> None:
-        self._write_dates()
+    def _home_days(self, today: date | None = None) -> dict[str, dict[str, dict[str, object]]]:
+        """Home-page text for the days a home page can show: a few days back
+        (the "recent three" list, plus slack for time zones and late publishes)
+        through the last built day. The table stays small as the site grows,
+        because local-date.js loads on every page."""
         today = date.today() if today is None else today
+        first = today - timedelta(days=_HOME_BACK_DAYS)
+        out: dict[str, dict[str, dict[str, object]]] = {"zh": {}, "en": {}}
+        for day in sorted(self._list_day_pages()):
+            if day < first:
+                continue
+            for lang in ("zh", "en"):
+                verses = self._baked_watchwords(day, lang)
+                if len(verses) != 2:
+                    continue
+                out[lang][day.isoformat()] = {
+                    "label": format_date_zh(day) if lang == "zh" else format_date_en(day),
+                    "verses": [
+                        [html.unescape(text), html.unescape(ref)] for text, ref in verses
+                    ],
+                }
+        return out
+
+    def _write_service_worker(self, today: date | None = None) -> None:
+        today = date.today() if today is None else today
+        self._write_dates(today)
         shell = list(_SHELL_PAGES) + _precached_days(self._site_dir, today)
         token = _cache_token(self._site_dir, shell)
         script = _SW_JS.replace("__CACHE__", f"daily-texts-{token}", 1).replace(
@@ -1159,19 +1190,23 @@ def _replace_day_nav(
 
 # Dates are filled in when the file is written. The script never calls analytics
 # and never requests a day that is missing from this list or later than its last entry.
-_LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publish day.
-// If this device's calendar date is an earlier published day, open that page.
-// A date later than the latest published day is never requested.
+_LOCAL_DATE_JS = r"""// The reader's own calendar day, in any time zone. Dated pages are built days
+// ahead, so the home page and today.html can follow the device clock instead
+// of waiting for Daily Publish to roll the static front pages. The static
+// copies stay on the Taiwan publish day for readers without JavaScript and
+// for crawlers. A day that is not built yet is never requested: the newest
+// built day on or before the device date is shown.
 (function () {
   "use strict";
 
   var DATES = __PUBLISHED_DATES_JSON__;
+  var HOME = __HOME_DAYS_JSON__;
 
   function pad(n) {
     return (n < 10 ? "0" : "") + n;
   }
 
-  function localISO() {
+  function deviceISO() {
     try {
       var now = new Date();
       if (isNaN(now.getTime())) return "";
@@ -1183,6 +1218,11 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
     } catch (err) {
       return "";
     }
+  }
+
+  // The device's own day. Kept under this name for the code below.
+  function siteISO() {
+    return deviceISO();
   }
 
   function published() {
@@ -1225,21 +1265,22 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
     return match ? match[1] : "";
   }
 
-  function localTarget(dates) {
-    var local = localISO();
-    if (!local || !dates.length) return "";
-    var latest = dates[dates.length - 1];
-    if (local > latest) return "";
+  // The newest built day on or before the device day. "" when every built day
+  // is later (or none is built).
+  function siteTarget(dates) {
+    var today = siteISO();
+    if (!today || !dates.length) return "";
+    var pick = "";
     for (var i = 0; i < dates.length; i++) {
-      if (dates[i] === local) return local;
+      if (dates[i] <= today) pick = dates[i];
     }
-    return "";
+    return pick;
   }
 
   if (window.__dailyTextsRedirect) return;
 
   var dates = published();
-  var target = localTarget(dates);
+  var target = siteTarget(dates);
   var latest = dates.length ? dates[dates.length - 1] : "";
 
   if (isTodayPage() && target) {
@@ -1250,6 +1291,70 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
       } catch (err) {}
       return;
     }
+  }
+
+  function pageLang() {
+    var lang = document.documentElement.getAttribute("data-page-lang");
+    return lang === "en" ? "en" : "zh";
+  }
+
+  // Show the device day's verses and date on the home page, and list that day
+  // and the two before it. The static markup stays as the no-script fallback.
+  function showHomeDay() {
+    var open = document.querySelector(".today-open[data-date]");
+    if (!open || !target) return;
+    var shownDay = open.getAttribute("data-date") || "";
+    if (!shownDay || shownDay === target) return;
+    var lang = pageLang();
+    var table = HOME && HOME[lang] ? HOME[lang] : {};
+    var entry = table[target];
+    if (!entry || !entry.verses || entry.verses.length !== 2) return;
+    var verses = open.querySelectorAll(".verse-block");
+    if (verses.length !== 2) return;
+    for (var i = 0; i < 2; i++) {
+      var text = verses[i].querySelector(".verse");
+      var ref = verses[i].querySelector(".ref");
+      if (!text || !ref) return;
+    }
+    for (var j = 0; j < 2; j++) {
+      verses[j].querySelector(".verse").textContent = entry.verses[j][0];
+      verses[j].querySelector(".ref").textContent = "— " + entry.verses[j][1];
+    }
+    var label = open.querySelector(".today-open__date");
+    if (label && entry.label) label.textContent = entry.label;
+    open.setAttribute("data-date", target);
+    var go = open.querySelector(".today-open__go");
+    if (go) go.setAttribute("href", target + ".html" + choiceQuery());
+
+    var list = document.querySelector("ul.archive-list");
+    if (!list) return;
+    var recent = [];
+    for (var k = dates.length - 1; k >= 0 && recent.length < 3; k--) {
+      if (dates[k] <= target && table[dates[k]]) recent.push(dates[k]);
+    }
+    if (recent.length < 3 || recent[0] !== target) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    for (var n = 0; n < recent.length; n++) {
+      var day = recent[n];
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.setAttribute("href", day + ".html");
+      a.setAttribute("data-date", day);
+      var name = document.createElement("span");
+      name.textContent = table[day].label || day;
+      var iso = document.createElement("span");
+      iso.className = "iso";
+      iso.textContent = day;
+      a.appendChild(name);
+      a.appendChild(iso);
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+  }
+
+  // Days after the reader's own day stay hidden in the calendar.
+  function archiveLimit() {
+    return deviceISO();
   }
 
   function hideArchive(local) {
@@ -1301,6 +1406,7 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
   }
 
   function applyDom() {
+    showHomeDay();
     if (target && latest && target !== latest) {
       var query = choiceQuery();
       var links = document.querySelectorAll('a[href="today.html"]');
@@ -1308,7 +1414,8 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
         link.setAttribute("href", target + ".html" + query);
       });
     }
-    hideArchive(localISO());
+    hideArchive(archiveLimit());
+    if (isTodayPage() || document.querySelector(".today-open[data-date]")) startMidnightWatch();
   }
 
   if (document.readyState === "loading") {
@@ -1316,6 +1423,30 @@ _LOCAL_DATE_JS = r"""// Visitor-local date. Static HTML stays on the Taiwan publ
   } else {
     applyDom();
   }
+
+  // An installed app or a tab left open past the reader's own midnight shows the
+  // new day when it comes back to the screen (or within a minute while open).
+  // Only the home page and today.html do this, and never while a field is focused.
+  function startMidnightWatch() {
+    var openedOn = siteISO();
+    function typing() {
+      var el = document.activeElement;
+      return !!el && /^(TEXTAREA|INPUT|SELECT)$/.test(el.tagName || "");
+    }
+    function refreshIfDayChanged() {
+      try {
+        if (document.visibilityState && document.visibilityState !== "visible") return;
+        if (typing()) return;
+        if (siteISO() && siteISO() !== openedOn) window.location.reload();
+      } catch (err) {}
+    }
+    document.addEventListener("visibilitychange", refreshIfDayChanged);
+    window.addEventListener("pageshow", function (event) {
+      if (event && event.persisted) refreshIfDayChanged();
+    });
+    window.setInterval(refreshIfDayChanged, 60000);
+  }
+
 })();
 """
 
