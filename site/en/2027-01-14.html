@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en" data-href-zh="../2027-01-14.html" data-href-en="2027-01-14.html">
+<head>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
+<script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="January 14 daily reading. Old Testament Psalm 36:9, New Testament 2 Corinthians 4:6." />
+  <title>Moravian Daily Text – January 14, 2027</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moravian Daily Texts" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Moravian Daily Text – January 14, 2027" />
+  <meta property="og:description" content="January 14 daily reading. Old Testament Psalm 36:9, New Testament 2 Corinthians 4:6." />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/en/2027-01-14.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og/en/2027-01-14.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="January 14 daily reading. Old Testament Psalm 36:9, New Testament 2 Corinthians 4:6." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moravian Daily Text – January 14, 2027" />
+  <meta name="twitter:description" content="January 14 daily reading. Old Testament Psalm 36:9, New Testament 2 Corinthians 4:6." />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og/en/2027-01-14.jpg" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var page = root.getAttribute("data-page-lang") === "en" ? "en" : "zh";
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get("lang");
+      var version = params.get("version");
+      var english = { NIV: 1, KJV: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
+      var target = null;
+      if (qLang === "en" || qLang === "zh") target = qLang;
+      else if (version && english[version]) target = "en";
+      else if (version && chinese[version]) target = "zh";
+      else {
+        try {
+          var saved = window.localStorage.getItem("dailyTexts.lang");
+          if (saved === "en" || saved === "zh") target = saved;
+        } catch (err) {}
+      }
+      var explicit = qLang === "en" || qLang === "zh" ||
+        !!(version && (english[version] || chinese[version]));
+      if (explicit && target) {
+        try { window.localStorage.setItem("dailyTexts.lang", target); } catch (err) {}
+      }
+      if (!target || target === page) return;
+      var href = root.getAttribute(target === "en" ? "data-href-en" : "data-href-zh");
+      if (!href) return;
+      var url = new URL(href, window.location.href);
+      if (version && ((target === "en" && english[version]) || (target === "zh" && chinese[version]))) {
+        url.searchParams.set("version", version);
+      }
+      window.__dailyTextsRedirect = true;
+      window.location.replace(url.toString());
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="canonical" href="https://mannatoday.github.io/daily-texts/en/2027-01-14.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/2027-01-14.html" />
+  <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/2027-01-14.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2027-01-14.html" />
+  <script src="../local-date.js"></script>
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="icon" href="../favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico?v=7" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="../icon-48.png?v=7" type="image/png" sizes="48x48" />
+  <link rel="icon" href="../icon-96.png?v=7" type="image/png" sizes="96x96" />
+  <link rel="icon" href="../icon-192.png?v=7" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=7" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daily Texts" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../version.js" defer></script>
+  <script src="../practice.js" defer></script>
+  <script src="../install.js" defer></script>
+  <script src="../share.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+  <header class="site-bar">
+    <a class="site-brand" href="index.html">
+      <span class="site-brand__name">Moravian Daily Texts</span>
+      <span class="site-brand__sub">Unofficial English edition</span>
+    </a>
+  <div class="version-picker">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <a class="lang-toggle__btn" href="../2027-01-14.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh">中文</a>
+      <a class="lang-toggle__btn" href="2027-01-14.html" hreflang="en" lang="en" data-set-lang="en" aria-current="page">EN</a>
+    </div>
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="Reading settings">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">Version</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
+      <option value="NIV" selected>NIV</option>
+      <option value="KJV">KJV</option>
+      </select>
+    </div>
+  </div>
+  </header>
+  <main id="main">
+    <article>
+    <nav class="day-nav day-nav--date" data-date="2027-01-14" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2027-01-13.html" aria-label="Previous day: Wednesday, January 13, 2027">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2027-01-14" aria-haspopup="dialog" aria-expanded="false" aria-label="Thursday, January 14, 2027. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Thu, Jan 14, 2027</span>
+      </a>
+    </h1>
+    <span class="day-nav__btn day-nav__next" aria-disabled="true" title="Not published yet" aria-label="Next day, Not published yet">›</span>
+    </nav>
+    <div class="day-share">
+    <h2>Verses of the Day</h2>
+    <div class="verse-block">
+      <p class="verse-kicker">Old Testament</p>
+      <p class="verse" data-verse="ot">For with you is the fountain of life; in your light we see light.</p>
+      <p class="ref">— Psalm 36:9</p>
+    </div>
+    <div class="verse-block">
+      <p class="verse-kicker">New Testament</p>
+      <p class="verse" data-verse="nt">For God, who said, “Let light shine out of darkness,” made his light shine in our hearts to give us the light of the knowledge of God’s glory displayed in the face of Christ.</p>
+      <p class="ref">— 2 Corinthians 4:6</p>
+    </div>
+    <div class="prayer-block">
+    <h2>Prayer</h2>
+    <p class="prayer">O Word of God incarnate,
+O Wisdom from on high,
+O Truth, unchanged, unchanging,
+O Light of our dark sky,
+we praise Thee for the radiance
+that from the hallowed page,
+a lantern to our footsteps,
+shines on from age to age.</p>
+    <p class="prayer-source">— William Walsham How, &quot;O Word of God Incarnate&quot;</p>
+    </div>
+    <div class="share-bar">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="Share today’s reading">
+        <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
+        <span class="share-btn__label">Share</span>
+      </button>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">Share</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="Close">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">Share link</button>
+          <button type="button" class="share-panel__action" data-share="image">Share image</button>
+          <button type="button" class="share-panel__action" data-share="copy">Copy text</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">Back</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>Content</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> Old Testament</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> Old and New</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> With prayer</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Theme</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> Light</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>Size</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> Story</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">Use the version I&#x27;m reading</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">Download card</button>
+        </div>
+      </div>
+    </dialog>
+    </div>
+    <h2>Readings</h2>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2010&amp;version=NIV" data-ref="Psalm 10" data-label-zh="詩篇 10" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Psalm 10"><span class="reading__ref">Psalm 10</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=2%20Kings%2023%3A21-37&amp;version=NIV" data-ref="2 Kings 23:21-37" data-label-zh="列王紀下 23:21–37" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read 2 Kings 23:21-37"><span class="reading__ref">2 Kings 23:21-37</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Acts%2017&amp;version=NIV" data-ref="Acts 17" data-label-zh="使徒行傳 17" target="_blank" rel="noopener noreferrer" title="Read on Bible Gateway" aria-label="Read Acts 17"><span class="reading__ref">Acts 17</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <nav class="day-nav day-nav--date day-nav--end" data-date="2027-01-14" aria-label="Date">
+    <a class="day-nav__btn day-nav__prev" href="2027-01-13.html" aria-label="Previous day: Wednesday, January 13, 2027">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2027-01-14" aria-haspopup="dialog" aria-expanded="false" aria-label="Thursday, January 14, 2027. Open calendar">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>Thu, Jan 14, 2027</span>
+      </a>
+    </p>
+    <span class="day-nav__btn day-nav__next" aria-disabled="true" title="Not published yet" aria-label="Next day, Not published yet">›</span>
+    </nav>
+    </article>
+  </main>
+  <footer class="site-foot">
+    <p class="foot-credit">Moravian Daily Texts</p>
+    <p class="foot-attribution">© <a href="https://www.herrnhuter.de/" rel="noopener noreferrer" lang="de">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> · <a href="https://www.losungen.de/" rel="noopener noreferrer" lang="de">Weitere Informationen finden Sie hier.</a></p>
+    <p id="version-notice" class="version-notice" hidden>Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
+  </footer>
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" href="today.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></span><span class="tab__label">Today</span></a>
+    <a class="tab" href="archive.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="tab__label">Calendar</span></a>
+    <a class="tab" href="notes.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg></span><span class="tab__label">Notes</span></a>
+    <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">More</span></a>
+  </nav>
+  </div>
+  <script type="application/json" id="day-data">{"date":"2027-01-14","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"},{"code":"OCCBT","label":"當代譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.","OCCBT":"Biblica® 聖經，當代譯本™開放資源 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Traditional Script) Copyright © 1979, 2005, 2007, 2012, 2023 by Biblica, Inc. “Biblica” 是國際聖經協會在美國專利和商標局注冊的商標。獲得授權使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. 經文照錄，未作改動。Scripture is quoted without modification. Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)."},"date_title_zh":"2027 年 1 月 14 日（星期四）","date_title_en":"Thursday, January 14, 2027","week_watchword":null,"ot":{"reference":"Psalm 36:9","reference_zh":"詩篇 36:9","translations":{"CUV":"因為，在你那裡有生命的源頭；在你的光中，我們必得見光。","RCUV":"因為在你那裏有生命的泉源， 在你的光中，我們必得見光。","CNVT":"因為生命的泉源在你那裡；在你的光中，我們才能看見光。","CSBT":"因為生命的泉源在於你， 在你的光中，我們才能看到光。","WCB":"因為在你那裡有生命的泉源； 在你的光中我們才可以看見光。","OCCBT":"因為你那裡有生命之泉， 在你的光中我們得見光。","NIV":"For with you is the fountain of life; in your light we see light.","KJV":"For with thee is the fountain of life: in thy light shall we see light."},"fums":{"NIV":"GzoBwBwHbqxlyoOgvZ5GY0t9-WX3Yo1I0wRJTJKlqy90np4GygVBYG0tCNPs_p38Yv_nhx_ilpNkMkvQu9_-8bwdAPsSy8zn3eYyraskLqx8CJSiKfaFznfbG3aMT6YCiiscqXDvwB89Zt0FYAZQyrP7QKsCX_ddi2jPEWMjm4gJnmPA9n6afN6WIKTbvGEiENInS2pbiMLqebwvdSsrLudzJr2Yr6IOqcx1ifNZsK5VpmWa58tSMA"}},"nt":{"reference":"2 Corinthians 4:6","reference_zh":"哥林多後書 4:6","translations":{"CUV":"那吩咐光從黑暗裡照出來的 神，已經照在我們心裡，叫我們得知 神榮耀的光顯在耶穌基督的面上。","RCUV":"那吩咐光從黑暗裏照出來的上帝已經照在我們心裏，使我們知道上帝榮耀的光顯在耶穌基督的臉上。","CNVT":"因為那說「要有光從黑暗裡照出來」的 神，已經照在我們的心裡，要我們把 神的榮光照出去，就是使人可以認識那在基督臉上的榮光。","CSBT":"因為那吩咐「要有光從黑暗裡照耀出來」的神，已經照耀了我們的心，為要發出神榮耀的知識之光——這光就在耶穌基督的臉上。","WCB":"因為那位曾說“要有光從黑暗裡照出來”的 神，已經照耀在我們的心裡，使我們得到光，認識 神的榮耀——這光顯在基督的臉上。","OCCBT":"因為那吩咐光從黑暗中照射出來的上帝光照了我們的心，為要讓我們認識上帝在耶穌基督臉上所彰顯的榮耀之光。","NIV":"For God, who said, “Let light shine out of darkness,” made his light shine in our hearts to give us the light of the knowledge of God’s glory displayed in the face of Christ.","KJV":"For God, who commanded the light to shine out of darkness, hath shined in our hearts, to give the light of the knowledge of the glory of God in the face of Jesus Christ."},"fums":{"NIV":"GzcBQBwHbqxlyoOgvZ6Fcyp_OvSQpK2dmmK1qdIYk6WrL3SengbKtSVBQK2tMM3uN7ngD_rtcIjNURARk_Ed87Z_PG8HwL_Ic3N597moy1Ui1pWoBipsIP9Lx7vnwcipS4D-Dg7B4OSJP8ashh3gBjCq4fCBV0x8BU6WyEqYh1iFUJG6UsoFYHs_Tj1vPRiZtlKXCiF-0mM7ggxWz-P9Wc9Ur2i1IrGFZrUqTWubvlxZjdQU9aqVqBUD"}},"prayer":"成了肉身的上帝之道，從高天來的智慧，永不改變的真理，我們黑暗天空的光：我們讚美祢，因那從聖經頁上發出的光輝，作我們腳前的燈，世世代代照耀。","prayer_en":"O Word of God incarnate,\nO Wisdom from on high,\nO Truth, unchanged, unchanging,\nO Light of our dark sky,\nwe praise Thee for the radiance\nthat from the hallowed page,\na lantern to our footsteps,\nshines on from age to age.","readings":[{"reference":"Psalm 10","reference_zh":"詩篇 10"},{"reference":"2 Kings 23:21-37","reference_zh":"列王紀下 23:21–37"},{"reference":"Acts 17","reference_zh":"使徒行傳 17"}],"source_url":"dataset://days_2027/2027-01-14","translation":{"provider":"dataset","status":"already_zh","source_chars":69,"result_chars":69,"kept_english":false}}</script>
+</body>
+</html>
