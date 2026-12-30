@@ -20,7 +20,6 @@
 ## 系統需求
 
 - Python **3.11+**
-- 可選：OpenAI 或 Anthropic API 金鑰，只給 `daily-texts draft-en-prayers` 起草英文禱文。每日發布不用。
 
 ## 安裝
 
