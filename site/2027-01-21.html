@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-page-lang="zh" data-href-zh="2027-01-21.html" data-href-en="en/2027-01-21.html">
+<head>
+<!-- Google tag (gtag.js). Skipped when this browser has dailyTexts.notrack. -->
+<script>
+(function () {
+  var notrackKey = "dailyTexts.notrack";
+  var internalKey = "dailyTexts.internal";
+  var optedOut = false;
+  var toggled = null;
+  var notrack = null;
+  var config = {};
+  try {
+    var params = new URLSearchParams(window.location.search);
+    notrack = params.get("notrack");
+    if (notrack === "1" || notrack === "0") toggled = notrack;
+    if (notrack === "1") window.localStorage.setItem(notrackKey, "1");
+    else if (notrack === "0") window.localStorage.removeItem(notrackKey);
+    if (notrack === "1" || notrack === "0") {
+      params.delete("notrack");
+      var query = params.toString();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      window.history.replaceState(null, "", next);
+    }
+    if (window.localStorage.getItem(notrackKey) === "1") optedOut = true;
+    var internal = params.get("internal");
+    if (internal === "1") window.localStorage.setItem(internalKey, "1");
+    if (internal === "0") window.localStorage.removeItem(internalKey);
+    if (window.localStorage.getItem(internalKey) === "1") config.traffic_type = "internal";
+  } catch (err) {}
+  if (notrack === "1") optedOut = true;
+  if (toggled) {
+    var on = toggled === "1";
+    var show = function () {
+      var en = document.documentElement.getAttribute("data-page-lang") === "en";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = on
+        ? (en ? "Usage counts are off on this device." : "這台裝置已停止使用次數統計。")
+        : (en ? "Usage counts are on again." : "已恢復使用次數統計。");
+      note.style.cssText = "position:fixed;left:50%;bottom:5.25rem;transform:translateX(-50%);z-index:30;margin:0;max-width:calc(100% - 2rem);padding:0.4rem 0.8rem;border-radius:999px;font:500 0.8rem/1.35 ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.16);background:" + (dark ? "#f3f1ea" : "#1c1c1a") + ";color:" + (dark ? "#1c1c1a" : "#f7f6f2");
+      document.body.appendChild(note);
+      window.setTimeout(function () {
+        if (note.parentNode) note.parentNode.removeChild(note);
+      }, 2800);
+    };
+    if (document.body) show();
+    else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (optedOut) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-KK8K4PQW21", config);
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-KK8K4PQW21";
+  document.head.appendChild(script);
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="1 月 21 日每日靈修經文。舊約出埃及記 3:7，新約路加福音 18:7–8。" />
+  <title>今日經文｜2027年1月21日｜摩拉維亞每日箴言</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="摩拉維亞每日箴言" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="今日經文｜2027年1月21日｜摩拉維亞每日箴言" />
+  <meta property="og:description" content="1 月 21 日每日靈修經文。舊約出埃及記 3:7，新約路加福音 18:7–8。" />
+  <meta property="og:url" content="https://mannatoday.github.io/daily-texts/2027-01-21.html" />
+  <meta property="og:image" content="https://mannatoday.github.io/daily-texts/og/2027-01-21.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="1 月 21 日每日靈修經文。舊約出埃及記 3:7，新約路加福音 18:7–8。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="今日經文｜2027年1月21日｜摩拉維亞每日箴言" />
+  <meta name="twitter:description" content="1 月 21 日每日靈修經文。舊約出埃及記 3:7，新約路加福音 18:7–8。" />
+  <meta name="twitter:image" content="https://mannatoday.github.io/daily-texts/og/2027-01-21.jpg" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var page = root.getAttribute("data-page-lang") === "en" ? "en" : "zh";
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get("lang");
+      var version = params.get("version");
+      var english = { NIV: 1, KJV: 1 };
+      var chinese = { CUV: 1, RCUV: 1, CNVT: 1, CSBT: 1, WCB: 1, OCCBT: 1 };
+      var target = null;
+      if (qLang === "en" || qLang === "zh") target = qLang;
+      else if (version && english[version]) target = "en";
+      else if (version && chinese[version]) target = "zh";
+      else {
+        try {
+          var saved = window.localStorage.getItem("dailyTexts.lang");
+          if (saved === "en" || saved === "zh") target = saved;
+        } catch (err) {}
+      }
+      var explicit = qLang === "en" || qLang === "zh" ||
+        !!(version && (english[version] || chinese[version]));
+      if (explicit && target) {
+        try { window.localStorage.setItem("dailyTexts.lang", target); } catch (err) {}
+      }
+      if (!target || target === page) return;
+      var href = root.getAttribute(target === "en" ? "data-href-en" : "data-href-zh");
+      if (!href) return;
+      var url = new URL(href, window.location.href);
+      if (version && ((target === "en" && english[version]) || (target === "zh" && chinese[version]))) {
+        url.searchParams.set("version", version);
+      }
+      window.__dailyTextsRedirect = true;
+      window.location.replace(url.toString());
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="canonical" href="https://mannatoday.github.io/daily-texts/2027-01-21.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://mannatoday.github.io/daily-texts/2027-01-21.html" />
+  <link rel="alternate" hreflang="en" href="https://mannatoday.github.io/daily-texts/en/2027-01-21.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mannatoday.github.io/daily-texts/2027-01-21.html" />
+  <script src="local-date.js"></script>
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico?v=7" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="icon-48.png?v=7" type="image/png" sizes="48x48" />
+  <link rel="icon" href="icon-96.png?v=7" type="image/png" sizes="96x96" />
+  <link rel="icon" href="icon-192.png?v=7" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="application-name" content="摩拉維亞每日箴言" />
+  <meta name="apple-mobile-web-app-title" content="摩拉維亞每日箴言" />
+  <script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var theme = localStorage.getItem("dailyTexts.theme");
+      var size = localStorage.getItem("dailyTexts.textSize");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (size === "sm" || size === "lg" || size === "xl") {
+        root.setAttribute("data-text-size", size);
+      }
+      var dark = theme === "dark" || (
+        theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#121211" : "#f7f6f2");
+    } catch (err) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="version.js" defer></script>
+  <script src="practice.js" defer></script>
+  <script src="install.js" defer></script>
+  <script src="share.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至內容</a>
+  <div class="site-shell">
+  <header class="site-bar">
+    <a class="site-brand" href="index.html">
+      <span class="site-brand__name">摩拉維亞每日箴言</span>
+      <span class="site-brand__sub">Moravian Daily Texts · 中文整理</span>
+    </a>
+  <div class="version-picker">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <a class="lang-toggle__btn" href="2027-01-21.html" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh" aria-current="page">中文</a>
+      <a class="lang-toggle__btn" href="en/2027-01-21.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
+    </div>
+    <button type="button" class="aa-btn" aria-expanded="false" aria-controls="reading-settings" aria-label="閱讀設定">Aa</button>
+    <div id="reading-settings" class="reading-settings" hidden>
+      <label class="version-picker__label" for="bible-version">閱讀譯本</label>
+      <select id="bible-version" class="version-picker__select" autocomplete="off">
+      <option value="CUV">和合本</option>
+      <option value="RCUV" selected>和合本修訂版</option>
+      <option value="CNVT">新譯本</option>
+      <option value="CSBT">中文標準譯本</option>
+      <option value="WCB">環球聖經譯本</option>
+      <option value="OCCBT">當代譯本</option>
+      </select>
+    </div>
+  </div>
+  </header>
+  <main id="main">
+    <article>
+    <nav class="day-nav day-nav--date" data-date="2027-01-21" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2027-01-20.html" aria-label="前一日：2027 年 1 月 20 日（星期三）">‹</a>
+    <h1 class="day-nav__title">
+      <a href="archive.html#2027-01-21" aria-haspopup="dialog" aria-expanded="false" aria-label="2027 年 1 月 21 日（星期四）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>2027年1月21日 週四</span>
+      </a>
+    </h1>
+    <span class="day-nav__btn day-nav__next" aria-disabled="true" title="尚未出版" aria-label="後一日，尚未出版">›</span>
+    </nav>
+    <div class="day-share">
+    <h2>每日經文</h2>
+    <div class="verse-block">
+      <p class="verse-kicker">舊約</p>
+      <p class="verse" data-verse="ot">耶和華說：「我確實看見了我百姓在 埃及 所受的困苦，我也聽見了他們因受監工苦待所發的哀聲；我確實知道他們的痛苦。</p>
+      <p class="ref">— 出埃及記 3:7</p>
+    </div>
+    <div class="verse-block">
+      <p class="verse-kicker">新約</p>
+      <p class="verse" data-verse="nt">上帝的選民晝夜呼籲他，他豈會延遲不給他們伸冤嗎？我告訴你們，他很快就要給他們伸冤。然而，人子來的時候，能在世上找到這樣的信德嗎？」</p>
+      <p class="ref">— 路加福音 18:7–8</p>
+    </div>
+    <div class="prayer-block">
+    <h2>今日禱文</h2>
+    <p class="prayer">真理要從地上如花萌發、開花；公義要從天上的涼亭垂看世人。</p>
+    <p class="prayer-source">— John Milton〈主來必不遲延 (The Lord Will Come and Not Be Slow), 2〉</p>
+    </div>
+    <div class="share-bar">
+      <button type="button" class="share-btn" id="share-day" aria-haspopup="dialog" aria-controls="share-panel" aria-expanded="false" aria-label="分享今日經文">
+        <span class="share-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c0-7 5-11 11-11h5"/><polyline points="16 4 21 8 16 12"/></svg></span>
+        <span class="share-btn__label">分享</span>
+      </button>
+      <span id="share-status" class="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <dialog class="share-panel" id="share-panel" aria-labelledby="share-panel-title">
+      <div class="share-panel__sheet">
+        <span class="share-panel__grab" aria-hidden="true"></span>
+        <div class="share-panel__head">
+          <h2 class="share-panel__title" id="share-panel-title">分享</h2>
+          <button type="button" class="share-panel__close" id="share-panel-close" aria-label="關閉">×</button>
+        </div>
+        <div class="share-panel__actions" id="share-actions">
+          <button type="button" class="share-panel__action" data-share="link">分享連結</button>
+          <button type="button" class="share-panel__action" data-share="image">分享圖片</button>
+          <button type="button" class="share-panel__action" data-share="copy">複製文字</button>
+        </div>
+        <div class="share-card" id="share-card" hidden>
+          <button type="button" class="share-card__back" id="share-card-back">返回</button>
+          <canvas id="share-card-canvas" class="share-card__canvas" role="img" aria-label=""></canvas>
+          <p class="share-card__note" id="share-card-note"></p>
+          <fieldset class="share-card__set">
+            <legend>內容</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-content" value="ot"> 舊約</label>
+              <label><input type="radio" name="share-card-content" value="both" checked> 舊約＋新約</label>
+              <label><input type="radio" name="share-card-content" value="prayer"> ＋短禱文</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>配色</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-theme" value="light" checked> 淺色</label>
+              <label><input type="radio" name="share-card-theme" value="dark"> 深色</label>
+            </div>
+          </fieldset>
+          <fieldset class="share-card__set">
+            <legend>尺寸</legend>
+            <div class="share-card__picks">
+              <label><input type="radio" name="share-card-size" value="card" checked> 4:5</label>
+              <label><input type="radio" name="share-card-size" value="story"> 限動</label>
+            </div>
+          </fieldset>
+          <label class="share-card__check" id="share-card-current-wrap" hidden>
+            <input type="checkbox" id="share-card-current">
+            <span id="share-card-current-label">用我正在讀的譯本</span>
+          </label>
+          <button type="button" class="share-panel__action share-panel__action--primary" id="share-card-go">下載圖卡</button>
+        </div>
+      </div>
+    </dialog>
+    </div>
+    <h2>經文選讀</h2>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Psalm%2016&amp;version=RCU17TS" data-ref="Psalm 16" data-label-zh="詩篇 16" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 詩篇 16"><span class="reading__ref">詩篇 16</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=1%20Chronicles%204&amp;version=RCU17TS" data-ref="1 Chronicles 4" data-label-zh="歷代志上 4" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 歷代志上 4"><span class="reading__ref">歷代志上 4</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <p class="reading"><a class="reading__open" href="https://www.biblegateway.com/passage/?search=Acts%2021%3A1-16&amp;version=RCU17TS" data-ref="Acts 21:1-16" data-label-zh="使徒行傳 21:1–16" target="_blank" rel="noopener noreferrer" title="在 Bible Gateway 閱讀" aria-label="閱讀 使徒行傳 21:1–16"><span class="reading__ref">使徒行傳 21:1–16</span><svg class="reading__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/></svg></a></p>
+    <nav class="day-nav day-nav--date day-nav--end" data-date="2027-01-21" aria-label="日期導覽">
+    <a class="day-nav__btn day-nav__prev" href="2027-01-20.html" aria-label="前一日：2027 年 1 月 20 日（星期三）">‹</a>
+    <p class="day-nav__title">
+      <a href="archive.html#2027-01-21" aria-haspopup="dialog" aria-expanded="false" aria-label="2027 年 1 月 21 日（星期四）。打開日曆">
+        <svg class="day-nav__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+        <span>2027年1月21日 週四</span>
+      </a>
+    </p>
+    <span class="day-nav__btn day-nav__next" aria-disabled="true" title="尚未出版" aria-label="後一日，尚未出版">›</span>
+    </nav>
+    </article>
+  </main>
+  <footer class="site-foot">
+    <p class="foot-credit">摩拉維亞每日箴言 · 中文整理</p>
+    <p class="foot-attribution" lang="de">© <a href="https://www.herrnhuter.de/" rel="noopener noreferrer">Evangelische Brüder-Unität – Herrnhuter Brüdergemeine</a> · <a href="https://www.losungen.de/" rel="noopener noreferrer">Weitere Informationen finden Sie hier.</a></p>
+    <p id="version-notice" class="version-notice" hidden>經文引自《環球聖經譯本》，版權屬於環球聖經公會。</p>
+  </footer>
+  <nav class="tabbar" aria-label="主要導覽">
+    <a class="tab" href="today.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></span><span class="tab__label">今日</span></a>
+    <a class="tab" href="archive.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="tab__label">日曆</span></a>
+    <a class="tab" href="notes.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8.5h5.5M9.5 12h5.5"/></svg></span><span class="tab__label">默想本</span></a>
+    <a class="tab" href="more.html"><span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></span><span class="tab__label">更多</span></a>
+  </nav>
+  </div>
+  <script type="application/json" id="day-data">{"date":"2027-01-21","default_version":"RCUV","default_english_version":"NIV","versions":[{"code":"CUV","label":"和合本"},{"code":"RCUV","label":"和合本修訂版"},{"code":"CNVT","label":"新譯本"},{"code":"CSBT","label":"中文標準譯本"},{"code":"WCB","label":"環球聖經譯本"},{"code":"OCCBT","label":"當代譯本"}],"english_versions":[{"code":"NIV","label":"NIV"},{"code":"KJV","label":"KJV"}],"gateway":{"CUV":"CUV","RCUV":"RCU17TS","CNVT":"CNVT","CSBT":"CSBT","KJV":"KJV","NIV":"NIV"},"notices":{"RCUV":"經文引自《和合本修訂版》，版權屬於香港聖經公會。","CNVT":"經文引自《新譯本》，版權屬於環球聖經公會。","CSBT":"經文引自《中文標準譯本》，版權屬於亞洲聖經協會。","WCB":"經文引自《環球聖經譯本》，版權屬於環球聖經公會。","NIV":"Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.","OCCBT":"Biblica® 聖經，當代譯本™開放資源 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Traditional Script) Copyright © 1979, 2005, 2007, 2012, 2023 by Biblica, Inc. “Biblica” 是國際聖經協會在美國專利和商標局注冊的商標。獲得授權使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. 經文照錄，未作改動。Scripture is quoted without modification. Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)."},"date_title_zh":"2027 年 1 月 21 日（星期四）","date_title_en":"Thursday, January 21, 2027","week_watchword":null,"ot":{"reference":"Exodus 3:7","reference_zh":"出埃及記 3:7","translations":{"CUV":"耶和華說：「我的百姓在埃及所受的困苦，我實在看見了；他們因受督工的轄制所發的哀聲，我也聽見了。我原知道他們的痛苦，","RCUV":"耶和華說：「我確實看見了我百姓在 埃及 所受的困苦，我也聽見了他們因受監工苦待所發的哀聲；我確實知道他們的痛苦。","CNVT":"耶和華說：「我的子民在埃及所受的痛苦，我實在看見了；他們因受督工的轄制所發的呼聲，我也聽見了；他們的痛苦，我是知道的。","CSBT":"耶和華說：「我確實看見了我子民在 埃及 的苦難，也聽見了他們因監工的壓迫而發出的哀聲；我確實知道他們的痛苦。","WCB":"耶和華說：“我的子民在埃及受的痛苦，我確實看見了；他們因監工壓迫而發出的喊聲，我也聽見了。我知道他們的苦痛，","OCCBT":"耶和華說：「我已經看見我子民在埃及所受的苦難，聽見了他們因監工的壓迫而發出的呼求。我知道他們的痛苦。","NIV":"The Lord said, “I have indeed seen the misery of my people in Egypt. I have heard them crying out because of their slave drivers, and I am concerned about their suffering.","KJV":"And the LORD said, I have surely seen the affliction of my people which are in Egypt, and have heard their cry by reason of their taskmasters; for I know their sorrows;"},"fums":{"NIV":"GzcBgBwHbqxlyoOgvZ4fjftSf3kxs1D_SmICeJcsXX2h87Zdx90KHodfEIfTF71-73RmjVkQxOYoiZjMP_O2_cfrfgT0mzU1jw8d0yyvAxu3ts4RJ0ms3-j40JVRU1kVAdU9DJHAwRP_aLJqLAFzgFIGewy0GvB17yWztNQjX4gLkQrkJ4Dd4zT1uq9AyLSBOhUI4ZMVtCNYYP06PZb6m8-XJq7DUrolW-mWMcoUF0bmZYiLQMsuO4MB"}},"nt":{"reference":"Luke 18:7-8","reference_zh":"路加福音 18:7–8","translations":{"CUV":"神的選民晝夜呼籲他，他縱然為他們忍了多時，豈不終久給他們伸冤嗎？我告訴你們，要快快地給他們伸冤了。然而，人子來的時候，遇得見世上有信德嗎？」","RCUV":"上帝的選民晝夜呼籲他，他豈會延遲不給他們伸冤嗎？我告訴你們，他很快就要給他們伸冤。然而，人子來的時候，能在世上找到這樣的信德嗎？」","CNVT":"難道 神不會為晝夜呼籲他的選民伸冤嗎？難道 神會耽誤他們嗎？我告訴你們，他要快快地給他們伸冤。然而人子來的時候，在世上找得到這種信心嗎？」","CSBT":"難道神絕不會給那些他所揀選、日夜向他呼求的人主持公道嗎？難道神會耽誤幫助【1】他們嗎？我告訴你們：他會很快地給他們主持公道。不過人子回來的時候，難道在地上能找到這樣的信仰嗎？」","WCB":"神所揀選的人晝夜向他呼求，難道他竟會不給他們申冤嗎？難道 神會耽誤他們嗎？我告訴你們，他會趕快給他們申冤。然而人子來的時候，在地上果真會見到這種信心嗎？”","OCCBT":"難道上帝聽到祂揀選的人晝夜呼求，不為他們伸冤嗎？難道祂會一直耽延嗎？ 我告訴你們，祂必很快為他們伸冤。不過人子來的時候，在世上找得到有信心的人嗎？」","NIV":"And will not God bring about justice for his chosen ones, who cry out to him day and night? Will he keep putting them off? I tell you, he will see that they get justice, and quickly. However, when the Son of Man comes, will he find faith on the earth?”","KJV":"And shall not God avenge his own elect, which cry day and night unto him, though he bear long with them? I tell you that he will avenge them speedily. Nevertheless when the Son of man cometh, shall he find faith on the earth?"},"fums":{"NIV":"G1UBQIzTFfOihHXPxDWVP522SYGE-20SSAFB67B09V13elD9jwf-Dr9ds7AtiTCxWh4UxM1eEikvJVtz2_7xvB0A5iWGm8-7SXlaVlGsXznvWbJiMa90uptOr60l66QiMsKkEiwzYfkOfwycNQuAKYJyTyPtgWF0-tDvSkQ57nKoLJW95uDHCNv7wvJ5WwI33Q4fTQRGcMoS6hosYfU83q96P02Ok1_NFC8DKy-zomYhzlUoVnaVrfPTxRwH"}},"prayer":"真理要從地上如花萌發、開花；公義要從天上的涼亭垂看世人。","prayer_en":"Truth from the earth, like to a flower,\nShall bud and blossom then;\nAnd justice, from her heavenly bower,\nLook down on mortal men.","readings":[{"reference":"Psalm 16","reference_zh":"詩篇 16"},{"reference":"1 Chronicles 4","reference_zh":"歷代志上 4"},{"reference":"Acts 21:1-16","reference_zh":"使徒行傳 21:1–16"}],"source_url":"dataset://days_2027/2027-01-21","translation":{"provider":"dataset","status":"already_zh","source_chars":28,"result_chars":28,"kept_english":false}}</script>
+</body>
+</html>
