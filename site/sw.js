@@ -1,4 +1,4 @@
-var CACHE = "daily-texts-b6f4ed265bd8";
+var CACHE = "daily-texts-012764eeb150";
 var SHELL = [
   "index.html",
   "today.html",
@@ -33,8 +33,6 @@ var SHELL = [
   "en/archive.html",
   "en/notes.html",
   "en/install.html",
-  "2027-01-01.html",
-  "en/2027-01-01.html",
   "2027-01-02.html",
   "en/2027-01-02.html",
   "2027-01-03.html",
@@ -46,7 +44,9 @@ var SHELL = [
   "2027-01-06.html",
   "en/2027-01-06.html",
   "2027-01-07.html",
-  "en/2027-01-07.html"
+  "en/2027-01-07.html",
+  "2027-01-08.html",
+  "en/2027-01-08.html"
 ];
 
 function cacheKey(request) {
